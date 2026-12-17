@@ -60,4 +60,15 @@ void main() {
       expect(f.instructiune, contains(m ? 'mai mulți ' : 'mai multe '));
     }
   });
+
+  test('„tot atâția brazi”, dar „tot atâtea mere”', () {
+    var masculine = 0;
+    for (var z = 0; z < 100; z++) {
+      final f = g.genereaza(4, Aleator(z), c);
+      final m = f.obiect.gen == GenGramatical.masculin;
+      if (m) masculine++;
+      expect(f.instructiune, contains(m ? 'tot atâția ' : 'tot atâtea '));
+    }
+    expect(masculine, greaterThan(0));
+  });
 }

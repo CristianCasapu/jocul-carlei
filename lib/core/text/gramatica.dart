@@ -83,3 +83,6 @@ String multe(GenGramatical g) => g == GenGramatical.masculin ? 'mulți' : 'multe
 
 /// „puțini brazi”, dar „puține mere”.
 String putine(GenGramatical g) => g == GenGramatical.masculin ? 'puțini' : 'puține';
+
+/// „tot atâția brazi”, dar „tot atâtea mere”.
+String atatea(GenGramatical g) => g == GenGramatical.masculin ? 'atâția' : 'atâtea';

@@ -63,7 +63,7 @@ class GeneratorCompara extends GeneratorFisa<FisaCompara> {
       final gr = a.amesteca([m, ...altele]);
       return FisaCompara(
         nivel: nivel,
-        instructiune: 'Unde sunt tot atâtea ${o.plural} ca aici?',
+        instructiune: 'Unde sunt tot ${atatea(o.gen)} ${o.plural} ca aici?',
         obiect: o,
         intrebare: Intrebare.totAtatea,
         grupuri: gr,

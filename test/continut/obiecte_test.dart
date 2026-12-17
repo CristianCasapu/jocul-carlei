@@ -47,6 +47,8 @@ void main() {
     expect(multe(GenGramatical.masculin), 'mulți');
     expect(multe(GenGramatical.neutru), 'multe');
     expect(putine(GenGramatical.masculin), 'puțini');
+    expect(atatea(GenGramatical.masculin), 'atâția');
+    expect(atatea(GenGramatical.neutru), 'atâtea');
     expect(putine(GenGramatical.feminin), 'puține');
   });
 
