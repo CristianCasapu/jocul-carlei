@@ -23,6 +23,24 @@ void main() {
     await app.inchide(tester);
   });
 
+  testWidgets('„Scrie alt nume” încape la 1280×800', (tester) async {
+    await app.porneste(tester, copii: ['Carla']);
+    await app.atinge(tester, 'profil-1');
+    await app.atinge(tester, 'setarile-mele');
+    await app.atinge(tester, 'scrie-nume-educatoare');
+    expect(find.byKey(const ValueKey('buton-gata-nume')), findsOneWidget);
+    await app.inchide(tester);
+  });
+
+  for (final m in const [Size(1024, 600), Size(1180, 740)]) {
+    testWidgets('Acasă încape la ${m.width.toInt()}×${m.height.toInt()}', (tester) async {
+      await app.porneste(tester, copii: ['Carla'], marime: m);
+      await app.atinge(tester, 'profil-1');
+      expect(find.text('Bună, Carla!'), findsOneWidget);
+      await app.inchide(tester);
+    });
+  }
+
   testWidgets('cu un profil → alege profilul', (tester) async {
     await app.porneste(tester, copii: ['Carla']);
     expect(find.text('Cine se joacă azi?'), findsOneWidget);

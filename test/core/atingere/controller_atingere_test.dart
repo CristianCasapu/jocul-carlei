@@ -49,6 +49,15 @@ void main() {
       expect(r.whereType<Activeaza>(), isEmpty);
     });
 
+    test('fereastra se socotește de la sfârșitul rostirii', () {
+      final c = ControllerAtingere(mod: ModAtingere.dubla, fereastra: const Duration(seconds: 3))
+        ..apasa('A', t0, vorbesteInca: false);
+      expect(c.timp(t(3500), vorbesteInca: true), isNull);
+      expect(c.armat, 'A');
+      c.sfarsitRostire(t(5000));
+      expect(c.apasa('A', t(6000), vorbesteInca: false), const Activeaza('A'));
+    });
+
     test('timp: dezarmează la capătul ferestrei', () {
       final c = dubla()..apasa('A', t0, vorbesteInca: false);
       expect(c.timp(t(3999)), isNull);

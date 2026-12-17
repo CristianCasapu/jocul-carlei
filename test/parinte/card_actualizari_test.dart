@@ -56,4 +56,22 @@ void main() {
     await tester.pumpWidget(gazda(tag: 'v0.2.0', v: Varianta.play));
     expect(find.text('Verifică actualizări'), findsNothing);
   });
+
+  testWidgets('fără internet spune că nu a putut verifica', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          clientHttpProvider.overrideWithValue(MockClient((_) async => throw http.ClientException('fără rețea'))),
+          versiuneCurentaProvider.overrideWith((ref) async => '0.1.0'),
+        ],
+        child: const MaterialApp(
+          home: Scaffold(body: CardActualizari(varianta: Varianta.github)),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Verifică actualizări'));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pumpAndSettle();
+    expect(find.text('Nu am putut verifica. Tableta e conectată la internet?'), findsOneWidget);
+  });
 }

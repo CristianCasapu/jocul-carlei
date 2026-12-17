@@ -49,4 +49,13 @@ void main() {
     final stricat = MockClient((_) async => http.Response('<html>', 200));
     expect(await verificaActualizari(stricat, '0.1.0'), isNull);
   });
+
+  test('eșecul verificării se anunță prin laEsec, „la zi” nu', () async {
+    var esecuri = 0;
+    final cad = MockClient((_) async => throw http.ClientException('fără rețea'));
+    expect(await verificaActualizari(cad, '0.1.0', laEsec: () => esecuri++), isNull);
+    expect(esecuri, 1);
+    expect(await verificaActualizari(client(release(tag: 'v0.1.0')), '0.1.0', laEsec: () => esecuri++), isNull);
+    expect(esecuri, 1);
+  });
 }

@@ -60,28 +60,35 @@ class EcranAcasa extends ConsumerWidget {
             left: 460,
             right: 140,
             top: 168,
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    intrare('fise', 'Fișele zilei', Icons.description_outlined, principal: true),
-                    const SizedBox(width: Tokeni.space6),
-                    intrare('colorat', 'Colorează', Icons.brush_outlined),
-                    const SizedBox(width: Tokeni.space6),
-                    intrare('joaca', 'Joacă-te', Icons.casino_outlined),
-                  ],
-                ),
-                const SizedBox(height: Tokeni.space6),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    intrare('telefon', 'Telefonul', Icons.phone_outlined),
-                    const SizedBox(width: Tokeni.space6),
-                    intrare('album', 'Albumul meu', Icons.auto_stories_outlined),
-                  ],
-                ),
-              ],
+            // deasupra butoanelor de jos; pe ecrane mai mici blocul se micșorează
+            bottom: margine + 136 + Tokeni.space4,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.topCenter,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      intrare('fise', 'Fișele zilei', Icons.description_outlined, principal: true),
+                      const SizedBox(width: Tokeni.space6),
+                      intrare('colorat', 'Colorează', Icons.brush_outlined),
+                      const SizedBox(width: Tokeni.space6),
+                      intrare('joaca', 'Joacă-te', Icons.casino_outlined),
+                    ],
+                  ),
+                  const SizedBox(height: Tokeni.space6),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      intrare('telefon', 'Telefonul', Icons.phone_outlined),
+                      const SizedBox(width: Tokeni.space6),
+                      intrare('album', 'Albumul meu', Icons.auto_stories_outlined),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
           Positioned(

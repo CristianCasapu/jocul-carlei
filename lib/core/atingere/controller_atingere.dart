@@ -92,10 +92,17 @@ class ControllerAtingere {
   }
 
   /// De chemat periodic sau la expirarea ferestrei.
-  Reactie? timp(DateTime acum) {
-    if (_armat == null || !_expirat(acum)) return null;
+  /// Cât încă vorbește, butonul nu expiră: fereastra curge de la sfârșitul
+  /// rostirii (vezi [sfarsitRostire]).
+  Reactie? timp(DateTime acum, {bool vorbesteInca = false}) {
+    if (_armat == null || vorbesteInca || !_expirat(acum)) return null;
     dezarmeaza();
     return const Dezarmeaza();
+  }
+
+  /// Rostirea s-a terminat: fereastra pentru a doua atingere pornește acum.
+  void sfarsitRostire(DateTime acum) {
+    if (_armat != null) _armatLa = acum;
   }
 
   double progres(DateTime acum) {

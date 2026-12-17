@@ -60,7 +60,20 @@ class AtingereNotifier extends Notifier<StareArmare?> {
   StareArmare? build() {
     final s = ref.watch(setariAtingereProvider);
     _c = ControllerAtingere(mod: s.mod, fereastra: s.fereastra);
-    ref.onDispose(() => _expirare?.cancel());
+    // fereastra pentru a doua atingere curge de la sfârșitul rostirii numelui
+    final sub = ref.read(voceProvider).vorbeste.listen((vorbeste) {
+      final st = state;
+      if (vorbeste || st == null || _c.armat == null) return;
+      final acum = ref.read(ceasProvider)();
+      _c.sfarsitRostire(acum);
+      _expirare?.cancel();
+      _expirare = Timer(_c.fereastra, _expira);
+      state = StareArmare(st.id, acum);
+    });
+    ref.onDispose(() {
+      _expirare?.cancel();
+      sub.cancel();
+    });
     return null;
   }
 
@@ -95,7 +108,7 @@ class AtingereNotifier extends Notifier<StareArmare?> {
   }
 
   void _expira() {
-    final r = _c.timp(ref.read(ceasProvider)());
+    final r = _c.timp(ref.read(ceasProvider)(), vorbesteInca: ref.read(voceProvider).vorbesteAcum);
     if (r is Dezarmeaza || _c.armat == null) {
       state = null;
     } else {

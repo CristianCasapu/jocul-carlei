@@ -77,6 +77,7 @@ void main() {
     expect(activari, 0);
 
     motor.termina();
+    await tester.pump();
     acum = acum.add(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.byKey(const ValueKey('buton-telefon')));

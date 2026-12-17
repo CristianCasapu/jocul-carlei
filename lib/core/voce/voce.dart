@@ -35,10 +35,32 @@ class MotorFlutterTts implements MotorTts {
   final FlutterTts _tts;
   bool _pregatit = false;
 
+  Completer<void>? _rostire;
+
+  /// Rostirea curentă a început: un „gata”/„anulat” întârziat de la una
+  /// oprită înainte nu o încheie pe cea nouă.
+  bool _pornita = false;
+
+  void _sfarsit() {
+    if (_pornita) _incheie();
+  }
+
+  void _incheie() {
+    final c = _rostire;
+    _rostire = null;
+    if (c != null && !c.isCompleted) c.complete();
+  }
+
   Future<void> _pregateste() async {
     if (_pregatit) return;
     _pregatit = true;
-    await _tts.awaitSpeakCompletion(true);
+    // sfârșitul vine din handler-e: la eroare, pluginul nu încheie `speak`
+    await _tts.awaitSpeakCompletion(false);
+    _tts
+      ..setStartHandler(() => _pornita = true)
+      ..setCompletionHandler(_sfarsit)
+      ..setCancelHandler(_sfarsit)
+      ..setErrorHandler((_) => _incheie());
   }
 
   @override
@@ -74,11 +96,19 @@ class MotorFlutterTts implements MotorTts {
   @override
   Future<void> rosteste(String text) async {
     await _pregateste();
-    await _tts.speak(text);
+    _incheie();
+    final c = _rostire = Completer<void>();
+    _pornita = false;
+    final r = await _tts.speak(text);
+    if (r != 1) _incheie();
+    await c.future;
   }
 
   @override
-  Future<void> opreste() async => _tts.stop();
+  Future<void> opreste() async {
+    await _tts.stop();
+    _incheie();
+  }
 }
 
 typedef CanalVoce = Future<bool> Function(String metoda);
@@ -93,6 +123,12 @@ Future<bool> _canalNativ(String metoda) async {
   } on MissingPluginException {
     return false;
   }
+}
+
+/// Cât poate dura cel mult rostirea lui [text] la [viteza] (0,5 = normal).
+Duration limitaRostire(String text, double viteza) {
+  final f = 0.5 / viteza.clamp(0.1, 2.0);
+  return Duration(milliseconds: 1500 + (text.length * 150 * f).round());
 }
 
 class Voce {
@@ -118,6 +154,7 @@ class Voce {
   bool _acum = false;
   bool get vorbesteAcum => _acum;
   int _generatie = 0;
+  Timer? _limita;
 
   void _seteaza(bool v) {
     if (_acum == v) return;
@@ -169,15 +206,35 @@ class Voce {
     if (_stare != StareVoce.gata) return;
     final gen = ++_generatie;
     if (_acum) await _motor.opreste();
+    // o rostire mai nouă a venit cât așteptam: ea vorbește, asta nu
+    if (gen != _generatie) return;
     if (ton != null) await _motor.seteazaTon(ton);
     if (viteza != null) await _motor.seteazaViteza(viteza);
+    if (gen != _generatie) return;
     _seteaza(true);
+    final t = normalizeazaDiacritice(text);
     try {
-      await _motor.rosteste(normalizeazaDiacritice(text));
+      // dacă motorul nu anunță sfârșitul (eroare de sinteză), nu rămânem
+      // „în vorbire” pentru totdeauna: altfel nicio a doua atingere nu trece
+      final gata = Completer<void>();
+      _limita?.cancel();
+      _limita = Timer(limitaRostire(t, viteza ?? this.viteza), () {
+        if (!gata.isCompleted) gata.complete();
+      });
+      unawaited(
+        _motor
+            .rosteste(t)
+            .then(
+              (_) => gata.isCompleted ? null : gata.complete(),
+              onError: (Object _) => gata.isCompleted ? null : gata.complete(),
+            ),
+      );
+      await gata.future;
     } on Object {
       // o rostire eșuată nu oprește jocul
     } finally {
       if (gen == _generatie) {
+        _limita?.cancel();
         _seteaza(false);
         if (ton != null || viteza != null) await aplicaReglaje();
       }
@@ -186,6 +243,7 @@ class Voce {
 
   Future<void> opreste() async {
     _generatie++;
+    _limita?.cancel();
     await _motor.opreste();
     _seteaza(false);
   }
@@ -198,6 +256,7 @@ class Voce {
   }
 
   Future<void> dispose() async {
+    _limita?.cancel();
     await _vorbeste.close();
   }
 }

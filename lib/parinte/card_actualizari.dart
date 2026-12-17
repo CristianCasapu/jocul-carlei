@@ -18,7 +18,7 @@ final clientHttpProvider = Provider<http.Client>((ref) {
 /// Versiunea instalată (`X.Y.Z`), pentru comparația cu ultimul release.
 final versiuneCurentaProvider = FutureProvider<String>((ref) async => (await PackageInfo.fromPlatform()).version);
 
-enum _Stare { inactiv, caut, laZi, noua }
+enum _Stare { inactiv, caut, laZi, esec, noua }
 
 /// „Verifică actualizări” (doar varianta `github`, doar la cererea părintelui):
 /// APK-ul nou se deschide în browser, fără permisiunea de instalare.
@@ -37,11 +37,16 @@ class _CardActualizariState extends ConsumerState<CardActualizari> {
   Future<void> _verifica() async {
     setState(() => _stare = _Stare.caut);
     final curenta = await ref.read(versiuneCurentaProvider.future);
-    final v = await verificaActualizari(ref.read(clientHttpProvider), curenta);
+    var esec = false;
+    final v = await verificaActualizari(ref.read(clientHttpProvider), curenta, laEsec: () => esec = true);
     if (!mounted) return;
     setState(() {
       _noua = v;
-      _stare = v == null ? _Stare.laZi : _Stare.noua;
+      _stare = v != null
+          ? _Stare.noua
+          : esec
+          ? _Stare.esec
+          : _Stare.laZi;
     });
   }
 
@@ -94,6 +99,8 @@ class _CardActualizariState extends ConsumerState<CardActualizari> {
                 label: const Text('Verifică actualizări'),
               ),
               if (_stare == _Stare.laZi) Text('Nu am găsit o versiune mai nouă.', style: t.bodyLarge),
+              if (_stare == _Stare.esec)
+                Text('Nu am putut verifica. Tableta e conectată la internet?', style: t.bodyLarge),
             ],
           ),
         },

@@ -33,48 +33,52 @@ class Tastatura extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final stil = Theme.of(context).textTheme.headlineMedium!;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (final rand in _randuri)
-          Padding(
-            padding: const EdgeInsets.only(bottom: Tokeni.space2),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (final k in rand)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Tokeni.space1),
-                    child: Semantics(
-                      key: ValueKey('tasta-$k'),
-                      button: true,
-                      label: k == '⌫' ? 'Șterge' : k,
-                      child: Material(
-                        color: k == '⌫' ? Tokeni.tertiaryContainer : Tokeni.surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(Tokeni.radiusM),
-                        child: InkWell(
+    // 11 taste pe rând: într-un spațiu mai îngust, tastatura se micșorează
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final rand in _randuri)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Tokeni.space2),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final k in rand)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Tokeni.space1),
+                      child: Semantics(
+                        key: ValueKey('tasta-$k'),
+                        button: true,
+                        label: k == '⌫' ? 'Șterge' : k,
+                        child: Material(
+                          color: k == '⌫' ? Tokeni.tertiaryContainer : Tokeni.surfaceContainerHighest,
                           borderRadius: BorderRadius.circular(Tokeni.radiusM),
-                          onTap: () {
-                            ref.read(atingereProvider.notifier).sunet();
-                            _scrie(k);
-                          },
-                          child: SizedBox(
-                            width: 100,
-                            height: 76,
-                            child: Center(
-                              child: k == '⌫'
-                                  ? const Icon(Icons.backspace_outlined, size: 36, color: Tokeni.onSurface)
-                                  : Text(k, style: stil),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(Tokeni.radiusM),
+                            onTap: () {
+                              ref.read(atingereProvider.notifier).sunet();
+                              _scrie(k);
+                            },
+                            child: SizedBox(
+                              width: 100,
+                              height: 76,
+                              child: Center(
+                                child: k == '⌫'
+                                    ? const Icon(Icons.backspace_outlined, size: 36, color: Tokeni.onSurface)
+                                    : Text(k, style: stil),
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

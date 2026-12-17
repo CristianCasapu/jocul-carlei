@@ -22,7 +22,12 @@ class AplicatieTest {
   late Voce voce;
   late AudioFals audio;
 
-  Future<void> porneste(WidgetTester tester, {List<String> copii = const [], String? ruta}) async {
+  Future<void> porneste(
+    WidgetTester tester, {
+    List<String> copii = const [],
+    String? ruta,
+    Size marime = const Size(1280, 800),
+  }) async {
     motor = MotorFals();
     voce = Voce(motor);
     audio = AudioFals();
@@ -48,7 +53,7 @@ class AplicatieTest {
             );
       }
     });
-    await tester.binding.setSurfaceSize(const Size(1280, 800));
+    await tester.binding.setSurfaceSize(marime);
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
       ProviderScope(
@@ -79,6 +84,7 @@ class AplicatieTest {
   }
 
   Future<void> inchide(WidgetTester tester) async {
+    await voce.opreste();
     await tester.pumpWidget(const SizedBox());
     await asteapta(tester);
     await tester.runAsync(() => baza.close().timeout(const Duration(seconds: 2), onTimeout: () {}));

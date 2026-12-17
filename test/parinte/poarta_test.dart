@@ -48,9 +48,10 @@ void main() {
 
   group('cerePoarta', () {
     late MotorFals motor;
+    late Voce voce;
     Future<bool?> deschide(WidgetTester tester, IntrebarePoarta q) async {
       motor = MotorFals();
-      final voce = Voce(motor);
+      voce = Voce(motor);
       await tester.runAsync(voce.init);
       bool? rezultat;
       await tester.pumpWidget(
@@ -82,6 +83,7 @@ void main() {
       await deschide(tester, q);
       expect(find.text('30 + 24 = ?'), findsOneWidget);
       expect(motor.spuse.single, 'Roagă un adult să te ajute. Cât fac 30 plus 24?');
+      await voce.opreste();
     });
 
     testWidgets('răspunsul corect → true', (tester) async {

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jocul_carlei/core/voce/voce.dart';
 
@@ -66,6 +67,37 @@ void main() {
     m.termina();
     await f2;
     expect(m.spuse, ['Unu', 'Doi']);
+  });
+
+  test('o rostire care nu se mai termină eliberează vorbesteAcum după limită', () {
+    fakeAsync((fa) {
+      final m = MotorFals();
+      final voce = Voce(m);
+      voce.init();
+      fa.flushMicrotasks();
+      voce.spune('Hai să ne jucăm!');
+      fa.flushMicrotasks();
+      expect(voce.vorbesteAcum, isTrue);
+      fa.elapse(const Duration(seconds: 20));
+      expect(voce.vorbesteAcum, isFalse);
+    });
+  });
+
+  test('două spune rapide în timpul rostirii: se aude doar ultima', () async {
+    final m = MotorFals();
+    final voce = Voce(m);
+    await voce.init();
+    unawaited(voce.spune('Salut'));
+    await Future<void>.delayed(Duration.zero);
+    unawaited(voce.spune('A'));
+    final fb = voce.spune('B');
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+    expect(m.spuse, ['Salut', 'B']);
+    expect(voce.vorbesteAcum, isTrue);
+    m.termina();
+    await fb;
+    expect(voce.vorbesteAcum, isFalse);
   });
 
   test('spune fără voce gata nu aruncă și nu rostește', () async {

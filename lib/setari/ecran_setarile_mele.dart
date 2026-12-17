@@ -207,6 +207,7 @@ class _EcranSetarileMeleState extends ConsumerState<EcranSetarileMele> {
     final n = await showDialog<String>(
       context: context,
       builder: (context) => Dialog(
+        insetPadding: const EdgeInsets.all(Tokeni.space4),
         child: Padding(
           padding: const EdgeInsets.all(Tokeni.space5),
           child: Column(
