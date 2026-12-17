@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jocul Carlei · Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* Comutatorul de direcție (A/B/C) — comun pentru index.html, concept.html, icons.html.
+   Ține alegerea în localStorage + ?dir= în linkuri, ca paginile să rămână sincronizate. */
+(function(){
+  var K='jc-dir', r=document.documentElement, d=null;
+  try{ d=new URLSearchParams(location.search).get('dir'); }catch(e){}
+  if(!d){ try{ d=localStorage.getItem(K); }catch(e){} }
+  if(d!=='b' && d!=='c') d='a';
+  if(d!=='a') r.setAttribute('data-dir',d);
+  function apply(v){
+    if(v==='a') r.removeAttribute('data-dir'); else r.setAttribute('data-dir',v);
+    try{ localStorage.setItem(K,v); }catch(e){}
+    document.querySelectorAll('a[data-keepdir]').forEach(function(a){ a.href=a.getAttribute('href').split('?')[0]+'?dir='+v; });
+    var s=document.getElementById('dirSel'); if(s) s.value=v;
+    document.dispatchEvent(new CustomEvent('dirchange',{detail:v}));
+  }
+  window.JC_DIR={ get:function(){ return r.getAttribute('data-dir')||'a'; }, set:apply,
+    names:{a:'A · Grădina însorită', b:'B · Cer de seară', c:'C · Creioane colorate'} };
+  document.addEventListener('DOMContentLoaded',function(){
+    var s=document.getElementById('dirSel');
+    if(s){ s.value=d; s.addEventListener('change',function(){ apply(s.value); }); }
+    apply(d);
+  });
+})();
+</script>
+<style>
+/* cadrul ghidului (doar layout de pagină; tokenii și componentele stau în styles.css) */
+body{display:flex;background:var(--surface-2)}
+nav.side{position:sticky;top:0;align-self:flex-start;height:100vh;width:236px;flex:0 0 236px;overflow:auto;padding:var(--space-5) var(--space-4);
+  background:var(--surface-container-low);border-right:1px solid var(--outline-variant)}
+nav.side .brand{font:var(--type-headline-s);color:var(--primary-ink)}
+nav.side .brand small{display:block;font:var(--type-label-s);color:var(--on-surface-variant);margin:2px 0 var(--space-4)}
+nav.side a{display:block;padding:6px 10px;border-radius:var(--radius-xs);font:var(--type-body-s);font-size:14px;color:var(--on-surface-variant);text-decoration:none}
+nav.side a:hover{background:var(--surface-container-high);color:var(--on-surface)}
+nav.side a.concept-link{margin:0 0 var(--space-2);padding:12px;font:var(--type-label-m);color:var(--on-primary);background:var(--primary);border:var(--stroke-w) solid var(--line-primary);border-radius:var(--radius-s)}
+nav.side .grp{font:var(--type-label-s);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-surface-variant);margin:var(--space-4) 0 var(--space-1) 10px}
+main{flex:1;min-width:0;padding:var(--space-7) var(--space-7) 160px;max-width:1240px}
+section{margin-bottom:var(--space-8);scroll-margin-top:72px}
+h2.sec{font:var(--type-headline-m);color:var(--on-surface);margin-bottom:var(--space-1);display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2)}
+h3.cat{font:var(--type-label-m);letter-spacing:.1em;text-transform:uppercase;color:var(--primary-ink);margin:var(--space-7) 0 var(--space-5);padding-top:var(--space-5);border-top:2px solid var(--outline-variant)}
+.sec-desc{font:var(--type-body-s);color:var(--on-surface-variant);margin-bottom:var(--space-4);max-width:760px}
+.sec-desc code,.mono{font:13px var(--font-mono)}
+.stage{position:relative;background:var(--surface);border:1px solid var(--outline-variant);border-radius:var(--radius-m);padding:var(--space-6);display:flex;flex-wrap:wrap;gap:var(--space-6);align-items:flex-start}
+.stage + .stage{margin-top:var(--space-3)}
+.cell{display:flex;flex-direction:column;align-items:center;gap:var(--space-2)}
+.cell.l{align-items:flex-start}
+.spec{font:12px var(--font-mono);color:var(--on-surface-variant);text-align:center}
+.matrix{display:grid;gap:var(--space-4) var(--space-5);align-items:center}
+.matrix .mh{font:12px var(--font-mono);color:var(--on-surface-variant)}
+.frame-mini{position:relative;overflow:hidden;border:1px solid var(--outline-variant);border-radius:var(--radius-s);background:var(--surface)}
+/* culori */
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:var(--space-3)}
+.sw{border:1px solid var(--outline-variant);border-radius:var(--radius-s);overflow:hidden;background:var(--surface-container-lowest)}
+.sw .c{height:76px;display:flex;align-items:flex-end;justify-content:space-between;padding:var(--space-2) var(--space-3);font:var(--type-title-m)}
+.sw .c .r{font:12px var(--font-mono);font-weight:700;padding:2px 6px;border-radius:6px;background:rgb(255 255 255 / .75);color:#1b1b1b}
+.sw .c .r.bad{background:#B3261E;color:#fff}
+.sw .m{padding:var(--space-2) var(--space-3);font:12px var(--font-mono);color:var(--on-surface-variant);line-height:1.5}
+.sw .m b{color:var(--on-surface)}
+.typerow{display:flex;align-items:baseline;gap:var(--space-5);padding:var(--space-3) 0;border-bottom:1px solid var(--outline-variant)}
+.typerow .tk{width:190px;flex:0 0 190px;font:12px var(--font-mono);color:var(--on-surface-variant)}
+.sprow{display:flex;align-items:center;gap:var(--space-3);margin-bottom:6px}
+.sprow .bar{background:var(--ring);height:14px;border-radius:3px}
+.sprow .lbl{width:230px;font:12px var(--font-mono);color:var(--on-surface-variant)}
+.shape-tile,.elev-tile{width:132px;height:96px;display:grid;place-items:center;background:var(--primary-container);color:var(--on-primary-container);font:12px var(--font-mono);border:var(--stroke-w) solid var(--line-primary)}
+.elev-tile{background:var(--surface-container-lowest);color:var(--on-surface);border-radius:var(--radius-m);border-color:var(--line-neutral)}
+.iconGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:var(--space-2)}
+.iconGrid .it{background:var(--surface);border:1px solid var(--outline-variant);border-radius:var(--radius-s);padding:var(--space-4) var(--space-1) var(--space-2);display:flex;flex-direction:column;align-items:center;gap:var(--space-2);color:var(--on-surface)}
+.iconGrid .nm{font:11px var(--font-mono);color:var(--on-surface-variant)}
+.edge-demo{position:relative;width:320px;height:200px;background:var(--surface-container-high);border-radius:var(--radius-xs)}
+.edge-demo::before{content:"";position:absolute;inset:var(--edge-safe);border:2px dashed var(--ring);border-radius:2px}
+.edge-demo span{position:absolute;left:var(--edge-safe);top:6px;font:11px var(--font-mono);color:var(--on-surface-variant)}
+.tgt{display:grid;place-items:center;border:2px dashed var(--ring);border-radius:var(--radius-s);font:12px var(--font-mono);color:var(--on-surface-variant);background:var(--surface-container-low)}
+/* controale de sus + Dev Mode + Inspector + Copiază ca prompt */
+#topctl{position:fixed;top:14px;right:18px;z-index:50;display:flex;gap:var(--space-2);align-items:center}
+#topctl select,#topctl button{font:var(--type-label-s);height:38px;border:1px solid var(--outline);border-radius:var(--radius-xs);padding:0 10px;background:var(--surface-container-lowest);color:var(--on-surface);cursor:pointer}
+#topctl .ds-btn{border-color:var(--primary-ink);color:var(--primary-ink)}
+#devToggle.on{background:var(--primary-ink)!important;color:var(--surface-container-lowest)!important;border-color:var(--primary-ink)!important}
+.sec-prompt{font:var(--type-label-s);border:1px solid var(--primary-ink);background:var(--surface-container-lowest);color:var(--primary-ink);border-radius:var(--radius-xs);padding:4px 10px;cursor:pointer}
+body.dev [data-insp]:hover{outline:2px dashed var(--ring);outline-offset:4px;cursor:pointer}
+.insp-sel{outline:3px solid var(--ring)!important;outline-offset:4px}
+#inspector{position:fixed;top:0;right:0;width:360px;height:100vh;overflow:auto;z-index:49;padding:64px var(--space-5) var(--space-7);
+  background:var(--surface-container-lowest);border-left:1px solid var(--outline-variant);box-shadow:var(--elev-4);transform:translateX(100%);transition:transform var(--dur-long) var(--ease-emphasized)}
+body.inspecting #inspector{transform:translateX(0)}
+body.inspecting main{margin-right:360px}
+#inspector .iclose{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--on-surface-variant);cursor:pointer}
+#inspector .nm{font:var(--type-headline-s);color:var(--primary-ink)}
+#inspector .file{font:12px var(--font-mono);color:var(--on-surface-variant);margin-top:2px}
+#inspector .desc{font:var(--type-body-s);color:var(--on-surface-variant);margin-top:var(--space-3)}
+#inspector h4{font:var(--type-label-s);letter-spacing:.08em;text-transform:uppercase;color:var(--on-surface-variant);margin:var(--space-5) 0 var(--space-2)}
+.prop{padding:var(--space-2) 0;border-bottom:1px solid var(--outline-variant)}
+.prop .pn{font:700 13px var(--font-mono)}.prop .pt{font:12px var(--font-mono);color:var(--primary-ink)}.prop .pdef{font:12px var(--font-mono);color:var(--on-surface-variant)}
+.prop .pd{font:var(--type-body-s);font-size:13px;color:var(--on-surface-variant);margin-top:2px}
+.tok{display:flex;align-items:center;gap:var(--space-2);padding:6px;border-radius:var(--radius-xs);cursor:pointer}
+.tok:hover{background:var(--surface-container-high)}
+.tok .tsw{width:24px;height:24px;border-radius:6px;border:1px solid var(--outline-variant);flex:0 0 24px}
+.tok .tn{font:700 12px var(--font-mono)}.tok .tr{font:12px var(--font-text);color:var(--on-surface-variant)}
+.tok .tv{margin-left:auto;font:11px var(--font-mono);color:var(--on-surface-variant);max-width:120px;text-align:right;overflow-wrap:anywhere}
+.metric{display:flex;justify-content:space-between;gap:var(--space-3);font:12px var(--font-mono);padding:5px 0;border-bottom:1px dashed var(--outline-variant)}
+.metric .mk{color:var(--on-surface-variant)}
+.copyprompt{width:100%;margin-top:var(--space-4);font:var(--type-label-m);background:var(--primary);color:var(--on-primary);border:var(--stroke-w) solid var(--line-primary);border-radius:var(--radius-s);padding:12px;cursor:pointer}
+.copied{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--inverse-surface);color:var(--inverse-on-surface);font:var(--type-label-m);padding:10px 18px;border-radius:var(--radius-xs);opacity:0;transition:opacity .2s;z-index:60;pointer-events:none}
+.copied.show{opacity:1}
+.dirnote{display:inline-block;font:var(--type-label-s);color:var(--on-surface-variant);background:var(--surface-container-high);border-radius:var(--radius-full);padding:4px 12px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- navigare copil -->
+  <symbol id="i-acasa" viewBox="0 0 24 24"><path d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6H14.6v-5.4H9.4v5.4H5.6A1.6 1.6 0 0 1 4 19z"/></symbol>
+  <symbol id="i-repeta" viewBox="0 0 24 24"><path d="M3.6 9.4h3.6l4.9-4.2v13.6l-4.9-4.2H3.6z"/><path fill="none" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.4 6.4a8 8 0 0 1 0 11.2"/></symbol>
+  <symbol id="i-inapoi" viewBox="0 0 24 24"><path fill="none" d="M19.5 12h-15M10.5 5.5 4 12l6.5 6.5"/></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M6.6 3.4h2.6l1.6 4.1-2.1 1.5a11.6 11.6 0 0 0 6.3 6.3l1.5-2.1 4.1 1.6v2.6a2 2 0 0 1-2 2A16.6 16.6 0 0 1 4.6 5.4a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-inchide-apel" viewBox="0 0 24 24"><g transform="rotate(135 12 12)"><path d="M6.6 3.4h2.6l1.6 4.1-2.1 1.5a11.6 11.6 0 0 0 6.3 6.3l1.5-2.1 4.1 1.6v2.6a2 2 0 0 1-2 2A16.6 16.6 0 0 1 4.6 5.4a2 2 0 0 1 2-2z"/></g></symbol>
+  <!-- desen -->
+  <symbol id="i-creion" viewBox="0 0 24 24"><path d="M4 20l1-4.6L15.4 5a2.2 2.2 0 0 1 3.1 0l.5.5a2.2 2.2 0 0 1 0 3.1L8.6 19z"/><path fill="none" d="M13.4 7l3.6 3.6M5 15.4 8.6 19"/></symbol>
+  <symbol id="i-pensula" viewBox="0 0 24 24"><path fill="none" d="M20 4l-7.6 7.6"/><path d="M10.6 11.4l2 2c.8 2.6-1.4 5.6-4.6 6.2-1.8.3-3.4 0-4.4-.6 1.5-.6 2-1.6 2.1-2.9.2-2.6 2.4-4.9 4.9-4.7z"/></symbol>
+  <symbol id="i-radiera" viewBox="0 0 24 24"><path d="M4.4 13.6l8-8a2 2 0 0 1 2.8 0l4.2 4.2a2 2 0 0 1 0 2.8L11.4 20.6H8.2l-3.8-3.8a2.2 2.2 0 0 1 0-3.2z"/><path fill="none" d="M9 9l6 6M11.4 20.6H20"/></symbol>
+  <symbol id="i-anuleaza" viewBox="0 0 24 24"><path fill="none" d="M9 14.5 4 9.5l5-5M4 9.5h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <!-- conținut -->
+  <symbol id="i-stea" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.6l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-album" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path fill="none" d="M8.2 3v18"/><path d="M14.2 8.2l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/></symbol>
+  <symbol id="i-labirint" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.2"/><path fill="none" d="M7.5 3v6h4.5M16.5 7.5v5.5h-5V17M7.5 13v8M16.5 17v4"/></symbol>
+  <symbol id="i-cifre" viewBox="0 0 24 24"><path fill="none" d="M3.4 9.2 5.6 7.6v9M9 9.4c0-2.3 4-2.3 4 0 0 2-4 4.2-4 7.2h4M16.4 7.8h4l-2.4 3.2c2.8 0 3 5.6.2 5.6-.9 0-1.5-.4-1.8-.9"/></symbol>
+  <symbol id="i-litere" viewBox="0 0 24 24"><path fill="none" d="M5.6 19.5 12 4.5l6.4 15M8.2 13.6h7.6"/></symbol>
+  <symbol id="i-forme" viewBox="0 0 24 24"><path d="M7 3.6l4 7H3z"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.4"/><circle cx="12" cy="17" r="3.8"/></symbol>
+  <symbol id="i-grafism" viewBox="0 0 24 24"><path fill="none" d="M2.8 8.2c2.3-3 4.3-3 6.1 0s3.9 3 6.1 0 4.2-3 6.2 0M2.8 16.2c2.3-3 4.3-3 6.1 0s3.9 3 6.1 0 4.2-3 6.2 0"/></symbol>
+  <symbol id="i-harta" viewBox="0 0 24 24"><path d="M3 6.6 9 4l6 2.6L21 4v13.4L15 20l-6-2.6L3 20z"/><path fill="none" d="M9 4v13.4M15 6.6V20"/></symbol>
+  <symbol id="i-fise" viewBox="0 0 24 24"><path d="M6.4 3h8l4.2 4.2V19a2 2 0 0 1-2 2H6.4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path fill="none" d="M14.4 3v4.2h4.2M8 12.4h7M8 16.4h5"/></symbol>
+  <symbol id="i-joc" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.4" cy="8.4" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.6" cy="15.6" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.6" cy="8.4" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.4" cy="15.6" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <!-- sistem / zona părinte -->
+  <symbol id="i-setari" viewBox="0 0 24 24"><path d="M10.21 4.82 10.61 2.1h2.78l.4 2.72 2.02.84 2.21-1.65 1.97 1.97-1.65 2.21.84 2.02 2.72.4v2.78l-2.72.4-.84 2.02 1.65 2.21-1.97 1.97-2.21-1.65-2.02.84-.4 2.72h-2.78l-.4-2.72-2.02-.84-2.21 1.65-1.97-1.97 1.65-2.21-.84-2.02-2.72-.4v-2.78l2.72-.4.84-2.02-1.65-2.21 1.97-1.97 2.21 1.65z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-lacat" viewBox="0 0 24 24"><rect x="4" y="10.6" width="16" height="10.4" rx="2.4"/><path fill="none" d="M7.6 10.6V7.4a4.4 4.4 0 0 1 8.8 0v3.2M12 14.6v2.4"/></symbol>
+  <symbol id="i-profil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><circle cx="12" cy="10" r="3.2"/><path fill="none" d="M6.4 18.4a6.6 6.6 0 0 1 11.2 0"/></symbol>
+  <symbol id="i-schimba" viewBox="0 0 24 24"><path fill="none" d="M4.5 8.5h14M15 5l3.5 3.5L15 12M19.5 15.5h-14M9 12l-3.5 3.5L9 19"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-bifa" viewBox="0 0 24 24"><path fill="none" d="M4.6 12.6l4.6 4.6L19.4 7"/></symbol>
+  <symbol id="i-inchide" viewBox="0 0 24 24"><path fill="none" d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/></symbol>
+  <symbol id="i-meniu" viewBox="0 0 24 24"><path fill="none" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-cauta" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.6"/><path fill="none" d="M15.4 15.4 20 20"/></symbol>
+  <symbol id="i-mai-mult" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-jos" viewBox="0 0 24 24"><path fill="none" d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-stanga" viewBox="0 0 24 24"><path fill="none" d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-dreapta" viewBox="0 0 24 24"><path fill="none" d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path fill="none" d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-ceas" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path fill="none" d="M12 7.2V12l3.2 2"/></symbol>
+</svg>
+
+<div id="topctl">
+  <select id="dirSel" title="Direcția vizuală (doar tokenii se schimbă)" aria-label="Direcție">
+    <option value="a">A · Grădina însorită</option><option value="b">B · Cer de seară</option><option value="c">C · Creioane colorate</option>
+  </select>
+  <button class="ds-btn" type="button" onclick="copyFullSystem()" title="Prompt pentru instalarea sau actualizarea întregului design system">⤓ Instalează design system-ul</button>
+  <select id="langSel" title="Limbajul țintă pentru „Copiază ca prompt”" aria-label="Limbaj"></select>
+  <button id="devToggle" type="button" onclick="toggleDev()">◧ Dev Mode</button>
+</div>
+<aside id="inspector"><button class="iclose" type="button" onclick="closeInspector()" aria-label="Închide"><svg class="ico"><use href="#i-inchide"/></svg></button><div id="inspectorBody"></div></aside>
+<div class="copied" id="copied">Copiat</div>
+
+<nav class="side">
+  <div class="brand">Jocul Carlei<small>Design system · Material 3 · tabletă 1280×800</small></div>
+  <a class="concept-link" href="concept.html" data-keepdir>◳ &nbsp;Concept preview &nbsp;→</a>
+  <a href="icons.html" data-keepdir>Setul de iconițe ↗</a>
+  <div class="grp">Fundamente</div>
+  <a href="#culori">Culori</a><a href="#tipografie">Tipografie</a><a href="#forma">Formă</a><a href="#elevatie">Elevație</a><a href="#stari">Straturi de stare</a>
+  <a href="#spatiere">Spațiere</a><a href="#tinte">Ținte și margini</a><a href="#miscare">Mișcare</a><a href="#iconite">Iconițe</a><a href="#paleta">Paleta de colorat</a>
+  <div class="grp">Extensii Jocul Carlei</div>
+  <a href="#buton-mare">Buton-țintă mare</a><a href="#card-profil">Card de profil</a><a href="#butoane-fixe">Butoane fixe</a><a href="#bulina">Bulină de culoare</a>
+  <a href="#statie">Stație · traseul zilei</a><a href="#sticker">Sticker</a><a href="#tastatura">Tastatura telefonului</a><a href="#poarta">Poarta pentru părinte</a>
+  <a href="#fisa">Card de fișă</a><a href="#bula">Bula educatoarei</a>
+  <div class="grp">Acțiuni</div>
+  <a href="#butoane">Butoane</a><a href="#butoane-iconita">Butoane-iconiță</a><a href="#fab">FAB</a><a href="#segmentate">Butoane segmentate</a>
+  <div class="grp">Comunicare</div>
+  <a href="#insigna">Insignă</a><a href="#progres">Indicatori de progres</a><a href="#snackbar">Snackbar</a><a href="#tooltip">Tooltip</a>
+  <div class="grp">Containere</div>
+  <a href="#card">Card</a><a href="#carusel">Carusel</a><a href="#separator">Separator</a><a href="#liste">Liste</a><a href="#bottom-sheet">Bottom sheet</a><a href="#dialog">Dialog</a>
+  <div class="grp">Navigare</div>
+  <a href="#bara-sus">Bara de sus</a><a href="#bara-navigare">Bara de navigare</a><a href="#sina-navigare">Șina de navigare</a><a href="#sertar">Sertar de navigare</a>
+  <a href="#file">File (tabs)</a><a href="#cautare">Căutare</a><a href="#meniu">Meniu</a>
+  <div class="grp">Selecție</div>
+  <a href="#checkbox">Checkbox</a><a href="#chips">Chips</a><a href="#radio">Radio</a><a href="#switch">Switch</a><a href="#slider">Slider</a><a href="#data">Selector de dată</a><a href="#ora">Selector de oră</a>
+  <div class="grp">Câmpuri text</div>
+  <a href="#camp-text">Câmp text</a>
+</nav>
+
+<main>
+  <header style="margin-bottom:var(--space-7)">
+    <div class="t-display-m">Jocul Carlei — design system</div>
+    <p class="sec-desc" style="margin-top:var(--space-3)">Tokeni + componente pentru un joc educativ pe tabletă (landscape, 1280×800 dp) pentru copii de 3–6 ani care încă nu citesc. Sursa unică: <code>styles.css</code>. Comută direcția din dreapta-sus (se schimbă <b>doar tokenii</b>). Pornește <b>Dev Mode</b> și atinge o componentă ca să vezi proprietățile, tokenii și metricile; folosește <b>Copiază ca prompt</b> ca s-o implementezi (Flutter primul).</p>
+    <span class="dirnote" id="dirNote"></span>
+  </header>
+
+  <!-- ===================== FUNDAMENTE ===================== -->
+  <section id="culori"><h2 class="sec">Culori</h2>
+    <p class="sec-desc">Rampă tonală OKLCH din semințele direcției; fiecare umplere are perechea <code>--on-*</code>. Raportul WCAG e calculat <b>live</b> din valorile tokenilor (text ≥ 4.5:1, contururi/UI ≥ 3:1). Culorile de domeniu sunt date (carduri, stații, chips) — nu familia de interacțiune.</p>
+    <div class="pairs" id="pairsMain"></div>
+    <h3 class="cat" style="margin-top:var(--space-6)">Suprafețe, contururi, tonuri puternice</h3>
+    <div class="pairs" id="pairsSurf"></div>
+    <h3 class="cat" style="margin-top:var(--space-6)">Domenii: numere · litere · logică · grafisme · lumea · colorat</h3>
+    <div class="pairs" id="pairsDom"></div>
+  </section>
+
+  <section id="tipografie"><h2 class="sec">Tipografie</h2>
+    <p class="sec-desc">Fredoka pentru display/headline (rotunjit, prietenos), Andika pentru tot ce se citește (a și g cu o singură buclă, gândit pentru cititori începători). Textul e secundar: copilul primește eticheta vorbită; textul servește adultului și recunoașterii vizuale. Diacritice cu virgulă: ș ț Ș Ț.</p>
+    <div id="typeList"></div></section>
+
+  <section id="forma"><h2 class="sec">Formă</h2>
+    <p class="sec-desc">Scara M3 none → full. A: foarte rotunjit; B: rotunjit moale; C: mai „creionat”, colțuri mai strânse. <code>--shape-button</code> = forma butoanelor M3 din zona părinte.</p>
+    <div class="stage" id="shapeList"></div></section>
+
+  <section id="elevatie"><h2 class="sec">Elevație</h2>
+    <p class="sec-desc">Nivelurile 0–5. A: umbră moale caldă. B: adâncime tonală (pașii <code>--surface-container-*</code> duc ierarhia, umbrele abia se văd). C: plat, decalaj dur fără blur, ca hârtia decupată.</p>
+    <div class="stage" id="elevList"></div></section>
+
+  <section id="stari"><h2 class="sec">Straturi de stare</h2>
+    <p class="sec-desc">Un strat în culoarea conținutului peste umplere, cu opacitățile M3. La copil, „apăsat” adaugă și o micșorare (<code>--press-scale</code>) cu revenire elastică.</p>
+    <div class="stage">
+      <div class="cell"><div class="buton-mare" data-insp="buton-mare"><svg class="ico"><use href="#i-stea"/></svg>Normal</div><div class="spec">0</div></div>
+      <div class="cell"><div class="buton-mare is-hover" data-insp="buton-mare"><svg class="ico"><use href="#i-stea"/></svg>Hover</div><div class="spec">--state-hover</div></div>
+      <div class="cell"><div class="buton-mare is-focus" data-insp="buton-mare"><svg class="ico"><use href="#i-stea"/></svg>Focus</div><div class="spec">--focus-ring</div></div>
+      <div class="cell"><div class="buton-mare is-pressed" data-insp="buton-mare"><svg class="ico"><use href="#i-stea"/></svg>Apăsat</div><div class="spec">--state-pressed</div></div>
+      <div class="cell l" style="max-width:280px"><div class="spec" id="stateVals" style="text-align:left"></div></div>
+    </div></section>
+
+  <section id="spatiere"><h2 class="sec">Spațiere</h2>
+    <p class="sec-desc">Grilă de 4 dp, un singur set de pași, plus roluri semantice: <code>--gap-related</code> &lt; <code>--gap-section</code> &lt; <code>--gap-major</code>.</p>
+    <div id="spacingList"></div></section>
+
+  <section id="tinte"><h2 class="sec">Ținte și margini</h2>
+    <p class="sec-desc">Orice control atins de copil are minimum <code>--target-min</code> (128 dp); intrările principale <code>--target-l</code> (160 dp). Nimic interactiv în banda <code>--edge-safe</code> (28 dp) de la marginea ecranului. Zona părinte folosește ținte M3 de 48 dp. Max 4–6 alegeri pe ecran.</p>
+    <div class="stage">
+      <div class="cell"><div class="tgt" style="width:var(--target-parent);height:var(--target-parent)">48</div><div class="spec">--target-parent</div></div>
+      <div class="cell"><div class="tgt" style="width:var(--target-min);height:var(--target-min)">128</div><div class="spec">--target-min</div></div>
+      <div class="cell"><div class="tgt" style="width:var(--target-l);height:var(--target-l)">160</div><div class="spec">--target-l</div></div>
+      <div class="cell"><div class="edge-demo"><span>--edge-safe 28</span></div><div class="spec">ecran 1280×800 (scalat) · zona sigură</div></div>
+    </div></section>
+
+  <section id="miscare"><h2 class="sec">Mișcare</h2>
+    <p class="sec-desc">Scurtă și cu rost: confirmare la atingere, inelul de numărătoare, o revenire elastică ușoară. Fără animații decorative în buclă pe ecranele copilului. Cu <code>prefers-reduced-motion</code>, inelul scade în 4 pași de câte o secundă.</p>
+    <div class="stage">
+      <div class="cell l" style="min-width:320px"><div class="spec" id="motionVals" style="text-align:left"></div></div>
+      <div class="cell"><div class="buton-mare armabil is-armed" data-insp="buton-mare"><svg class="ico"><use href="#i-fise"/></svg>Fișele zilei</div><div class="spec">--arm-duration · inel</div></div>
+    </div></section>
+
+  <section id="iconite"><h2 class="sec">Iconițe</h2>
+    <p class="sec-desc">Sprite SVG inline, stil Material outlined, geometrie originală cu capete rotunde: <code>stroke:currentColor; stroke-width:var(--icon-stroke)</code>. A: linie 2.25; B: duotone (umplere 18%); C: linie groasă 2.6, de creion. Niciodată emoji. Listă completă: <a href="icons.html" data-keepdir>icons.html</a>.</p>
+    <div class="iconGrid" id="iconGrid"></div></section>
+
+  <section id="paleta"><h2 class="sec">Paleta de colorat</h2>
+    <p class="sec-desc">Culorile cu care desenează copilul (<code>--paint-*</code>) — conținut, identice în toate direcțiile. Se aleg cu Bulina de culoare.</p>
+    <div class="stage" id="paintList"></div></section>
+
+  <!-- ===================== EXTENSII ===================== -->
+  <h3 class="cat">Extensii Jocul Carlei · ecranele copilului</h3>
+
+  <section id="buton-mare"><h2 class="sec">Buton-țintă mare</h2>
+    <p class="sec-desc">Iconiță + etichetă scurtă (eticheta e și vorbită). Stări: normal, apăsat, <b>ARMAT</b> (prima atingere: se ridică, își spune numele, inelul <code>--ring</code> se golește în <code>--arm-duration</code>; a doua atingere în fereastră îl activează), dezactivat. Mărimi 128 și 160.</p>
+    <div class="stage">
+      <div class="cell"><div class="buton-mare" data-insp="buton-mare"><svg class="ico"><use href="#i-fise"/></svg>Fișe</div><div class="spec">normal · 128</div></div>
+      <div class="cell"><div class="buton-mare is-pressed" data-insp="buton-mare"><svg class="ico"><use href="#i-fise"/></svg>Fișe</div><div class="spec">apăsat</div></div>
+      <div class="cell"><div class="buton-mare armabil is-armed" data-insp="buton-mare"><svg class="ico"><use href="#i-fise"/></svg>Fișe</div><div class="spec">ARMAT · inel 4 s</div></div>
+      <div class="cell"><div class="buton-mare is-disabled" data-insp="buton-mare"><svg class="ico"><use href="#i-lacat"/></svg>Fișe</div><div class="spec">dezactivat</div></div>
+    </div>
+    <div class="stage">
+      <div class="cell"><div class="buton-mare buton-mare--160" data-insp="buton-mare"><svg class="ico"><use href="#i-fise"/></svg>Fișele zilei</div><div class="spec">normal · 160</div></div>
+      <div class="cell"><div class="buton-mare buton-mare--160 is-pressed" data-insp="buton-mare"><svg class="ico"><use href="#i-fise"/></svg>Fișele zilei</div><div class="spec">apăsat · 160</div></div>
+      <div class="cell"><div class="buton-mare buton-mare--160 armabil is-armed" data-insp="buton-mare"><svg class="ico"><use href="#i-fise"/></svg>Fișele zilei</div><div class="spec">ARMAT · 160</div></div>
+      <div class="cell"><div class="buton-mare buton-mare--160 is-disabled" data-insp="buton-mare"><svg class="ico"><use href="#i-lacat"/></svg>Fișele zilei</div><div class="spec">dezactivat · 160</div></div>
+    </div>
+    <div class="stage">
+      <div class="cell"><div class="buton-mare buton-mare--tonal" data-insp="buton-mare"><svg class="ico"><use href="#i-pensula"/></svg>Colorează</div><div class="spec">tonal</div></div>
+      <div class="cell"><div class="buton-mare buton-mare--tertiar" data-insp="buton-mare"><svg class="ico"><use href="#i-joc"/></svg>Joacă-te</div><div class="spec">terțiar</div></div>
+      <div class="cell"><div class="buton-mare buton-mare--suprafata" data-insp="buton-mare"><svg class="ico"><use href="#i-telefon"/></svg>Telefonul</div><div class="spec">suprafață</div></div>
+      <div class="cell"><div class="buton-mare buton-mare--domeniu dom-numere" data-insp="buton-mare"><span class="cifra">5</span></div><div class="spec">domeniu · cifră</div></div>
+      <div class="cell"><div class="buton-mare buton-mare--domeniu dom-numere is-hint" data-insp="buton-mare"><span class="cifra">5</span></div><div class="spec">indiciu (--hint)</div></div>
+      <div class="cell"><div class="buton-mare is-correct" data-insp="buton-mare"><span class="cifra">5</span></div><div class="spec">corect</div></div>
+    </div></section>
+
+  <section id="card-profil"><h2 class="sec">Card de profil</h2>
+    <p class="sec-desc">Avatar rotund + nume (numele e și rostit). Ecranul „Cine se joacă?”. Varianta „+ Profil nou” duce, prin poarta pentru părinte, la crearea profilului. Avatarul e un loc pentru ilustrație; până atunci, inițiala.</p>
+    <div class="stage">
+      <div class="cell"><div class="profil-card armabil" data-insp="card-profil"><div class="avatar">C</div><div class="nume">Carla</div></div><div class="spec">normal</div></div>
+      <div class="cell"><div class="profil-card armabil is-armed" data-insp="card-profil" style="--avatar-bg:var(--secondary-container);--avatar-on:var(--on-secondary-container)"><div class="avatar">A</div><div class="nume">Andrei</div></div><div class="spec">ARMAT</div></div>
+      <div class="cell"><div class="profil-card is-pressed" data-insp="card-profil" style="--avatar-bg:var(--tertiary-container);--avatar-on:var(--on-tertiary-container)"><div class="avatar">M</div><div class="nume">Maia</div></div><div class="spec">apăsat</div></div>
+      <div class="cell"><div class="profil-card profil-card--nou" data-insp="card-profil"><div class="avatar"><svg class="ico"><use href="#i-plus"/></svg></div><div class="nume">Profil nou</div></div><div class="spec">+ Profil nou</div></div>
+    </div></section>
+
+  <section id="butoane-fixe"><h2 class="sec">Butoane fixe Acasă / Repetă / Înapoi</h2>
+    <p class="sec-desc">Mereu în aceleași colțuri (la ≥ 28 dp de margine). Acasă și Înapoi sunt navigare → folosesc „ascultă, apoi apasă” (ARMAT). Repetă (difuzor) acționează imediat: educatoarea repetă instrucțiunea.</p>
+    <div class="stage">
+      <div class="cell"><div class="buton-fix armabil" data-insp="butoane-fixe" aria-label="Acasă"><svg class="ico"><use href="#i-acasa"/></svg></div><div class="spec">Acasă</div></div>
+      <div class="cell"><div class="buton-fix armabil is-armed" data-insp="butoane-fixe" aria-label="Acasă"><svg class="ico"><use href="#i-acasa"/></svg></div><div class="spec">Acasă · ARMAT</div></div>
+      <div class="cell"><div class="buton-fix buton-fix--repeta" data-insp="butoane-fixe" aria-label="Repetă"><svg class="ico"><use href="#i-repeta"/></svg></div><div class="spec">Repetă</div></div>
+      <div class="cell"><div class="buton-fix buton-fix--repeta is-speaking" data-insp="butoane-fixe" aria-label="Repetă"><svg class="ico"><use href="#i-repeta"/></svg></div><div class="spec">Repetă · vorbește</div></div>
+      <div class="cell"><div class="buton-fix armabil" data-insp="butoane-fixe" aria-label="Înapoi"><svg class="ico"><use href="#i-inapoi"/></svg></div><div class="spec">Înapoi</div></div>
+      <div class="cell"><div class="buton-fix is-pressed" data-insp="butoane-fixe" aria-label="Înapoi"><svg class="ico"><use href="#i-inapoi"/></svg></div><div class="spec">Înapoi · apăsat</div></div>
+    </div></section>
+
+  <section id="bulina"><h2 class="sec">Bulină de culoare</h2>
+    <p class="sec-desc">Alegerea culorii în „Colorează”. Pata de 88 dp într-o țintă de 128 dp. Selectat: pata crește, inel <code>--ring</code> și bifă. Culoarea e rostită („roșu”). Max 6 bulinuțe vizibile odată.</p>
+    <div class="stage" id="bulinaList"></div></section>
+
+  <section id="statie"><h2 class="sec">Stație din traseul zilei</h2>
+    <p class="sec-desc">Indicator de progres (nu e buton): făcută ✓, curentă (mare, culoarea domeniului + inel), urmează (lacăt). Traseul arată 6 stații ale zilei.</p>
+    <div class="stage">
+      <div class="cell"><div class="statie statie--facuta" data-insp="statie"><svg class="ico"><use href="#i-bifa"/></svg></div><div class="spec">făcută</div></div>
+      <div class="cell"><div class="statie statie--curenta dom-numere" data-insp="statie"><svg class="ico"><use href="#i-cifre"/></svg></div><div class="spec">curentă</div></div>
+      <div class="cell"><div class="statie statie--urmeaza" data-insp="statie"><svg class="ico"><use href="#i-lacat"/></svg></div><div class="spec">urmează</div></div>
+    </div>
+    <div class="stage">
+      <div class="cell l"><div class="traseu" data-insp="statie">
+        <div class="statie statie--facuta"><svg class="ico"><use href="#i-bifa"/></svg></div><div class="leg is-done"></div>
+        <div class="statie statie--facuta"><svg class="ico"><use href="#i-bifa"/></svg></div><div class="leg is-done"></div>
+        <div class="statie statie--curenta dom-numere"><svg class="ico"><use href="#i-cifre"/></svg></div><div class="leg"></div>
+        <div class="statie statie--urmeaza"><svg class="ico"><use href="#i-lacat"/></svg></div><div class="leg"></div>
+        <div class="statie statie--urmeaza"><svg class="ico"><use href="#i-lacat"/></svg></div><div class="leg"></div>
+        <div class="statie statie--urmeaza"><svg class="ico"><use href="#i-stea"/></svg></div>
+      </div><div class="spec">traseu · 6 stații · curenta = 3</div></div>
+    </div></section>
+
+  <section id="sticker"><h2 class="sec">Sticker</h2>
+    <p class="sec-desc">În album: colectat (ilustrație, ușor rotit), nou (abia primit, halou <code>--hint</code>), loc gol (contur punctat). Ilustrațiile vin din pipeline-ul separat.</p>
+    <div class="stage">
+      <div class="cell"><div class="sticker sticker--colectat" data-insp="sticker"><div class="ilustratie">Sticker<br>arici</div></div><div class="spec">colectat</div></div>
+      <div class="cell"><div class="sticker sticker--colectat sticker--nou" data-insp="sticker"><div class="ilustratie">Sticker<br>brad</div></div><div class="spec">nou</div></div>
+      <div class="cell"><div class="sticker sticker--gol" data-insp="sticker"><svg class="ico"><use href="#i-stea"/></svg></div><div class="spec">loc gol</div></div>
+    </div></section>
+
+  <section id="tastatura"><h2 class="sec">Tastatura telefonului</h2>
+    <p class="sec-desc">Telefonul de jucărie: ecran cu numărul, taste 0–9 * # de 128 dp, apel (verde) și închide (roșu) de 160 dp. Fiecare tastă își rostește cifra. Animalele prietene răspund după „apel”.</p>
+    <div class="stage">
+      <div class="telefon" data-insp="tastatura">
+        <div class="telefon-stanga">
+          <div class="telefon-ecran">0 7 2 1</div>
+          <div class="tastatura">
+            <div class="tasta">1</div><div class="tasta">2</div><div class="tasta">3</div>
+            <div class="tasta">4</div><div class="tasta is-pressed">5</div><div class="tasta">6</div>
+            <div class="tasta">7</div><div class="tasta">8</div><div class="tasta">9</div>
+            <div class="tasta">*</div><div class="tasta">0</div><div class="tasta">#</div>
+          </div>
+        </div>
+        <div class="telefon-actiuni">
+          <div class="tasta tasta--apel" aria-label="Sună"><svg class="ico"><use href="#i-telefon"/></svg></div>
+          <div class="tasta tasta--inchide" aria-label="Închide"><svg class="ico"><use href="#i-inchide-apel"/></svg></div>
+        </div>
+      </div>
+    </div></section>
+
+  <section id="poarta"><h2 class="sec">Poarta pentru părinte</h2>
+    <p class="sec-desc">Protejează zona părinte: o adunare cu două cifre și 4 variante mari. Copilul aude „Roagă un adult să te ajute”. Greșit: clatină ușor, fără penalizare sonoră. Fără limită de timp.</p>
+    <div class="stage">
+      <div class="poarta" data-insp="poarta">
+        <div class="poarta-cap"><svg class="ico"><use href="#i-lacat"/></svg>Pentru adulți</div>
+        <div class="poarta-intrebare">Roagă un adult: 23 + 18 = ?</div>
+        <div class="poarta-variante">
+          <div class="buton-mare buton-mare--suprafata"><span class="cifra">31</span></div>
+          <div class="buton-mare buton-mare--suprafata"><span class="cifra">41</span></div>
+          <div class="buton-mare buton-mare--suprafata"><span class="cifra">51</span></div>
+          <div class="buton-mare buton-mare--suprafata"><span class="cifra">42</span></div>
+        </div>
+        <div class="poarta-nota">Întrebarea se schimbă la fiecare deschidere.</div>
+      </div>
+      <div class="cell"><div class="row">
+        <div class="cell"><div class="buton-mare buton-mare--suprafata" data-insp="poarta"><span class="cifra" style="font:var(--type-display-s)">31</span></div><div class="spec">normal</div></div>
+        <div class="cell"><div class="buton-mare buton-mare--suprafata is-wrong" data-insp="poarta"><span class="cifra" style="font:var(--type-display-s)">51</span></div><div class="spec">greșit</div></div>
+        <div class="cell"><div class="buton-mare is-correct" data-insp="poarta"><span class="cifra" style="font:var(--type-display-s)">41</span></div><div class="spec">corect</div></div>
+      </div></div>
+    </div></section>
+
+  <section id="fisa"><h2 class="sec">Card de fișă / activitate</h2>
+    <p class="sec-desc">Fișă generată zilnic, colorată după domeniu: bandă cu culoarea domeniului + iconiță/ilustrație, titlu scurt, stare (nouă / făcută ✓). E navigare → poate fi ARMAT.</p>
+    <div class="stage" id="fisaList">
+      <div class="cell"><div class="fisa dom-numere armabil is-armed" data-insp="fisa"><div class="fisa-banda"><svg class="ico"><use href="#i-cifre"/></svg></div><div class="fisa-corp"><div><div class="fisa-titlu">Numără clopoțeii</div><div class="fisa-domeniu">Numere</div></div><div class="fisa-stare"><svg class="ico"><use href="#i-stea"/></svg></div></div></div><div class="spec">numere · ARMAT</div></div>
+      <div class="cell"><div class="fisa dom-litere armabil is-done" data-insp="fisa"><div class="fisa-banda"><svg class="ico"><use href="#i-litere"/></svg></div><div class="fisa-corp"><div><div class="fisa-titlu">Litera A</div><div class="fisa-domeniu">Litere</div></div><div class="fisa-stare"><svg class="ico"><use href="#i-bifa"/></svg></div></div></div><div class="spec">litere · făcută</div></div>
+      <div class="cell"><div class="fisa dom-logica armabil" data-insp="fisa"><div class="fisa-banda"><svg class="ico"><use href="#i-labirint"/></svg></div><div class="fisa-corp"><div><div class="fisa-titlu">Labirintul ursului</div><div class="fisa-domeniu">Logică</div></div><div class="fisa-stare"><svg class="ico"><use href="#i-stea"/></svg></div></div></div><div class="spec">logică</div></div>
+      <div class="cell"><div class="fisa dom-grafisme armabil" data-insp="fisa"><div class="fisa-banda"><svg class="ico"><use href="#i-grafism"/></svg></div><div class="fisa-corp"><div><div class="fisa-titlu">Valuri pe mare</div><div class="fisa-domeniu">Grafisme</div></div><div class="fisa-stare"><svg class="ico"><use href="#i-stea"/></svg></div></div></div><div class="spec">grafisme</div></div>
+      <div class="cell"><div class="fisa dom-lumea armabil" data-insp="fisa"><div class="fisa-banda"><svg class="ico"><use href="#i-harta"/></svg></div><div class="fisa-corp"><div><div class="fisa-titlu">Harta României</div><div class="fisa-domeniu">Lumea</div></div><div class="fisa-stare"><svg class="ico"><use href="#i-stea"/></svg></div></div></div><div class="spec">lumea</div></div>
+      <div class="cell"><div class="fisa dom-colorat armabil is-pressed" data-insp="fisa"><div class="fisa-banda"><svg class="ico"><use href="#i-pensula"/></svg></div><div class="fisa-corp"><div><div class="fisa-titlu">Colorează bradul</div><div class="fisa-domeniu">Colorat</div></div><div class="fisa-stare"><svg class="ico"><use href="#i-stea"/></svg></div></div></div><div class="spec">colorat · apăsat</div></div>
+    </div></section>
+
+  <section id="bula"><h2 class="sec">Bula de vorbire a educatoarei</h2>
+    <p class="sec-desc">Ce spune doamna educatoare (TTS în română), afișat ca text secundar pentru adult. În timp ce vorbește apar undele (culoarea inelului). Locul avatarului e un placeholder etichetat.</p>
+    <div class="stage" style="flex-direction:column">
+      <div class="vorbire" data-insp="bula"><div class="avatar-slot">Educatoarea<br>(ilustrație)</div>
+        <div class="bula is-speaking">Bună, Carla!<span class="bula-sub">Ce vrei să facem azi?</span><span class="unde"><i></i><i></i><i></i></span></div></div>
+      <div class="vorbire" data-insp="bula" style="--avatar-size:96px"><div class="avatar-slot">Educ.</div>
+        <div class="bula">Câți clopoței vezi? Atinge cifra potrivită.</div></div>
+    </div></section>
+
+  <!-- ===================== MATERIAL 3 ===================== -->
+  <h3 class="cat">Material 3 · Acțiuni <span class="spec" style="text-transform:none;letter-spacing:0">(zona părinte și setări: ținte 48 dp)</span></h3>
+
+  <section id="butoane"><h2 class="sec">Butoane</h2>
+    <p class="sec-desc">elevated / filled / filled-tonal / outlined / text × activ / hover / focus / apăsat / dezactivat.</p>
+    <div class="stage"><div class="matrix" id="btnMatrix" style="grid-template-columns:120px repeat(5,auto)"></div></div></section>
+
+  <section id="butoane-iconita"><h2 class="sec">Butoane-iconiță</h2>
+    <p class="sec-desc">standard / filled / tonal / outlined, plus comutator (selectat / neselectat).</p>
+    <div class="stage">
+      <div class="cell"><div class="icon-btn" data-insp="butoane-iconita"><svg class="ico"><use href="#i-setari"/></svg></div><div class="spec">standard</div></div>
+      <div class="cell"><div class="icon-btn icon-btn--filled" data-insp="butoane-iconita"><svg class="ico"><use href="#i-plus"/></svg></div><div class="spec">filled</div></div>
+      <div class="cell"><div class="icon-btn icon-btn--tonal" data-insp="butoane-iconita"><svg class="ico"><use href="#i-creion"/></svg></div><div class="spec">tonal</div></div>
+      <div class="cell"><div class="icon-btn icon-btn--outlined" data-insp="butoane-iconita"><svg class="ico"><use href="#i-mai-mult"/></svg></div><div class="spec">outlined</div></div>
+      <div class="cell"><div class="icon-btn is-toggle" data-insp="butoane-iconita"><svg class="ico"><use href="#i-stea"/></svg></div><div class="spec">comutator · off</div></div>
+      <div class="cell"><div class="icon-btn is-toggle is-selected" data-insp="butoane-iconita"><svg class="ico"><use href="#i-stea"/></svg></div><div class="spec">comutator · on</div></div>
+      <div class="cell"><div class="icon-btn icon-btn--filled is-pressed" data-insp="butoane-iconita"><svg class="ico"><use href="#i-plus"/></svg></div><div class="spec">apăsat</div></div>
+      <div class="cell"><div class="icon-btn icon-btn--filled is-disabled" data-insp="butoane-iconita"><svg class="ico"><use href="#i-plus"/></svg></div><div class="spec">dezactivat</div></div>
+    </div></section>
+
+  <section id="fab"><h2 class="sec">FAB</h2>
+    <p class="sec-desc">regular / small / large / extended — în zona părinte (ex. „Profil nou”).</p>
+    <div class="stage" style="align-items:center">
+      <div class="cell"><div class="fab fab--small" data-insp="fab"><svg class="ico"><use href="#i-plus"/></svg></div><div class="spec">small</div></div>
+      <div class="cell"><div class="fab" data-insp="fab"><svg class="ico"><use href="#i-plus"/></svg></div><div class="spec">regular</div></div>
+      <div class="cell"><div class="fab fab--large" data-insp="fab"><svg class="ico"><use href="#i-plus"/></svg></div><div class="spec">large</div></div>
+      <div class="cell"><div class="fab fab--extended" data-insp="fab"><svg class="ico"><use href="#i-plus"/></svg>Profil nou</div><div class="spec">extended</div></div>
+    </div></section>
+
+  <section id="segmentate"><h2 class="sec">Butoane segmentate</h2>
+    <p class="sec-desc">Selecție simplă și multiplă.</p>
+    <div class="stage" style="flex-direction:column">
+      <div class="cell l"><div class="segmented" data-insp="segmentate"><div class="seg"><svg class="ico"><use href="#i-bifa"/></svg>Azi</div><div class="seg">Săptămâna</div><div class="seg">Luna</div></div><div class="spec">simplă</div></div>
+      <div class="cell l"><div class="segmented" data-insp="segmentate"><div class="seg is-selected"><svg class="ico"><use href="#i-bifa"/></svg>Numere</div><div class="seg is-selected"><svg class="ico"><use href="#i-bifa"/></svg>Litere</div><div class="seg">Logică</div><div class="seg">Lumea</div></div><div class="spec">multiplă</div></div>
+    </div></section>
+
+  <h3 class="cat">Material 3 · Comunicare</h3>
+  <section id="insigna"><h2 class="sec">Insignă</h2>
+    <p class="sec-desc">Mică (punct) și mare (număr).</p>
+    <div class="stage">
+      <div class="cell"><div class="badge-host icon-btn" data-insp="insigna"><svg class="ico"><use href="#i-setari"/></svg><span class="badge"></span></div><div class="spec">mică</div></div>
+      <div class="cell"><div class="badge-host icon-btn" data-insp="insigna"><svg class="ico"><use href="#i-profil"/></svg><span class="badge badge--large">3</span></div><div class="spec">mare</div></div>
+      <div class="cell"><div class="badge-host icon-btn" data-insp="insigna"><svg class="ico"><use href="#i-album"/></svg><span class="badge badge--large">12</span></div><div class="spec">mare · 2 cifre</div></div>
+    </div></section>
+
+  <section id="progres"><h2 class="sec">Indicatori de progres</h2>
+    <p class="sec-desc">Liniar și circular, determinat / nedeterminat. Indicatorul folosește <code>--ring</code> (≥ 3:1).</p>
+    <div class="stage" style="align-items:center">
+      <div class="cell"><div class="progress-linear" data-insp="progres" style="--val:60%"><i></i></div><div class="spec">liniar · 60%</div></div>
+      <div class="cell"><div class="progress-linear is-indeterminate" data-insp="progres"><i></i></div><div class="spec">liniar · nedeterminat</div></div>
+      <div class="cell"><svg class="progress-circular" data-insp="progres" viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="20"/><circle class="val" cx="24" cy="24" r="20"/></svg><div class="spec">circular · 65%</div></div>
+      <div class="cell"><svg class="progress-circular is-indeterminate" data-insp="progres" viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="20"/><circle class="val" cx="24" cy="24" r="20"/></svg><div class="spec">circular · nedeterminat</div></div>
+    </div></section>
+
+  <section id="snackbar"><h2 class="sec">Snackbar</h2>
+    <p class="sec-desc">Mesaj scurt pentru adult, cu sau fără acțiune.</p>
+    <div class="stage" style="flex-direction:column">
+      <div class="snackbar" data-insp="snackbar">Profilul Carlei a fost salvat.</div>
+      <div class="snackbar" data-insp="snackbar">Fișele de azi au fost regenerate.<span class="btn btn--text">Anulează</span></div>
+    </div></section>
+
+  <section id="tooltip"><h2 class="sec">Tooltip</h2>
+    <p class="sec-desc">plain și rich (zona părinte; copilul primește explicații vorbite, nu tooltipuri).</p>
+    <div class="stage">
+      <div class="cell"><span class="tooltip" data-insp="tooltip">Regenerează fișele</span><div class="spec">plain</div></div>
+      <div class="cell"><div class="tooltip tooltip--rich" data-insp="tooltip"><b>Ascultă, apoi apasă</b>Prima atingere spune numele butonului; a doua, în 4 secunde, îl deschide.<div style="margin-top:var(--space-1)"><span class="btn btn--text" style="padding:0">Schimbă durata</span></div></div><div class="spec">rich</div></div>
+    </div></section>
+
+  <h3 class="cat">Material 3 · Containere</h3>
+  <section id="card"><h2 class="sec">Card</h2>
+    <p class="sec-desc">elevated / filled / outlined.</p>
+    <div class="stage">
+      <div class="card card--elevated" data-insp="card" style="width:260px"><div class="t-title-m">Săptămâna Carlei</div><div class="t-body-s t-variant" style="margin-top:var(--space-1)">12 fișe terminate · 4 stickere noi</div></div>
+      <div class="card card--filled" data-insp="card" style="width:260px"><div class="t-title-m">Timp de joacă azi</div><div class="t-body-s t-variant" style="margin-top:var(--space-1)">25 de minute din 40</div></div>
+      <div class="card card--outlined" data-insp="card" style="width:260px"><div class="t-title-m">Domeniul preferat</div><div class="t-body-s t-variant" style="margin-top:var(--space-1)">Numere, apoi Lumea</div></div>
+    </div></section>
+
+  <section id="carusel"><h2 class="sec">Carusel</h2>
+    <p class="sec-desc">Elemente mari / medii / mici (M3 multi-browse) — ex. fișele săptămânii. Imaginile sunt placeholdere.</p>
+    <div class="stage"><div class="carousel" data-insp="carusel">
+      <div class="carousel-item carousel-item--l dom-numere">Luni · Numere</div>
+      <div class="carousel-item carousel-item--l dom-litere">Marți · Litere</div>
+      <div class="carousel-item carousel-item--m dom-lumea">Miercuri</div>
+      <div class="carousel-item carousel-item--s dom-logica"></div>
+    </div></div></section>
+
+  <section id="separator"><h2 class="sec">Separator</h2>
+    <p class="sec-desc">Lățime completă și indentat.</p>
+    <div class="stage" style="flex-direction:column;align-items:stretch;gap:var(--space-4)">
+      <div><div class="spec" style="text-align:left">complet</div><hr class="divider" data-insp="separator"></div>
+      <div><div class="spec" style="text-align:left">indentat (72)</div><hr class="divider divider--inset" data-insp="separator"></div>
+    </div></section>
+
+  <section id="liste"><h2 class="sec">Liste</h2>
+    <p class="sec-desc">Rânduri de una / două / trei linii, cu elemente la început și la final.</p>
+    <div class="stage"><div class="list" data-insp="liste" style="width:520px">
+      <div class="list-item"><svg class="ico lead-ico"><use href="#i-repeta"/></svg><div class="txt"><div class="h">Vocea educatoarei</div></div><div class="trail">Activă</div></div>
+      <hr class="divider">
+      <div class="list-item list-item--2"><div class="lead">C</div><div class="txt"><div class="h">Carla · 5 ani</div><div class="s">Ultima joacă: azi, 10:40</div></div><svg class="ico trail"><use href="#i-dreapta"/></svg></div>
+      <hr class="divider divider--inset">
+      <div class="list-item list-item--3 is-hover"><div class="lead" style="background:var(--secondary-container);color:var(--on-secondary-container)">A</div><div class="txt"><div class="h">Andrei · 3 ani</div><div class="s">Fișe mai scurte, fără litere. Ultima joacă: ieri, 17:15</div></div><svg class="ico trail"><use href="#i-dreapta"/></svg></div>
+    </div></div></section>
+
+  <section id="bottom-sheet"><h2 class="sec">Bottom sheet</h2>
+    <p class="sec-desc">Standard și modal (peste scrim).</p>
+    <div class="stage">
+      <div class="cell"><div class="frame-mini" style="width:420px;height:280px;display:flex;align-items:flex-end">
+        <div class="sheet" data-insp="bottom-sheet" style="width:100%"><div class="sheet-handle"></div><div class="t-title-m">Timp de joacă pe zi</div><div class="t-body-s t-variant" style="margin:var(--space-1) 0 var(--space-3)">După limită, educatoarea îi spune Carlei că e timpul de pauză.</div>
+          <div class="slider" style="--b:50%;width:100%"><div class="rail"></div><div class="fill"></div><div class="thumb"></div></div></div></div><div class="spec">standard</div></div>
+      <div class="cell"><div class="frame-mini" style="width:420px;height:280px;display:flex;align-items:flex-end"><div class="scrim"></div>
+        <div class="sheet" data-insp="bottom-sheet" style="width:100%"><div class="sheet-handle"></div>
+          <div class="list-item"><svg class="ico lead-ico"><use href="#i-creion"/></svg><div class="txt"><div class="h">Redenumește</div></div></div>
+          <div class="list-item"><svg class="ico lead-ico"><use href="#i-profil"/></svg><div class="txt"><div class="h">Schimbă avatarul</div></div></div></div></div><div class="spec">modal</div></div>
+    </div></section>
+
+  <section id="dialog"><h2 class="sec">Dialog</h2>
+    <p class="sec-desc">Basic și full-screen.</p>
+    <div class="stage">
+      <div class="cell"><div class="dialog" data-insp="dialog"><div class="d-ico"><svg class="ico ico--lg"><use href="#i-profil"/></svg></div><div class="d-h">Ștergi profilul lui Andrei?</div>
+        <div class="d-b">Stickerele și progresul lui se pierd. Acțiunea nu se poate anula.</div><div class="d-a"><span class="btn btn--text">Renunță</span><span class="btn btn--text" style="color:var(--error)">Șterge</span></div></div><div class="spec">basic</div></div>
+      <div class="cell"><div class="frame-mini" style="width:420px;height:300px"><div class="dialog dialog--full" data-insp="dialog">
+        <div class="topbar"><span class="icon-btn"><svg class="ico"><use href="#i-inchide"/></svg></span><div class="tb-t">Profil nou</div><span class="btn btn--text">Salvează</span></div>
+        <div style="padding:var(--space-4)"><div class="field field--outlined is-filled" style="width:100%"><div class="field-box"><div class="in"><span class="lab">Numele copilului</span><span class="val">Maia</span></div></div></div></div>
+      </div></div><div class="spec">full-screen</div></div>
+    </div></section>
+
+  <h3 class="cat">Material 3 · Navigare</h3>
+  <section id="bara-sus"><h2 class="sec">Bara de sus</h2>
+    <p class="sec-desc">center-aligned / small / medium / large (+ stare la derulare). Doar în zona părinte — ecranele copilului nu au app bar.</p>
+    <div class="stage" style="flex-direction:column;align-items:stretch;gap:var(--space-3)">
+      <div class="topbar topbar--center" data-insp="bara-sus"><span class="icon-btn"><svg class="ico"><use href="#i-inapoi"/></svg></span><div class="tb-t">Zona părinților</div><span class="icon-btn"><svg class="ico"><use href="#i-profil"/></svg></span></div>
+      <div class="topbar is-scrolled" data-insp="bara-sus"><span class="icon-btn"><svg class="ico"><use href="#i-inapoi"/></svg></span><div class="tb-t">Setări · derulat</div><span class="icon-btn"><svg class="ico"><use href="#i-cauta"/></svg></span><span class="icon-btn"><svg class="ico"><use href="#i-mai-mult"/></svg></span></div>
+      <div class="topbar topbar--medium" data-insp="bara-sus"><span class="icon-btn"><svg class="ico"><use href="#i-inapoi"/></svg></span><div class="sp"></div><span class="icon-btn"><svg class="ico"><use href="#i-calendar"/></svg></span><div class="tb-t">Progresul Carlei</div></div>
+      <div class="topbar topbar--large" data-insp="bara-sus"><span class="icon-btn"><svg class="ico"><use href="#i-inapoi"/></svg></span><div class="sp"></div><span class="icon-btn"><svg class="ico"><use href="#i-mai-mult"/></svg></span><div class="tb-t">Rapoarte săptămânale</div></div>
+    </div></section>
+
+  <section id="bara-navigare"><h2 class="sec">Bara de navigare</h2>
+    <p class="sec-desc">Navigarea de jos a zonei părinte (3–5 destinații).</p>
+    <div class="stage"><div class="navbar" data-insp="bara-navigare" style="width:560px">
+      <div class="nav-item is-selected"><span class="nav-ind"><svg class="ico"><use href="#i-acasa"/></svg></span>Acasă</div>
+      <div class="nav-item"><span class="nav-ind badge-host"><svg class="ico"><use href="#i-stea"/></svg><span class="badge" style="top:2px;right:16px"></span></span>Progres</div>
+      <div class="nav-item"><span class="nav-ind"><svg class="ico"><use href="#i-profil"/></svg></span>Profiluri</div>
+      <div class="nav-item"><span class="nav-ind"><svg class="ico"><use href="#i-setari"/></svg></span>Setări</div>
+    </div></div></section>
+
+  <section id="sina-navigare"><h2 class="sec">Șina de navigare</h2>
+    <p class="sec-desc">Varianta pentru tabletă landscape a zonei părinte.</p>
+    <div class="stage"><div class="navrail" data-insp="sina-navigare">
+      <div class="fab"><svg class="ico"><use href="#i-plus"/></svg></div>
+      <div class="nav-item is-selected"><span class="nav-ind"><svg class="ico"><use href="#i-acasa"/></svg></span>Acasă</div>
+      <div class="nav-item"><span class="nav-ind"><svg class="ico"><use href="#i-stea"/></svg></span>Progres</div>
+      <div class="nav-item"><span class="nav-ind"><svg class="ico"><use href="#i-profil"/></svg></span>Profiluri</div>
+      <div class="nav-item"><span class="nav-ind"><svg class="ico"><use href="#i-setari"/></svg></span>Setări</div>
+    </div></div></section>
+
+  <section id="sertar"><h2 class="sec">Sertar de navigare</h2>
+    <p class="sec-desc">Standard și modal.</p>
+    <div class="stage">
+      <div class="cell"><div class="drawer" data-insp="sertar"><h4>Zona părinților</h4>
+        <div class="drawer-item is-selected"><svg class="ico"><use href="#i-profil"/></svg>Profiluri<span class="trail">3</span></div>
+        <div class="drawer-item"><svg class="ico"><use href="#i-ceas"/></svg>Timp de joacă</div>
+        <div class="drawer-item"><svg class="ico"><use href="#i-fise"/></svg>Conținut</div>
+        <div class="drawer-item"><svg class="ico"><use href="#i-repeta"/></svg>Sunet și voce</div></div><div class="spec">standard</div></div>
+      <div class="cell"><div class="frame-mini" style="width:440px;height:300px"><div class="scrim"></div>
+        <div class="drawer drawer--modal" data-insp="sertar" style="position:absolute;left:0;top:0;bottom:0;width:300px">
+          <h4>Zona părinților</h4><div class="drawer-item"><svg class="ico"><use href="#i-profil"/></svg>Profiluri</div><div class="drawer-item is-selected"><svg class="ico"><use href="#i-ceas"/></svg>Timp de joacă</div><div class="drawer-item"><svg class="ico"><use href="#i-fise"/></svg>Conținut</div></div></div><div class="spec">modal</div></div>
+    </div></section>
+
+  <section id="file"><h2 class="sec">File (tabs)</h2>
+    <p class="sec-desc">primary (iconiță + etichetă, indicator scurt) și secondary (indicator pe toată lățimea).</p>
+    <div class="stage" style="flex-direction:column;align-items:stretch">
+      <div class="tabs tabs--primary" data-insp="file"><div class="tab is-selected"><svg class="ico"><use href="#i-calendar"/></svg>Azi</div><div class="tab"><svg class="ico"><use href="#i-stea"/></svg>Săptămâna</div><div class="tab"><svg class="ico"><use href="#i-harta"/></svg>Luna</div></div>
+      <div class="tabs tabs--secondary" data-insp="file"><div class="tab">Numere</div><div class="tab is-selected">Litere</div><div class="tab">Logică</div><div class="tab">Grafisme</div><div class="tab">Lumea</div></div>
+    </div></section>
+
+  <section id="cautare"><h2 class="sec">Căutare</h2>
+    <p class="sec-desc">Bara de căutare și vizualizarea extinsă cu rezultate.</p>
+    <div class="stage">
+      <div class="cell l"><div class="search-bar" data-insp="cautare" style="width:420px"><svg class="ico"><use href="#i-cauta"/></svg><span class="q">Caută o fișă…</span><span class="icon-btn"><svg class="ico"><use href="#i-profil"/></svg></span></div><div class="spec">bar</div></div>
+      <div class="cell l"><div class="search-view" data-insp="cautare" style="width:420px"><div class="search-bar"><svg class="ico"><use href="#i-inapoi"/></svg><span class="q has-value">clopo</span><span class="icon-btn"><svg class="ico"><use href="#i-inchide"/></svg></span></div><hr class="divider">
+        <div class="list-item"><svg class="ico lead-ico"><use href="#i-cifre"/></svg><div class="txt"><div class="h">Numără clopoțeii</div></div></div>
+        <div class="list-item"><svg class="ico lead-ico"><use href="#i-pensula"/></svg><div class="txt"><div class="h">Colorează clopoțelul</div></div></div></div><div class="spec">view</div></div>
+    </div></section>
+
+  <section id="meniu"><h2 class="sec">Meniu</h2>
+    <p class="sec-desc">Meniu dropdown (cu ancoră de selecție).</p>
+    <div class="stage">
+      <div class="cell l"><div class="select-anchor" data-insp="meniu"><span>Doamna educatoare</span><svg class="ico"><use href="#i-jos"/></svg></div>
+        <div class="menu" data-insp="meniu" style="margin-top:var(--space-1)">
+          <div class="menu-item is-hover"><svg class="ico"><use href="#i-repeta"/></svg>Doamna educatoare<span class="trail"><svg class="ico ico--inline"><use href="#i-bifa"/></svg></span></div>
+          <div class="menu-item"><svg class="ico"><use href="#i-repeta"/></svg>Voce mai rară</div>
+          <hr class="divider">
+          <div class="menu-item is-disabled"><svg class="ico"><use href="#i-plus"/></svg>Voce nouă (în curând)</div>
+        </div></div>
+    </div></section>
+
+  <h3 class="cat">Material 3 · Selecție</h3>
+  <section id="checkbox"><h2 class="sec">Checkbox</h2>
+    <p class="sec-desc">bifat / nebifat / nedeterminat / eroare / dezactivat; ținta 48.</p>
+    <div class="stage">
+      <label class="ctl" data-insp="checkbox"><span class="hit"><span class="checkbox is-indeterminate"></span></span>Toate domeniile</label>
+      <label class="ctl" data-insp="checkbox"><span class="hit"><span class="checkbox is-checked"><svg class="ico"><use href="#i-bifa"/></svg></span></span>Numere</label>
+      <label class="ctl is-hover" data-insp="checkbox"><span class="hit"><span class="checkbox"><svg class="ico"><use href="#i-bifa"/></svg></span></span>Litere</label>
+      <label class="ctl" data-insp="checkbox"><span class="hit"><span class="checkbox is-error"><svg class="ico"><use href="#i-bifa"/></svg></span></span>Acord părinte</label>
+      <label class="ctl is-disabled" data-insp="checkbox"><span class="hit"><span class="checkbox"><svg class="ico"><use href="#i-bifa"/></svg></span></span>Hărți (în curând)</label>
+    </div></section>
+
+  <section id="chips"><h2 class="sec">Chips</h2>
+    <p class="sec-desc">assist / filter / input / suggestion (+ elevated, dezactivat) și varianta de domeniu (culori de date).</p>
+    <div class="stage">
+      <div class="cell"><span class="chip chip--assist" data-insp="chips"><svg class="ico"><use href="#i-plus"/></svg>Adaugă fișă</span><div class="spec">assist</div></div>
+      <div class="cell"><span class="chip chip--filter is-selected" data-insp="chips"><svg class="ico"><use href="#i-bifa"/></svg>Numere</span><div class="spec">filter · on</div></div>
+      <div class="cell"><span class="chip chip--filter" data-insp="chips">Litere</span><div class="spec">filter · off</div></div>
+      <div class="cell"><span class="chip chip--input" data-insp="chips"><span class="av">C</span>Carla<svg class="ico"><use href="#i-inchide"/></svg></span><div class="spec">input</div></div>
+      <div class="cell"><span class="chip" data-insp="chips">Fișe ușoare</span><div class="spec">suggestion</div></div>
+      <div class="cell"><span class="chip chip--elevated" data-insp="chips">Fișe noi</span><div class="spec">elevated</div></div>
+      <div class="cell"><span class="chip is-disabled" data-insp="chips">Hărți</span><div class="spec">dezactivat</div></div>
+    </div>
+    <div class="stage">
+      <span class="chip chip--domeniu dom-numere" data-insp="chips"><svg class="ico"><use href="#i-cifre"/></svg>Numere</span>
+      <span class="chip chip--domeniu dom-litere" data-insp="chips"><svg class="ico"><use href="#i-litere"/></svg>Litere</span>
+      <span class="chip chip--domeniu dom-logica" data-insp="chips"><svg class="ico"><use href="#i-forme"/></svg>Logică</span>
+      <span class="chip chip--domeniu dom-grafisme" data-insp="chips"><svg class="ico"><use href="#i-grafism"/></svg>Grafisme</span>
+      <span class="chip chip--domeniu dom-lumea" data-insp="chips"><svg class="ico"><use href="#i-harta"/></svg>Lumea</span>
+      <span class="chip chip--domeniu dom-colorat" data-insp="chips"><svg class="ico"><use href="#i-pensula"/></svg>Colorat</span>
+    </div></section>
+
+  <section id="radio"><h2 class="sec">Radio</h2>
+    <p class="sec-desc">Un singur răspuns dintr-un grup mic.</p>
+    <div class="stage">
+      <label class="ctl" data-insp="radio"><span class="hit"><span class="radio"></span></span>3–4 ani</label>
+      <label class="ctl" data-insp="radio"><span class="hit"><span class="radio is-checked"></span></span>4–5 ani</label>
+      <label class="ctl is-hover" data-insp="radio"><span class="hit"><span class="radio"></span></span>5–6 ani</label>
+      <label class="ctl is-disabled" data-insp="radio"><span class="hit"><span class="radio"></span></span>6+ (în curând)</label>
+    </div></section>
+
+  <section id="switch"><h2 class="sec">Switch</h2>
+    <p class="sec-desc">Pornit / oprit / dezactivat.</p>
+    <div class="stage">
+      <label class="ctl" data-insp="switch"><span class="switch is-on"></span>Muzică de fundal</label>
+      <label class="ctl" data-insp="switch"><span class="switch"></span>Vibrații</label>
+      <label class="ctl" data-insp="switch"><span class="switch is-on is-disabled"></span>Actualizări automate</label>
+    </div></section>
+
+  <section id="slider"><h2 class="sec">Slider</h2>
+    <p class="sec-desc">continuu / discret, simplu și interval.</p>
+    <div class="stage" style="gap:var(--space-7)">
+      <div class="cell l"><div class="t-label-m">Volumul vocii</div><div class="slider" data-insp="slider" style="--b:60%"><div class="rail"></div><div class="fill"></div><div class="thumb"></div></div><div class="spec">continuu</div></div>
+      <div class="cell l"><div class="t-label-m">Fișe pe zi</div><div class="slider" data-insp="slider" style="--b:50%;margin-top:var(--space-5)"><div class="rail"></div><div class="fill"></div><div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="thumb"></div><div class="lbl">3</div></div><div class="spec">discret · 0–6</div></div>
+      <div class="cell l"><div class="t-label-m">Ore de joacă: 9–18</div><div class="slider" data-insp="slider" style="--a:25%;--b:75%"><div class="rail"></div><div class="fill"></div><div class="thumb a"></div><div class="thumb"></div></div><div class="spec">interval</div></div>
+    </div></section>
+
+  <section id="data"><h2 class="sec">Selector de dată</h2>
+    <p class="sec-desc">Docked, săptămâna începe luni. Azi = contur; selectat = umplere.</p>
+    <div class="stage"><div class="datepicker" data-insp="data">
+      <div class="dp-head"><span class="icon-btn"><svg class="ico"><use href="#i-stanga"/></svg></span><span>decembrie 2026</span><span class="icon-btn"><svg class="ico"><use href="#i-dreapta"/></svg></span></div>
+      <div class="dp-grid" id="dpGrid"></div>
+      <div class="d-a" style="display:flex;justify-content:flex-end;gap:var(--space-2);margin-top:var(--space-3)"><span class="btn btn--text">Renunță</span><span class="btn btn--text">OK</span></div>
+    </div></div></section>
+
+  <section id="ora"><h2 class="sec">Selector de oră</h2>
+    <p class="sec-desc">Cadran, format 24 h — ex. „Ora de culcare” (după ea, jocul se oprește blând).</p>
+    <div class="stage"><div class="timepicker" data-insp="ora">
+      <div class="t-label-m t-variant">Ora de culcare</div>
+      <div class="tp-fields"><div class="tp-f">19</div><div class="t-display-s">:</div><div class="tp-f is-selected">30</div></div>
+      <div class="tp-dial" id="tpDial"><div class="hand"></div><div class="ctr"></div></div>
+      <div style="display:flex;justify-content:flex-end;gap:var(--space-2);margin-top:var(--space-4)"><span class="btn btn--text">Renunță</span><span class="btn btn--text">OK</span></div>
+    </div></div></section>
+
+  <h3 class="cat">Material 3 · Câmpuri text</h3>
+  <section id="camp-text"><h2 class="sec">Câmp text</h2>
+    <p class="sec-desc">filled / outlined × gol / focus / completat / eroare / dezactivat, cu etichetă, text ajutător, iconiță la început și la final.</p>
+    <div class="stage"><div class="matrix" id="fieldMatrix" style="grid-template-columns:repeat(2,auto)"></div></div></section>
+</main>
+
+<script>
+/* ===== utilitare: valori live din tokeni ===== */
+const CS=()=>getComputedStyle(document.documentElement);
+const tv=n=>CS().getPropertyValue(n.startsWith('--')?n:'--'+n).trim();
+function hexToRgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return[(n>>16)&255,(n>>8)&255,n&255];}
+function lum(h){return hexToRgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);}
+function ratio(a,b){const A=lum(a),B=lum(b);return (Math.max(A,B)+.05)/(Math.min(A,B)+.05);}
+const isHex=v=>/^#[0-9a-f]{3,8}$/i.test(v);
+
+/* ===== Fundamente ===== */
+const PAIRS_MAIN=[['primary','on-primary'],['primary-container','on-primary-container'],['secondary','on-secondary'],['secondary-container','on-secondary-container'],
+ ['tertiary','on-tertiary'],['tertiary-container','on-tertiary-container'],['error','on-error'],['error-container','on-error-container'],
+ ['success','on-success'],['success-soft','on-success-soft'],['hint','on-hint'],['inverse-surface','inverse-on-surface'],['inverse-surface','inverse-primary']];
+const PAIRS_SURF=[['surface','on-surface'],['surface-2','on-surface'],['surface','on-surface-variant'],['surface-container-lowest','on-surface'],['surface-container-low','on-surface'],
+ ['surface-container','on-surface'],['surface-container-high','on-surface'],['surface-container-highest','on-surface-variant'],
+ ['surface','primary-ink','text'],['surface','ring','ui'],['surface','outline','ui'],['surface','outline-variant','deco']];
+const DOMS=['numere','litere','logică','grafisme','lumea','colorat'];
+function pairCard(bg,fg,kind){const B=tv(bg),F=tv(fg);let r='',bad=false;
+  if(isHex(B)&&isHex(F)){const x=ratio(B,F);const need=kind==='ui'?3:kind==='deco'?0:4.5;bad=x<need;r=x.toFixed(2)+':1';}
+  const label=kind==='deco'?'decorativ':kind==='ui'?'UI ≥ 3':'text ≥ 4.5';
+  return `<div class="sw"><div class="c" style="background:var(--${bg});color:var(--${fg})"><span>Aa ș ț</span><span class="r${bad?' bad':''}">${r}</span></div>
+   <div class="m"><b>--${fg}</b> ${F}<br>pe <b>--${bg}</b> ${B}<br>${label}</div></div>`;}
+function renderColors(){
+  pairsMain.innerHTML=PAIRS_MAIN.map(([b,f])=>pairCard(b,f)).join('');
+  pairsSurf.innerHTML=PAIRS_SURF.map(([b,f,k])=>pairCard(b,f,k)).join('');
+  pairsDom.innerHTML=DOMS.map((d,i)=>{const n=i+1;return `<div style="grid-column:1/-1;font:var(--type-label-m);color:var(--on-surface-variant);margin-top:var(--space-2)">--accent-${n} · ${d}</div>`+
+    pairCard(`accent-${n}`,`on-accent-${n}`)+pairCard(`accent-${n}-soft`,`on-accent-${n}`)+pairCard('surface',`accent-${n}-strong`,'ui');}).join('');
+}
+const TYPE=[['display-l','Bună, Carla!'],['display-m','Numără clopoțeii'],['display-s','Albumul meu'],['headline-l','Câți clopoței vezi?'],['headline-m','Fișele zilei'],
+ ['headline-s','Roagă un adult: 23 + 18 = ?'],['title-l','Săptămâna Carlei'],['title-m','Colorează bradul'],['title-s','Timp de joacă pe zi'],
+ ['body-l','Câți clopoței vezi? Atinge cifra potrivită.'],['body-m','După limită, educatoarea îi spune că e timpul de pauză.'],['body-s','Ultima joacă: azi, 10:40 · ă â î ș ț Ă Â Î Ș Ț'],
+ ['label-l','Setările mele'],['label-m','Schimbă copilul'],['label-s','Pentru adulți']];
+function renderType(){typeList.innerHTML=TYPE.map(([n,s])=>{const v=tv('--type-'+n).replace(/,.*$/,'');return `<div class="typerow"><div class="tk">--type-${n}<br>${v.split(' ').slice(0,2).join(' · ')}</div><div class="t-${n}">${s}</div></div>`;}).join('');}
+const SHAPES=['radius-none','radius-xs','radius-s','radius-m','radius-l','radius-xl','radius-full','shape-button'];
+function renderShapes(){shapeList.innerHTML=SHAPES.map(n=>`<div class="cell"><div class="shape-tile" style="border-radius:var(--${n})">${tv(n)}</div><div class="spec">--${n}</div></div>`).join('');}
+function renderElev(){elevList.innerHTML=[0,1,2,3,4,5].map(n=>`<div class="cell"><div class="elev-tile" style="box-shadow:var(--elev-${n})">elev-${n}</div><div class="spec">--elev-${n}</div></div>`).join('');}
+const SPACING=['space-1','space-2','space-3','space-4','space-5','space-6','space-7','space-8','gap-related','gap-section','gap-major','layout-gutter','edge-safe'];
+function renderSpacing(){spacingList.innerHTML=SPACING.map(n=>{const v=parseFloat(tv(n));return `<div class="sprow"><div class="lbl">--${n} · ${v}dp</div><div class="bar" style="width:${v*4}px"></div></div>`;}).join('');}
+function renderVals(){
+  stateVals.innerHTML=['state-hover','state-focus','state-pressed','state-dragged','press-scale'].map(n=>`--${n}: ${tv(n)}`).join('<br>');
+  motionVals.innerHTML=['dur-short','dur-medium','dur-long','ease-standard','ease-emphasized','ease-spring','arm-duration','ring-w','ring-gap'].map(n=>`--${n}: ${tv(n)}`).join('<br>');
+  dirNote.textContent='Direcția activă: '+JC_DIR.names[JC_DIR.get()];
+}
+const ICONS=['acasa','repeta','inapoi','telefon','inchide-apel','creion','pensula','radiera','anuleaza','stea','album','labirint','cifre','litere','forme','grafism','harta','fise','joc',
+ 'setari','lacat','profil','schimba','plus','bifa','inchide','meniu','cauta','mai-mult','jos','stanga','dreapta','calendar','ceas'];
+iconGrid.innerHTML=ICONS.map(n=>`<div class="it"><svg class="ico ico--lg"><use href="#i-${n}"/></svg><div class="nm">i-${n}</div></div>`).join('');
+const PAINT=[['rosu','roșu'],['portocaliu','portocaliu'],['galben','galben'],['verde','verde'],['albastru','albastru'],['mov','mov'],['maro','maro'],['negru','negru'],['alb','alb'],['roz','roz'],['bleu','bleu'],['piele','piele']];
+paintList.innerHTML=PAINT.map(([k,n])=>`<div class="cell"><div class="bulina" data-insp="bulina" style="--sw:var(--paint-${k})"><span class="pata"></span></div><div class="spec">--paint-${k}<br>„${n}”</div></div>`).join('');
+bulinaList.innerHTML=PAINT.slice(0,6).map(([k,n],i)=>`<div class="cell"><div class="bulina${i===4?' is-selected':''}" data-insp="bulina" style="--sw:var(--paint-${k})"><span class="pata"></span><span class="bifa"><svg class="ico"><use href="#i-bifa"/></svg></span></div><div class="spec">${n}${i===4?' · selectat':''}</div></div>`).join('');
+
+/* butoane M3: matrice variantă × stare */
+const BV=[['elevated','btn--elevated'],['filled','btn--filled'],['filled-tonal','btn--tonal'],['outlined','btn--outlined'],['text','btn--text']];
+const BS=[['','activ'],['is-hover','hover'],['is-focus','focus'],['is-pressed','apăsat'],['is-disabled','dezactivat']];
+btnMatrix.innerHTML='<div></div>'+BS.map(s=>`<div class="mh">${s[1]}</div>`).join('')+BV.map(([n,c])=>`<div class="mh">${n}</div>`+BS.map(([s])=>`<div><span class="btn ${c} ${s}" data-insp="butoane">${n==='filled'?'<svg class="ico"><use href="#i-plus"/></svg>':''}Salvează</span></div>`).join('')).join('');
+/* câmpuri text: variantă × stare */
+const FS=[['','gol','',''],['is-focused','focus','Car',''],['is-filled','completat','Carla',''],['is-error','eroare','','Scrie un nume'],['is-disabled is-filled','dezactivat','Carla','']];
+fieldMatrix.innerHTML=FS.map(([s,lab,val,err])=>['field--filled','field--outlined'].map(v=>`<div class="field ${v} ${s}" data-insp="camp-text"><div class="field-box"><svg class="ico"><use href="#i-profil"/></svg><div class="in"><span class="lab">Numele copilului</span>${val||s.includes('focused')?`<span class="val">${val}</span>`:''}</div>${val&&!s.includes('disabled')?'<span class="icon-btn" style="width:40px;height:40px"><svg class="ico trail-ico"><use href="#i-inchide"/></svg></span>':''}${err?'<svg class="ico trail-ico"><use href="#i-inchide"/></svg>':''}</div><div class="field-help">${err||'Apare pe ecranul de start · '+lab}</div></div>`).join('')).join('');
+/* date picker: decembrie 2026 începe marți */
+(function(){const wd=['L','Ma','Mi','J','V','S','D'];let h=wd.map(d=>`<div class="wd">${d}</div>`).join('')+'<div class="d out"></div>';
+ for(let d=1;d<=31;d++)h+=`<div class="d${d===17?' is-today':''}${d===24?' is-selected':''}">${d}</div>`;dpGrid.innerHTML=h;})();
+/* time picker: minute 00–55, selectat 30 */
+(function(){let h='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180,r=100;const x=Math.sin(a)*r,y=-Math.cos(a)*r;const m=String(i*5).padStart(2,'0');
+ h+=`<div class="n${i===6?' is-selected':''}" style="transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px)">${m}</div>`;}tpDial.insertAdjacentHTML('beforeend',h);})();
+
+function renderAll(){renderColors();renderType();renderShapes();renderElev();renderSpacing();renderVals();}
+document.addEventListener('dirchange',()=>{renderAll();const sel=document.querySelector('.insp-sel');if(sel&&document.body.classList.contains('inspecting'))selectComp(sel,sel.dataset.insp);});
+
+/* ===== SPECS: o intrare per componentă (Inspector + Copiază ca prompt). Tokenii se citesc LIVE. =====
+   tokens: [nume-token, rol]   metrics: [cheie, valoare sau --token] */
+const F='lib/ui/';
+const SPECS={
+ 'buton-mare':{name:'ButonMare (buton-țintă mare)',file:F+'copil/buton_mare.dart',desc:'Controlul principal al copilului: iconiță + etichetă scurtă (rostită). Stări: normal, apăsat (scale --press-scale + strat --state-pressed), ARMAT (prima atingere: se ridică cu --elev-3, rostește eticheta, inel --ring care se golește în --arm-duration; a doua atingere în fereastră = activare; expirarea revine la normal), dezactivat. Mărimi 128 (--target-min) și 160 (--target-l). Variante: primary (implicit), tonal, tertiar, suprafata, domeniu (cifră mare pe culoarea domeniului). Stări extra pentru răspunsuri: indiciu (--hint), corect (--success-soft).',
+  props:[{n:'icon',t:'IconData?'},{n:'label',t:'String',d:'scurt, 1–2 cuvinte; rostit la armare'},{n:'cifra',t:'String?',d:'în loc de iconiță (răspunsuri)'},{n:'size',t:'s128|s160',def:'s128'},{n:'variant',t:'primary|tonal|tertiar|suprafata|domeniu',def:'primary'},{n:'domeniu',t:'Domeniu?'},{n:'armable',t:'bool',def:'true',d:'navigare = ascultă, apoi apasă'},{n:'armDuration',t:'Duration',def:'4 s'},{n:'enabled',t:'bool',def:'true'},{n:'onArm',t:'VoidCallback?',d:'rostește eticheta (TTS)'},{n:'onActivate',t:'VoidCallback'}],
+  tokens:[['primary','umplere'],['on-primary','iconiță + etichetă'],['line-primary','contur (C)'],['secondary-container','umplere tonal'],['tertiary-container','umplere terțiar'],['surface-container-lowest','umplere suprafață'],['ring','inel ARMAT'],['ring-track','urma inelului'],['hint','halou indiciu'],['success-soft','corect'],['type-label-l','etichetă 128'],['type-title-m','etichetă 160'],['type-display-l','cifră']],
+  metrics:[['mărime','--target-min'],['mărime mare','--target-l'],['rază','--radius-xl'],['iconiță','--icon-child'],['iconiță 160','--icon-child-l'],['contur','--stroke-w'],['elevație','--elev-2'],['ARMAT','--elev-3 + translateY(-4)'],['inel','--ring-w'],['spațiu inel','--ring-gap'],['durată armare','--arm-duration'],['apăsat','--press-scale']]},
+ 'card-profil':{name:'CardProfil',file:F+'copil/card_profil.dart',desc:'Avatar rotund (ilustrație; până atunci inițiala) + nume rostit. Pe ecranul „Cine se joacă?”. Varianta „Profil nou” are contur punctat și plus; duce prin PoartaParinte. Armabil.',
+  props:[{n:'nume',t:'String'},{n:'avatar',t:'ImageProvider?'},{n:'avatarColor',t:'primary|secondary|tertiary',def:'primary'},{n:'nou',t:'bool',def:'false'},{n:'onActivate',t:'VoidCallback'}],
+  tokens:[['surface-container-lowest','umplere'],['on-surface','nume'],['primary-container','fundal avatar'],['on-primary-container','inițială'],['outline','contur punctat (nou)'],['ring','inel ARMAT'],['type-title-m','nume'],['type-display-s','inițială']],
+  metrics:[['lățime','--target-l'],['înălțime min','200'],['avatar','112'],['rază','--radius-l'],['padding','--space-4'],['gap','--space-3'],['elevație','--elev-1']]},
+ 'butoane-fixe':{name:'ButonFix (Acasă / Repetă / Înapoi)',file:F+'copil/buton_fix.dart',desc:'Butoane rotunde mereu în aceleași colțuri, la ≥ --edge-safe de margine. Acasă și Înapoi = navigare (armabile). Repetă = difuzor, acționează imediat și pulsează cât timp vorbește educatoarea.',
+  props:[{n:'tip',t:'acasa|repeta|inapoi'},{n:'speaking',t:'bool',def:'false'},{n:'onActivate',t:'VoidCallback'}],
+  tokens:[['surface-container-lowest','umplere Acasă/Înapoi'],['primary-ink','iconiță'],['primary','umplere Repetă'],['on-primary','iconiță Repetă'],['line-neutral','contur (C)'],['ring','inel ARMAT']],
+  metrics:[['mărime','--target-min'],['formă','--radius-full'],['iconiță','--icon-child'],['elevație','--elev-2'],['distanță de margine','--edge-safe']]},
+ 'bulina':{name:'Bulina (alegere culoare)',file:F+'copil/bulina.dart',desc:'Pată de culoare de 88 dp într-o țintă de 128 dp. Selectat: crește 1.12, inel --ring cu spațiu --surface și bifă. Numele culorii e rostit. Culorile vin din --paint-*.',
+  props:[{n:'culoare',t:'Color (--paint-*)'},{n:'nume',t:'String',d:'rostit'},{n:'selected',t:'bool',def:'false'},{n:'onTap',t:'VoidCallback'}],
+  tokens:[['paint-rosu','exemplu culoare'],['ring','inel + fundal bifă'],['surface','spațiu inel'],['surface-container-lowest','bifă'],['on-surface','contur fin 22%']],
+  metrics:[['țintă','--target-min'],['pată','88'],['selectat','scale 1.12'],['inel','5 + 6'],['bifă','40']]},
+ 'statie':{name:'StatieTraseu + Traseu',file:F+'copil/traseu_zilei.dart',desc:'Indicator de progres al zilei (NU control): făcută (success-soft + bifă), curentă (80 dp, culoarea domeniului, inel --ring), urmează (lacăt). Traseul leagă 6 stații cu segmente (făcut = --success).',
+  props:[{n:'stari',t:'List<StareStatie>',d:'facuta|curenta|urmeaza'},{n:'domeniuCurent',t:'Domeniu'},{n:'iconitaCurenta',t:'IconData'}],
+  tokens:[['success-soft','făcută'],['on-success-soft','bifă'],['success','contur făcută / segment'],['accent-1','curentă (numere)'],['on-accent-1','iconiță curentă'],['ring','inel curentă'],['surface-container-high','urmează'],['on-surface-variant','lacăt'],['outline-variant','segment']],
+  metrics:[['stație','56'],['curentă','80'],['segment','--space-6 × 6'],['inel','4 + 5'],['iconiță','28 / 40']]},
+ 'sticker':{name:'Sticker (album)',file:F+'copil/sticker.dart',desc:'Colectat: ilustrație pe suprafață albă, rotit -3°, --elev-2. Nou: halou --hint (prima vizită după primire). Gol: contur punctat --outline și stea estompată.',
+  props:[{n:'stare',t:'colectat|nou|gol'},{n:'ilustratie',t:'ImageProvider?'},{n:'nume',t:'String?',d:'rostit la atingere'}],
+  tokens:[['surface-container-lowest','fundal colectat'],['surface-container-low','fundal gol'],['outline','contur punctat'],['hint','halou nou'],['on-surface-variant','stea goală']],
+  metrics:[['mărime','--target-l'],['rază','--radius-l'],['ilustrație','120'],['rotire','-3°']]},
+ 'tastatura':{name:'TastaturaTelefon',file:F+'copil/tastatura_telefon.dart',desc:'Telefon de jucărie: ecran cu numărul (inverse-surface), 12 taste rotunde de 128 dp (0–9 * #), apel verde și închide roșu de 160 dp. Fiecare tastă își rostește cifra.',
+  props:[{n:'numar',t:'String'},{n:'onTasta',t:'ValueChanged<String>'},{n:'onApel',t:'VoidCallback'},{n:'onInchide',t:'VoidCallback'}],
+  tokens:[['inverse-surface','ecran'],['inverse-on-surface','cifre ecran'],['surface-container-highest','tastă'],['on-surface','cifră tastă'],['success','apel'],['on-success','iconiță apel'],['error','închide'],['on-error','iconiță închide'],['type-display-s','cifră tastă'],['type-display-m','ecran']],
+  metrics:[['tastă','--target-min'],['apel/închide','--target-l'],['gap','--space-4'],['ecran','h 96'],['rază ecran','--radius-l']]},
+ 'poarta':{name:'PoartaParinte',file:F+'parinte/poarta_parinte.dart',desc:'Poarta zonei părinte: „Roagă un adult: a + b = ?” (adunare cu 2 cifre, cu transport) și 4 variante mari. Greșit: clatină + error-container, fără sunet de penalizare; corect: success-soft și se deschide. Întrebare nouă la fiecare deschidere.',
+  props:[{n:'a',t:'int'},{n:'b',t:'int'},{n:'variante',t:'List<int>(4)'},{n:'onDeschis',t:'VoidCallback'},{n:'onInchide',t:'VoidCallback'}],
+  tokens:[['surface-container-lowest','card'],['on-surface','întrebare'],['on-surface-variant','antet'],['error-container','variantă greșită'],['on-error-container','text greșit'],['success-soft','variantă corectă'],['type-headline-l','întrebare'],['type-display-s','variantă']],
+  metrics:[['lățime','640'],['variantă','--target-min'],['gap','--space-4'],['padding','--space-6'],['rază','--radius-xl'],['elevație','--elev-3']]},
+ 'fisa':{name:'CardFisa (activitate)',file:F+'copil/card_fisa.dart',desc:'Fișă zilnică colorată pe domeniu: bandă --accent-N cu iconiță/ilustrație, titlu scurt (rostit), domeniu, stare (nouă: stea pe --accent-N-soft; făcută: bifă pe --success-soft). Navigare → armabil.',
+  props:[{n:'titlu',t:'String'},{n:'domeniu',t:'numere|litere|logica|grafisme|lumea|colorat'},{n:'stare',t:'noua|facuta',def:'noua'},{n:'ilustratie',t:'ImageProvider?'},{n:'onActivate',t:'VoidCallback'}],
+  tokens:[['accent-1','bandă (numere)'],['on-accent-1','iconiță bandă'],['accent-1-strong','contur (C)'],['accent-1-soft','fundal stare'],['surface-container-lowest','corp'],['success-soft','făcută'],['ring','inel ARMAT'],['type-title-m','titlu'],['type-label-m','domeniu']],
+  metrics:[['lățime','272'],['bandă','136'],['rază','--radius-l'],['stare','48'],['padding','--space-4'],['elevație','--elev-2']]},
+ 'bula':{name:'BulaEducatoare',file:F+'copil/bula_educatoare.dart',desc:'Bulă de vorbire lângă locul avatarului educatoarei (placeholder etichetat). Textul e ce spune TTS-ul; în timpul vorbirii apar 3 unde în --ring. Coada indică avatarul.',
+  props:[{n:'text',t:'String'},{n:'subtext',t:'String?'},{n:'speaking',t:'bool',def:'false'},{n:'avatarSize',t:'double',def:'160'}],
+  tokens:[['surface-container-lowest','bulă'],['on-surface','text'],['on-surface-variant','subtext'],['ring','unde'],['surface-container-high','slot avatar'],['outline','contur slot'],['type-headline-s','text'],['type-body-l','subtext']],
+  metrics:[['lățime max','620'],['padding','--space-5 × --space-6'],['rază','--radius-xl'],['avatar','160 / 96'],['gap','--space-5'],['elevație','--elev-2']]},
+ 'butoane':{name:'Button (M3)',file:F+'m3/button.dart',desc:'Butoane M3 pentru zona părinte: elevated / filled / filled-tonal / outlined / text; stări activ / hover / focus / apăsat / dezactivat. Ținta 48.',
+  props:[{n:'label',t:'String'},{n:'icon',t:'IconData?'},{n:'variant',t:'elevated|filled|tonal|outlined|text',def:'filled'},{n:'enabled',t:'bool',def:'true'},{n:'onPressed',t:'VoidCallback'}],
+  tokens:[['primary','umplere filled'],['on-primary','etichetă filled'],['secondary-container','umplere tonal'],['on-secondary-container','etichetă tonal'],['surface-container-low','umplere elevated'],['primary-ink','etichetă elevated/outlined/text'],['outline','contur outlined'],['type-label-l','etichetă']],
+  metrics:[['înălțime','--target-parent'],['padding','h --space-5'],['formă','--shape-button'],['iconiță','--icon-inline'],['focus','--focus-ring']]},
+ 'butoane-iconita':{name:'IconButton (M3)',file:F+'m3/icon_button.dart',desc:'standard / filled / tonal / outlined + comutator selectat/neselectat.',
+  props:[{n:'icon',t:'IconData'},{n:'variant',t:'standard|filled|tonal|outlined',def:'standard'},{n:'toggle',t:'bool',def:'false'},{n:'selected',t:'bool',def:'false'}],
+  tokens:[['on-surface-variant','iconiță standard'],['primary','umplere filled'],['secondary-container','umplere tonal'],['primary-ink','comutator on'],['surface-container-highest','comutator off']],
+  metrics:[['mărime','--target-parent'],['formă','--radius-full'],['iconiță','--icon-size']]},
+ 'fab':{name:'FAB (M3)',file:F+'m3/fab.dart',desc:'Floating action button: small / regular / large / extended.',
+  props:[{n:'icon',t:'IconData'},{n:'label',t:'String?',d:'doar extended'},{n:'size',t:'small|regular|large',def:'regular'}],
+  tokens:[['primary-container','umplere'],['on-primary-container','iconiță'],['elev-3','elevație']],
+  metrics:[['regular','56 · --radius-m'],['small','40 · --radius-s'],['large','96 · --radius-l'],['extended','h 56 · padding --space-5']]},
+ 'segmentate':{name:'SegmentedButton (M3)',file:F+'m3/segmented_button.dart',desc:'Selecție simplă sau multiplă; segmentul selectat are bifă și --secondary-container.',
+  props:[{n:'segments',t:'List<Segment>'},{n:'selected',t:'Set<T>'},{n:'multiSelect',t:'bool',def:'false'}],
+  tokens:[['outline','contur'],['secondary-container','selectat'],['on-secondary-container','text selectat'],['on-surface','text']],
+  metrics:[['înălțime','--target-parent'],['formă','--shape-button'],['padding','h --space-5']]},
+ 'insigna':{name:'Badge (M3)',file:F+'m3/badge.dart',desc:'Mică (punct 8) și mare (număr, 18).',
+  props:[{n:'count',t:'int?',d:'null = punct'}],
+  tokens:[['error','umplere'],['on-error','număr'],['type-label-s','număr']],
+  metrics:[['mică','8'],['mare','h 18 · padding 5']]},
+ 'progres':{name:'ProgressIndicator (M3)',file:F+'m3/progress.dart',desc:'Liniar și circular, determinat/nedeterminat. Indicator --ring (≥3:1), urmă --surface-container-highest.',
+  props:[{n:'value',t:'double?',d:'null = nedeterminat'},{n:'type',t:'linear|circular',def:'linear'}],
+  tokens:[['ring','indicator'],['surface-container-highest','urmă']],
+  metrics:[['liniar','h 8 · --radius-full'],['circular','48 · stroke 5']]},
+ 'snackbar':{name:'Snackbar (M3)',file:F+'m3/snackbar.dart',desc:'Mesaj scurt pentru adult, cu/fără acțiune (inverse-primary).',
+  props:[{n:'message',t:'String'},{n:'actionLabel',t:'String?'},{n:'onAction',t:'VoidCallback?'}],
+  tokens:[['inverse-surface','fundal'],['inverse-on-surface','text'],['inverse-primary','acțiune'],['type-body-m','text']],
+  metrics:[['înălțime min','48'],['rază','--radius-xs'],['elevație','--elev-3']]},
+ 'tooltip':{name:'Tooltip (M3)',file:F+'m3/tooltip.dart',desc:'Plain (inverse) și rich (titlu + text + acțiune). Doar în zona părinte.',
+  props:[{n:'text',t:'String'},{n:'title',t:'String?',d:'rich'},{n:'action',t:'String?'}],
+  tokens:[['inverse-surface','plain'],['surface-container','rich'],['on-surface-variant','text rich'],['type-body-s','text']],
+  metrics:[['rază plain','--radius-xs'],['rază rich','--radius-m'],['lățime max rich','320']]},
+ 'card':{name:'Card (M3)',file:F+'m3/card.dart',desc:'elevated / filled / outlined pentru rapoarte în zona părinte.',
+  props:[{n:'variant',t:'elevated|filled|outlined',def:'elevated'},{n:'child',t:'Widget'},{n:'onTap',t:'VoidCallback?'}],
+  tokens:[['surface-container-low','elevated'],['surface-container-highest','filled'],['outline-variant','contur outlined'],['elev-1','elevație']],
+  metrics:[['rază','--radius-m'],['padding','--space-4']]},
+ 'carusel':{name:'Carousel (M3)',file:F+'m3/carousel.dart',desc:'Multi-browse: elemente mari / medii / mici, colorate pe domeniu, imagini placeholder.',
+  props:[{n:'items',t:'List<Widget>'},{n:'layout',t:'multiBrowse|hero',def:'multiBrowse'}],
+  tokens:[['accent-1-soft','fundal element (domeniu)'],['on-accent-1','text'],['surface-container-high','fără domeniu']],
+  metrics:[['înălțime','180'],['mare / mediu / mic','300 / 180 / 56'],['gap','--space-2'],['rază','--radius-l']]},
+ 'separator':{name:'Divider (M3)',file:F+'m3/divider.dart',desc:'Linie de 1 dp, completă sau indentată (72).',
+  props:[{n:'inset',t:'double',def:'0'}],tokens:[['outline-variant','linie']],metrics:[['grosime','1'],['inset','72']]},
+ 'liste':{name:'ListItem (M3)',file:F+'m3/list_item.dart',desc:'Rânduri de 1/2/3 linii cu leading (iconiță/avatar) și trailing (text/iconiță).',
+  props:[{n:'headline',t:'String'},{n:'supporting',t:'String?'},{n:'leading',t:'Widget?'},{n:'trailing',t:'Widget?'},{n:'lines',t:'1|2|3',def:'1'}],
+  tokens:[['surface-container-lowest','fundal'],['on-surface','titlu'],['on-surface-variant','text secundar'],['primary-container','avatar'],['type-body-l','titlu'],['type-body-s','text secundar']],
+  metrics:[['1 linie','56'],['2 linii','72'],['3 linii','88'],['padding','h --space-4'],['gap','--space-4']]},
+ 'bottom-sheet':{name:'BottomSheet (M3)',file:F+'m3/bottom_sheet.dart',desc:'Standard și modal (peste --scrim), cu mâner.',
+  props:[{n:'modal',t:'bool',def:'false'},{n:'child',t:'Widget'}],
+  tokens:[['surface-container-low','fundal'],['on-surface-variant','mâner 40%'],['scrim','scrim modal']],
+  metrics:[['rază sus','--radius-xl'],['mâner','32 × 4'],['padding','--space-5']]},
+ 'dialog':{name:'Dialog (M3)',file:F+'m3/dialog.dart',desc:'Basic (iconiță, titlu, text, acțiuni) și full-screen (bară cu închide + Salvează).',
+  props:[{n:'title',t:'String'},{n:'body',t:'String'},{n:'icon',t:'IconData?'},{n:'actions',t:'List<Widget>'},{n:'fullScreen',t:'bool',def:'false'}],
+  tokens:[['surface-container-high','fundal'],['on-surface','titlu'],['on-surface-variant','text'],['primary-ink','iconiță'],['error','acțiune distructivă'],['type-headline-s','titlu']],
+  metrics:[['lățime','420'],['padding','--space-5'],['rază','--radius-xl'],['elevație','--elev-3']]},
+ 'bara-sus':{name:'TopAppBar (M3)',file:F+'m3/top_app_bar.dart',desc:'center-aligned / small / medium / large; la derulare fundal --surface-container. Doar zona părinte.',
+  props:[{n:'title',t:'String'},{n:'size',t:'center|small|medium|large',def:'small'},{n:'leading',t:'Widget?'},{n:'actions',t:'List<Widget>'},{n:'scrolled',t:'bool',def:'false'}],
+  tokens:[['surface','fundal'],['surface-container','derulat'],['on-surface','titlu'],['type-title-l','titlu small'],['type-headline-s','titlu medium'],['type-headline-l','titlu large']],
+  metrics:[['small/center','64'],['medium','112'],['large','152']]},
+ 'bara-navigare':{name:'NavigationBar (M3)',file:F+'m3/navigation_bar.dart',desc:'Navigare jos, 3–5 destinații, indicator activ pill.',
+  props:[{n:'destinations',t:'List<Destination>'},{n:'selectedIndex',t:'int'}],
+  tokens:[['surface-container','fundal'],['secondary-container','indicator'],['on-secondary-container','iconiță activă'],['on-surface-variant','inactiv'],['type-label-s','etichetă']],
+  metrics:[['înălțime','80'],['indicator','64 × 32']]},
+ 'sina-navigare':{name:'NavigationRail (M3)',file:F+'m3/navigation_rail.dart',desc:'Navigare laterală pentru tabletă landscape, cu FAB opțional.',
+  props:[{n:'destinations',t:'List<Destination>'},{n:'selectedIndex',t:'int'},{n:'fab',t:'Widget?'}],
+  tokens:[['surface','fundal'],['secondary-container','indicator'],['on-surface-variant','inactiv']],
+  metrics:[['lățime','88'],['indicator','64 × 32'],['gap','--space-3']]},
+ 'sertar':{name:'NavigationDrawer (M3)',file:F+'m3/navigation_drawer.dart',desc:'Standard și modal (peste scrim).',
+  props:[{n:'items',t:'List<DrawerItem>'},{n:'selectedIndex',t:'int'},{n:'modal',t:'bool',def:'false'}],
+  tokens:[['surface-container-low','fundal'],['secondary-container','activ'],['on-secondary-container','text activ'],['on-surface-variant','text'],['scrim','scrim']],
+  metrics:[['lățime','320'],['element','56'],['formă element','--radius-full'],['rază','--radius-l']]},
+ 'file':{name:'Tabs (M3)',file:F+'m3/tabs.dart',desc:'Primary (iconiță + etichetă, indicator 3 dp scurt) și secondary (indicator 2 dp pe lățime).',
+  props:[{n:'tabs',t:'List<Tab>'},{n:'selectedIndex',t:'int'},{n:'type',t:'primary|secondary',def:'primary'}],
+  tokens:[['primary-ink','activ + indicator'],['on-surface-variant','inactiv'],['outline-variant','linie de bază'],['type-label-m','etichetă']],
+  metrics:[['primary','64'],['secondary','48'],['indicator','3 / 2']]},
+ 'cautare':{name:'Search (M3)',file:F+'m3/search.dart',desc:'Bara de căutare (pill) și vizualizarea extinsă cu rezultate.',
+  props:[{n:'hint',t:'String'},{n:'query',t:'String'},{n:'results',t:'List<Widget>'}],
+  tokens:[['surface-container-high','fundal'],['on-surface-variant','hint'],['on-surface','text'],['type-body-l','text']],
+  metrics:[['înălțime','56'],['formă bar','--radius-full'],['rază view','--radius-xl']]},
+ 'meniu':{name:'Menu (M3)',file:F+'m3/menu.dart',desc:'Dropdown cu iconițe, element selectat (bifă), dezactivat și separator; ancoră de selecție.',
+  props:[{n:'items',t:'List<MenuItem>'},{n:'anchor',t:'Widget'}],
+  tokens:[['surface-container','fundal'],['on-surface','text'],['on-surface-variant','iconițe'],['outline','contur ancoră'],['elev-2','elevație']],
+  metrics:[['element','48'],['lățime min','220'],['rază','--radius-xs']]},
+ 'checkbox':{name:'Checkbox (M3)',file:F+'m3/checkbox.dart',desc:'Bifat / nebifat / nedeterminat / eroare / dezactivat, în țintă de 48.',
+  props:[{n:'value',t:'bool?',d:'null = nedeterminat'},{n:'isError',t:'bool',def:'false'},{n:'enabled',t:'bool',def:'true'}],
+  tokens:[['primary-ink','bifat'],['surface-container-lowest','bifă'],['on-surface-variant','contur'],['error','eroare']],
+  metrics:[['cutie','22'],['țintă','--target-parent']]},
+ 'chips':{name:'Chip (M3 + domeniu)',file:F+'m3/chip.dart',desc:'assist / filter / input / suggestion (+ elevated, dezactivat) și chip de domeniu (--accent-N) pentru filtrarea fișelor.',
+  props:[{n:'label',t:'String'},{n:'type',t:'assist|filter|input|suggestion|domeniu'},{n:'selected',t:'bool',def:'false'},{n:'domeniu',t:'Domeniu?'}],
+  tokens:[['outline','contur'],['secondary-container','filter selectat'],['primary-ink','iconiță assist'],['accent-1','domeniu (numere)'],['on-accent-1','text domeniu'],['type-label-m','etichetă']],
+  metrics:[['înălțime','36 (țintă 48)'],['rază','--radius-s'],['padding','h --space-4']]},
+ 'radio':{name:'Radio (M3)',file:F+'m3/radio.dart',desc:'Selectat / neselectat / dezactivat, în țintă de 48.',
+  props:[{n:'value',t:'T'},{n:'groupValue',t:'T'},{n:'enabled',t:'bool',def:'true'}],
+  tokens:[['primary-ink','selectat'],['on-surface-variant','contur']],metrics:[['cerc','22'],['punct','11'],['țintă','--target-parent']]},
+ 'switch':{name:'Switch (M3)',file:F+'m3/switch.dart',desc:'Pornit / oprit / dezactivat.',
+  props:[{n:'value',t:'bool'},{n:'enabled',t:'bool',def:'true'}],
+  tokens:[['primary-ink','pistă pornit'],['surface-container-lowest','mâner pornit'],['surface-container-highest','pistă oprit'],['outline','contur + mâner oprit']],
+  metrics:[['pistă','56 × 32'],['mâner','16 → 22']]},
+ 'slider':{name:'Slider (M3)',file:F+'m3/slider.dart',desc:'Continuu / discret (cu bife + etichetă valoare), simplu și interval.',
+  props:[{n:'value',t:'double | RangeValues'},{n:'min',t:'double'},{n:'max',t:'double'},{n:'divisions',t:'int?'}],
+  tokens:[['primary-ink','activ + mâner'],['secondary-container','inactiv'],['inverse-surface','etichetă valoare']],
+  metrics:[['pistă','8'],['mâner','6 × 40'],['lățime','280']]},
+ 'data':{name:'DatePicker (M3)',file:F+'m3/date_picker.dart',desc:'Docked, luni prima zi; azi cu contur, selectat cu umplere.',
+  props:[{n:'initialDate',t:'DateTime'},{n:'firstDate',t:'DateTime'},{n:'lastDate',t:'DateTime'}],
+  tokens:[['surface-container-high','fundal'],['primary-ink','selectat / azi'],['on-surface-variant','zilele săptămânii']],
+  metrics:[['lățime','340'],['zi','40'],['rază','--radius-l']]},
+ 'ora':{name:'TimePicker (M3)',file:F+'m3/time_picker.dart',desc:'Cadran 24 h cu câmpuri oră:minut; câmpul activ pe --primary-container.',
+  props:[{n:'initialTime',t:'TimeOfDay'},{n:'mode',t:'dial|input',def:'dial'}],
+  tokens:[['surface-container-high','fundal'],['surface-container-highest','cadran + câmp'],['primary-container','câmp activ'],['primary-ink','ac + selectat'],['type-display-s','câmpuri']],
+  metrics:[['lățime','340'],['cadran','256'],['câmp','h 80']]},
+ 'camp-text':{name:'TextField (M3)',file:F+'m3/text_field.dart',desc:'filled / outlined × gol / focus / completat / eroare / dezactivat, cu etichetă flotantă, text ajutător, iconițe leading/trailing.',
+  props:[{n:'label',t:'String'},{n:'value',t:'String'},{n:'helper',t:'String?'},{n:'error',t:'String?'},{n:'leading',t:'IconData?'},{n:'trailing',t:'IconData?'},{n:'variant',t:'filled|outlined',def:'outlined'}],
+  tokens:[['surface-container-highest','fundal filled'],['outline','contur outlined'],['primary-ink','focus'],['error','eroare'],['on-surface-variant','etichetă + ajutor'],['type-body-l','text']],
+  metrics:[['înălțime','60'],['lățime','300'],['rază','--radius-xs'],['focus','3']]},
+};
+
+/* ===== Copiază ca prompt — per componentă + „Instalează design system-ul” =====
+   Fiecare prompt e „adaugă sau actualizează”. Flutter primul (framework-ul ales). */
+const LANGS=['Flutter (Dart)','Jetpack Compose (Kotlin)','React Native','React (TypeScript + CSS)','SwiftUI','HTML + CSS'];
+let promptLang=LANGS[0];
+langSel.innerHTML=LANGS.map(l=>`<option${l===promptLang?' selected':''}>${l}</option>`).join('');
+langSel.onchange=()=>promptLang=langSel.value;
+const varGroups={
+ 'Culori — roluri M3 (fiecare umplere cu perechea --on-*)':['--primary','--on-primary','--primary-container','--on-primary-container','--primary-ink','--secondary','--on-secondary','--secondary-container','--on-secondary-container','--tertiary','--on-tertiary','--tertiary-container','--on-tertiary-container','--error','--on-error','--error-container','--on-error-container','--success','--on-success','--success-soft','--on-success-soft','--hint','--on-hint','--ring','--ring-track','--background','--on-background','--surface','--surface-2','--on-surface','--surface-variant','--on-surface-variant','--surface-container-lowest','--surface-container-low','--surface-container','--surface-container-high','--surface-container-highest','--outline','--outline-variant','--inverse-surface','--inverse-on-surface','--inverse-primary','--scrim','--shadow'],
+ 'Culori de domeniu (date)':[1,2,3,4,5,6].flatMap(i=>[`--accent-${i}`,`--on-accent-${i}`,`--accent-${i}-strong`,`--accent-${i}-soft`]),
+ 'Paleta de colorat (conținut)':['--paint-rosu','--paint-portocaliu','--paint-galben','--paint-verde','--paint-albastru','--paint-mov','--paint-maro','--paint-negru','--paint-alb','--paint-roz','--paint-bleu','--paint-piele'],
+ 'Contur de componentă':['--stroke-w','--line-primary','--line-secondary','--line-tertiary','--line-neutral'],
+ 'Tipografie':['--font-title','--font-text','--type-display-l','--type-display-m','--type-display-s','--type-headline-l','--type-headline-m','--type-headline-s','--type-title-l','--type-title-m','--type-title-s','--type-body-l','--type-body-m','--type-body-s','--type-label-l','--type-label-m','--type-label-s'],
+ 'Formă':['--radius-none','--radius-xs','--radius-s','--radius-m','--radius-l','--radius-xl','--radius-full','--shape-button'],
+ 'Elevație':['--elev-0','--elev-1','--elev-2','--elev-3','--elev-4','--elev-5'],
+ 'Straturi de stare':['--state-hover','--state-focus','--state-pressed','--state-dragged','--press-scale','--focus-ring'],
+ 'Spațiere':['--space-1','--space-2','--space-3','--space-4','--space-5','--space-6','--space-7','--space-8','--gap-related','--gap-section','--gap-major','--layout-gutter'],
+ 'Ținte și margini':['--target-min','--target-l','--target-parent','--edge-safe'],
+ 'Ascultă, apoi apasă':['--arm-duration','--ring-w','--ring-gap'],
+ 'Mișcare':['--dur-short','--dur-medium','--dur-long','--ease-standard','--ease-emphasized','--ease-spring'],
+ 'Iconițe':['--icon-size','--icon-inline','--icon-large','--icon-child','--icon-child-l','--icon-stroke','--icon-cap','--icon-join','--icon-fill']};
+function tokenLines(){const out=[];for(const[g,names]of Object.entries(varGroups)){const rows=names.map(n=>{const v=tv(n);return v?`- ${n} = ${v}`:null;}).filter(Boolean);if(rows.length)out.push(`### ${g}`,...rows,'');}return out;}
+const RULES=[`- Toate textele din UI sunt în limba română, cu diacritice cu VIRGULĂ (ș U+0219, ț U+021B, Ș, Ț) — niciodată sedilă (U+015F, U+0163, U+015E, U+0162).`,
+ `- Copilul (3–6 ani) nu citește: fiecare control are iconiță + etichetă rostită (TTS română); textul e scurt și secundar.`,
+ `- Ținte copil: minimum --target-min (128 dp), intrări principale --target-l (160 dp); zona părinte: 48 dp. Nimic interactiv la mai puțin de --edge-safe (28 dp) de marginea ecranului. Max 4–6 alegeri pe ecran.`,
+ `- „Ascultă, apoi apasă”: navigarea copilului se face cu două atingeri — prima armează (evidențiere, rostește numele, inel --ring care se golește în --arm-duration), a doua în fereastră activează.`,
+ `- Fără cod de culoare pe gen (nu roz pentru fete / albastru pentru băieți). Culorile de domeniu (--accent-1…6) sunt date, nu familia de interacțiune.`,
+ `- Fiecare umplere rămâne în pereche cu --on-* (verificat WCAG: text ≥ 4.5:1, UI ≥ 3:1). Fundaluri plate. Niciodată emoji ca iconițe.`];
+function foundationsBody(){const L=[`## Fundamente — tokeni (sursă unică de adevăr)`,`Direcția activă: ${JC_DIR.names[JC_DIR.get()]} (styles.css are și celelalte direcții în :root[data-dir]). Definește fiecare token ca o constantă numită într-UN singur fișier de temă, idiomatic pentru ${promptLang} (ThemeData + ThemeExtension / MaterialTheme / obiect de temă…). Componentele folosesc tokenii după nume — niciodată valori brute. 1 dp = 1 px în spec.`,'',...tokenLines(),'### Reguli',...RULES];return L.join('\n');}
+function resolveMetric(v){return v.replace(/--[a-z0-9-]+/g,m=>{const x=tv(m);return x?`${m} (${x})`:m;});}
+function buildPrompt(key){const s=SPECS[key];const L=[`# Adaugă sau actualizează componenta \`${s.name}\` — ${promptLang}`,'',
+ `Componentă din design system-ul „Jocul Carlei” (joc educativ, tabletă Android landscape 1280×800 dp, copii 3–6 ani). Dacă există deja o componentă cu acest rol, modific-o PE LOC ca să corespundă specificației de mai jos (sursa de adevăr) — nu o duplica și notează orice schimbare incompatibilă. Dacă nu există, creeaz-o, refolosind tokenii și componentele existente.`,'',
+ `## Ce este`,s.desc,'',`## Proprietăți`];
+ s.props.forEach(p=>L.push(`- \`${p.n}\`: ${p.t}${p.def?` (implicit ${p.def})`:''}${p.d?` — ${p.d}`:''}`));
+ L.push('',`## Tokeni (definește-i în stratul de fundamente; niciodată inline) — direcția ${JC_DIR.names[JC_DIR.get()]}`);
+ s.tokens.forEach(([n,r])=>L.push(`- --${n} = ${tv(n)}   // ${r}`));
+ L.push('',`## Metrici`);s.metrics.forEach(([k,v])=>L.push(`- ${k}: ${resolveMetric(v)}`));
+ L.push('',`## Cerințe`,`- Implementează toate variantele și stările descrise.`,...RULES,`- Livrează cod ${promptLang} complet, compilabil, plus un exemplu scurt de folosire.`);return L.join('\n');}
+function copyPrompt(key){copyText(buildPrompt(key));toast(`Copiat: ${SPECS[key].name} → ${promptLang}`);}
+function fullSystemPrompt(){const keys=Object.keys(SPECS);const L=[`# Instalează sau actualizează ÎNTREGUL design system „Jocul Carlei” — ${promptLang}`,'',
+ `Dacă nu există, creează-l de la zero; dacă există parțial, actualizează PE LOC ca să corespundă acestei specificații (sursa de adevăr) — modifică, nu duplica; adună schimbările incompatibile cu note de migrare.`,'',
+ `## Ordinea de lucru`,`1. Implementează stratul de tokeni de mai jos ca sursă unică de adevăr (inclusiv cele 3 direcții ca teme alternative, dacă e cerut).`,`2. Apoi componentele. Sunt independente — le poți împărți pe lucrători paraleli — dar **fiecare componentă importă stratul comun de tokeni de la pasul 1**; nu redefini local culori/mărimi. Păstrează denumirile și stările consecvente.`,`3. Reconciliere: un index al componentelor + o verificare că fiecare componentă folosește doar tokeni numiți.`,'','---','',foundationsBody(),'','---','',`## Componente (${keys.length})`];
+ keys.forEach(k=>{const s=SPECS[k];L.push('',`### ${s.name} — \`${s.file}\``,s.desc,`- proprietăți: ${s.props.map(p=>p.n+':'+p.t).join(', ')}`,`- tokeni: ${s.tokens.map(t=>'--'+t[0]).join(', ')}`,`- metrici: ${s.metrics.map(m=>m[0]+' '+m[1]).join(', ')}`);});
+ L.push('','## Reguli finale',`- O singură sursă de tokeni; componentele îi folosesc după nume.`,`- Livrează: fișierul de temă, apoi fiecare componentă, fiecare cu un exemplu scurt.`);return L.join('\n');}
+function copyFullSystem(){copyText(fullSystemPrompt());toast(`Copiat: design system complet (${Object.keys(SPECS).length} componente) → ${promptLang}`);}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(()=>fallbackCopy(t));}else fallbackCopy(t);}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();}
+
+/* buton „Copiază ca prompt” injectat în fiecare secțiune cu SPECS */
+document.querySelectorAll('main section[id]').forEach(sec=>{const key=sec.id;if(!SPECS[key])return;const h=sec.querySelector('h2.sec');if(!h||h.querySelector('.sec-prompt'))return;
+ const b=document.createElement('button');b.className='sec-prompt';b.type='button';b.textContent='Copiază ca prompt';b.addEventListener('click',()=>copyPrompt(key));h.appendChild(b);});
+
+/* ===== Dev Mode + Inspector ===== */
+function toggleDev(){const on=document.body.classList.toggle('dev');devToggle.classList.toggle('on',on);devToggle.textContent=on?'◧ Dev Mode · PORNIT':'◧ Dev Mode';if(!on)closeInspector();}
+function closeInspector(){document.body.classList.remove('inspecting');document.querySelectorAll('.insp-sel').forEach(e=>e.classList.remove('insp-sel'));}
+document.addEventListener('click',e=>{if(e.target.closest('#inspector')||e.target.closest('#topctl'))return;if(!document.body.classList.contains('dev'))return;
+ const el=e.target.closest('[data-insp]');if(el&&SPECS[el.dataset.insp]){e.preventDefault();selectComp(el,el.dataset.insp);}});
+function selectComp(el,key){document.querySelectorAll('.insp-sel').forEach(x=>x.classList.remove('insp-sel'));el.classList.add('insp-sel');document.body.classList.add('inspecting');const s=SPECS[key];
+ const props=s.props.map(p=>`<div class="prop"><span class="pn">${p.n}</span> <span class="pt">${p.t}</span>${p.def?` <span class="pdef">= ${p.def}</span>`:''}${p.d?`<div class="pd">${p.d}</div>`:''}</div>`).join('');
+ const toks=s.tokens.map(([n,r])=>{const v=tv(n);const col=/^(#|rgb|color-mix)/.test(v);return `<div class="tok" data-v="${v.replace(/"/g,'&quot;')}"><div class="tsw" style="background:${col?`var(--${n})`:'var(--surface-container)'}"></div><div><div class="tn">--${n}</div><div class="tr">${r}</div></div><div class="tv">${v.length>34?v.slice(0,34)+'…':v}</div></div>`;}).join('');
+ const mets=s.metrics.map(([k,v])=>`<div class="metric"><span class="mk">${k}</span><span>${resolveMetric(v)}</span></div>`).join('');
+ inspectorBody.innerHTML=`<div class="nm">${s.name}</div><div class="file">${s.file}</div><div class="desc">${s.desc}</div><h4>Proprietăți</h4>${props}<h4>Tokeni · atinge ca să copiezi · ${JC_DIR.names[JC_DIR.get()]}</h4>${toks}<h4>Metrici</h4>${mets}<button class="copyprompt" type="button" onclick="copyPrompt('${key}')">Copiază ca prompt</button>`;
+ inspectorBody.querySelectorAll('.tok').forEach(t=>t.addEventListener('click',()=>{copyText(t.dataset.v);toast('Copiat '+t.dataset.v);}));}
+function toast(msg){const c=document.getElementById('copied');c.textContent=msg;c.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>c.classList.remove('show'),1500);}
+renderAll();
+</script>
+</body>
+</html>

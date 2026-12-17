@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jocul Carlei · Iconițe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* Comutatorul de direcție (A/B/C) — comun pentru index.html, concept.html, icons.html.
+   Ține alegerea în localStorage + ?dir= în linkuri, ca paginile să rămână sincronizate. */
+(function(){
+  var K='jc-dir', r=document.documentElement, d=null;
+  try{ d=new URLSearchParams(location.search).get('dir'); }catch(e){}
+  if(!d){ try{ d=localStorage.getItem(K); }catch(e){} }
+  if(d!=='b' && d!=='c') d='a';
+  if(d!=='a') r.setAttribute('data-dir',d);
+  function apply(v){
+    if(v==='a') r.removeAttribute('data-dir'); else r.setAttribute('data-dir',v);
+    try{ localStorage.setItem(K,v); }catch(e){}
+    document.querySelectorAll('a[data-keepdir]').forEach(function(a){ a.href=a.getAttribute('href').split('?')[0]+'?dir='+v; });
+    var s=document.getElementById('dirSel'); if(s) s.value=v;
+    document.dispatchEvent(new CustomEvent('dirchange',{detail:v}));
+  }
+  window.JC_DIR={ get:function(){ return r.getAttribute('data-dir')||'a'; }, set:apply,
+    names:{a:'A · Grădina însorită', b:'B · Cer de seară', c:'C · Creioane colorate'} };
+  document.addEventListener('DOMContentLoaded',function(){
+    var s=document.getElementById('dirSel');
+    if(s){ s.value=d; s.addEventListener('change',function(){ apply(s.value); }); }
+    apply(d);
+  });
+})();
+</script>
+<style>
+body{padding:var(--space-7) var(--space-6) var(--space-8);max-width:1040px;margin:0 auto}
+h1{font:var(--type-headline-l);color:var(--on-surface)}
+.lede{font:var(--type-body-s);color:var(--on-surface-variant);margin:var(--space-2) 0 var(--space-5);max-width:760px}
+.lede code{font:13px var(--font-mono);background:var(--surface-container-high);padding:1px 5px;border-radius:4px}
+.controls{display:flex;gap:var(--space-5);align-items:center;flex-wrap:wrap;margin-bottom:var(--space-5);font:var(--type-label-s);color:var(--on-surface-variant)}
+.controls label{display:flex;gap:var(--space-2);align-items:center}
+.controls select,.controls a{font:var(--type-label-s);height:38px;border:1px solid var(--outline);border-radius:var(--radius-xs);padding:0 10px;background:var(--surface-container-lowest);color:var(--on-surface);display:inline-flex;align-items:center;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--space-3)}
+.tile{background:var(--surface-container-lowest);border:1px solid var(--outline-variant);border-radius:var(--radius-s);padding:var(--space-4) var(--space-2) var(--space-2);display:flex;flex-direction:column;align-items:center;gap:var(--space-2);color:var(--on-surface)}
+.tile .name{font:11px var(--font-mono);color:var(--on-surface-variant)}
+.tile .ro{font:var(--type-label-s);color:var(--on-surface)}
+.note{font:var(--type-label-s);letter-spacing:.08em;text-transform:uppercase;color:var(--primary-ink);margin:var(--space-6) 0 var(--space-3)}
+.big{display:flex;gap:var(--space-5);flex-wrap:wrap}
+</style>
+</head>
+<body>
+<!--
+  SPRITE DE ICONIȚE — copiat identic la începutul lui index.html și concept.html (imediat după <body>),
+  ca fiecare fișier să funcționeze singur prin file://.  Folosire: <svg class="ico"><use href="#i-acasa"/></svg>
+  Stil: Material outlined, geometrie originală, capete și îmbinări rotunde; temă prin styles.css
+  (.ico + --icon-size / --icon-stroke / --icon-fill). Liniile deschise au fill="none" ca să rămână curate
+  și în varianta duotone (direcția B). Niciodată emoji ca iconițe.
+  Adaugă o iconiță: un <symbol id="i-…" viewBox="0 0 24 24"> nou aici, apoi copiază blocul în celelalte două fișiere.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- navigare copil -->
+  <symbol id="i-acasa" viewBox="0 0 24 24"><path d="M4 10.6 12 4l8 6.6V19a1.6 1.6 0 0 1-1.6 1.6H14.6v-5.4H9.4v5.4H5.6A1.6 1.6 0 0 1 4 19z"/></symbol>
+  <symbol id="i-repeta" viewBox="0 0 24 24"><path d="M3.6 9.4h3.6l4.9-4.2v13.6l-4.9-4.2H3.6z"/><path fill="none" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.4 6.4a8 8 0 0 1 0 11.2"/></symbol>
+  <symbol id="i-inapoi" viewBox="0 0 24 24"><path fill="none" d="M19.5 12h-15M10.5 5.5 4 12l6.5 6.5"/></symbol>
+  <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M6.6 3.4h2.6l1.6 4.1-2.1 1.5a11.6 11.6 0 0 0 6.3 6.3l1.5-2.1 4.1 1.6v2.6a2 2 0 0 1-2 2A16.6 16.6 0 0 1 4.6 5.4a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-inchide-apel" viewBox="0 0 24 24"><g transform="rotate(135 12 12)"><path d="M6.6 3.4h2.6l1.6 4.1-2.1 1.5a11.6 11.6 0 0 0 6.3 6.3l1.5-2.1 4.1 1.6v2.6a2 2 0 0 1-2 2A16.6 16.6 0 0 1 4.6 5.4a2 2 0 0 1 2-2z"/></g></symbol>
+  <!-- desen -->
+  <symbol id="i-creion" viewBox="0 0 24 24"><path d="M4 20l1-4.6L15.4 5a2.2 2.2 0 0 1 3.1 0l.5.5a2.2 2.2 0 0 1 0 3.1L8.6 19z"/><path fill="none" d="M13.4 7l3.6 3.6M5 15.4 8.6 19"/></symbol>
+  <symbol id="i-pensula" viewBox="0 0 24 24"><path fill="none" d="M20 4l-7.6 7.6"/><path d="M10.6 11.4l2 2c.8 2.6-1.4 5.6-4.6 6.2-1.8.3-3.4 0-4.4-.6 1.5-.6 2-1.6 2.1-2.9.2-2.6 2.4-4.9 4.9-4.7z"/></symbol>
+  <symbol id="i-radiera" viewBox="0 0 24 24"><path d="M4.4 13.6l8-8a2 2 0 0 1 2.8 0l4.2 4.2a2 2 0 0 1 0 2.8L11.4 20.6H8.2l-3.8-3.8a2.2 2.2 0 0 1 0-3.2z"/><path fill="none" d="M9 9l6 6M11.4 20.6H20"/></symbol>
+  <symbol id="i-anuleaza" viewBox="0 0 24 24"><path fill="none" d="M9 14.5 4 9.5l5-5M4 9.5h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <!-- conținut -->
+  <symbol id="i-stea" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.6l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-album" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path fill="none" d="M8.2 3v18"/><path d="M14.2 8.2l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/></symbol>
+  <symbol id="i-labirint" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.2"/><path fill="none" d="M7.5 3v6h4.5M16.5 7.5v5.5h-5V17M7.5 13v8M16.5 17v4"/></symbol>
+  <symbol id="i-cifre" viewBox="0 0 24 24"><path fill="none" d="M3.4 9.2 5.6 7.6v9M9 9.4c0-2.3 4-2.3 4 0 0 2-4 4.2-4 7.2h4M16.4 7.8h4l-2.4 3.2c2.8 0 3 5.6.2 5.6-.9 0-1.5-.4-1.8-.9"/></symbol>
+  <symbol id="i-litere" viewBox="0 0 24 24"><path fill="none" d="M5.6 19.5 12 4.5l6.4 15M8.2 13.6h7.6"/></symbol>
+  <symbol id="i-forme" viewBox="0 0 24 24"><path d="M7 3.6l4 7H3z"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.4"/><circle cx="12" cy="17" r="3.8"/></symbol>
+  <symbol id="i-grafism" viewBox="0 0 24 24"><path fill="none" d="M2.8 8.2c2.3-3 4.3-3 6.1 0s3.9 3 6.1 0 4.2-3 6.2 0M2.8 16.2c2.3-3 4.3-3 6.1 0s3.9 3 6.1 0 4.2-3 6.2 0"/></symbol>
+  <symbol id="i-harta" viewBox="0 0 24 24"><path d="M3 6.6 9 4l6 2.6L21 4v13.4L15 20l-6-2.6L3 20z"/><path fill="none" d="M9 4v13.4M15 6.6V20"/></symbol>
+  <symbol id="i-fise" viewBox="0 0 24 24"><path d="M6.4 3h8l4.2 4.2V19a2 2 0 0 1-2 2H6.4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path fill="none" d="M14.4 3v4.2h4.2M8 12.4h7M8 16.4h5"/></symbol>
+  <symbol id="i-joc" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.4" cy="8.4" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.6" cy="15.6" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.6" cy="8.4" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.4" cy="15.6" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <!-- sistem / zona părinte -->
+  <symbol id="i-setari" viewBox="0 0 24 24"><path d="M10.21 4.82 10.61 2.1h2.78l.4 2.72 2.02.84 2.21-1.65 1.97 1.97-1.65 2.21.84 2.02 2.72.4v2.78l-2.72.4-.84 2.02 1.65 2.21-1.97 1.97-2.21-1.65-2.02.84-.4 2.72h-2.78l-.4-2.72-2.02-.84-2.21 1.65-1.97-1.97 1.65-2.21-.84-2.02-2.72-.4v-2.78l2.72-.4.84-2.02-1.65-2.21 1.97-1.97 2.21 1.65z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-lacat" viewBox="0 0 24 24"><rect x="4" y="10.6" width="16" height="10.4" rx="2.4"/><path fill="none" d="M7.6 10.6V7.4a4.4 4.4 0 0 1 8.8 0v3.2M12 14.6v2.4"/></symbol>
+  <symbol id="i-profil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><circle cx="12" cy="10" r="3.2"/><path fill="none" d="M6.4 18.4a6.6 6.6 0 0 1 11.2 0"/></symbol>
+  <symbol id="i-schimba" viewBox="0 0 24 24"><path fill="none" d="M4.5 8.5h14M15 5l3.5 3.5L15 12M19.5 15.5h-14M9 12l-3.5 3.5L9 19"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-bifa" viewBox="0 0 24 24"><path fill="none" d="M4.6 12.6l4.6 4.6L19.4 7"/></symbol>
+  <symbol id="i-inchide" viewBox="0 0 24 24"><path fill="none" d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/></symbol>
+  <symbol id="i-meniu" viewBox="0 0 24 24"><path fill="none" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-cauta" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.6"/><path fill="none" d="M15.4 15.4 20 20"/></symbol>
+  <symbol id="i-mai-mult" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-jos" viewBox="0 0 24 24"><path fill="none" d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-stanga" viewBox="0 0 24 24"><path fill="none" d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-dreapta" viewBox="0 0 24 24"><path fill="none" d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path fill="none" d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-ceas" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path fill="none" d="M12 7.2V12l3.2 2"/></symbol>
+</svg>
+
+<h1>Iconițe</h1>
+<p class="lede">Sprite SVG inline, temat prin tokeni — <code>fill:var(--icon-fill); stroke:currentColor; stroke-width:var(--icon-stroke)</code>, capete rotunde. A: linie 2.25 · B: duotone (umplere 18%) · C: linie de creion 2.6. Folosire: <code>&lt;svg class="ico"&gt;&lt;use href="#i-acasa"/&gt;&lt;/svg&gt;</code>. Pe ecranele copilului iconița are 56–72 dp (<code>--icon-child</code>, <code>--icon-child-l</code>) și e mereu însoțită de eticheta rostită.</p>
+
+<div class="controls">
+  <label>Direcție
+    <select id="dirSel" aria-label="Direcție"><option value="a">A · Grădina însorită</option><option value="b">B · Cer de seară</option><option value="c">C · Creioane colorate</option></select>
+  </label>
+  <label>grosime <input type="range" min="1.5" max="3" step="0.05" id="stroke"></label>
+  <label>mărime <input type="range" min="20" max="72" step="2" value="32" id="size"></label>
+  <a href="index.html" data-keepdir>← Înapoi la ghid</a>
+</div>
+
+<div class="note">La mărimea copilului (56 dp)</div>
+<div class="big" id="big"></div>
+
+<div class="note">Toate iconițele</div>
+<div class="grid" id="grid"></div>
+
+<script>
+const ICONS=[['acasa','Acasă'],['repeta','Repetă / difuzor'],['inapoi','Înapoi'],['telefon','Telefon'],['inchide-apel','Închide apelul'],['creion','Creion'],['pensula','Pensulă / colorat'],
+ ['radiera','Radieră'],['anuleaza','Anulează'],['stea','Stea'],['album','Album / sticker'],['labirint','Labirint'],['cifre','Cifre 1-2-3'],['litere','Litere (A)'],['forme','Forme (logică)'],
+ ['grafism','Grafism'],['harta','Hartă'],['fise','Fișe'],['joc','Joacă-te'],['setari','Setări'],['lacat','Lacăt'],['profil','Profil'],['schimba','Schimbă copilul'],['plus','Plus'],
+ ['bifa','Bifă'],['inchide','Închide'],['meniu','Meniu'],['cauta','Caută'],['mai-mult','Mai mult'],['jos','Jos'],['stanga','Stânga'],['dreapta','Dreapta'],['calendar','Calendar'],['ceas','Ceas']];
+grid.innerHTML=ICONS.map(([n,ro])=>`<div class="tile"><svg class="ico ico--lg" style="--icon-size:var(--demo-size,32px)"><use href="#i-${n}"/></svg><div class="ro">${ro}</div><div class="name">i-${n}</div></div>`).join('');
+big.innerHTML=['acasa','repeta','inapoi','fise','pensula','telefon','album','setari'].map(n=>`<div class="buton-fix"><svg class="ico"><use href="#i-${n}"/></svg></div>`).join('');
+const R=document.documentElement;
+function syncStroke(){stroke.value=parseFloat(getComputedStyle(R).getPropertyValue('--icon-stroke'))||2;}
+stroke.oninput=()=>R.style.setProperty('--icon-stroke',stroke.value);
+size.oninput=()=>R.style.setProperty('--demo-size',size.value+'px');
+document.addEventListener('dirchange',()=>{R.style.removeProperty('--icon-stroke');syncStroke();});
+</script>
+</body>
+</html>

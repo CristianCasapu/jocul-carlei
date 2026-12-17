@@ -1,0 +1,710 @@
+/* =========================================================================
+   Jocul Carlei — Design System (stratul de tokeni + clasele componentelor)
+   Sursa unică de stil pentru index.html, concept.html, icons.html.
+   Referință de structură: Material 3 (roluri de culoare, scară tipografică,
+   formă, elevație, straturi de stare, mișcare) — aspectul vine din direcție.
+
+   TREI DIRECȚII pe ACELEAȘI componente — se schimbă DOAR tokenii:
+     :root                 = A „Grădina însorită”  (piersică · mentă · unt pe crem; foarte rotunjit; umbră moale)
+     :root[data-dir="b"]   = B „Cer de seară”       (lavandă · turcoaz · coral pe cer pal; adâncime tonală)
+     :root[data-dir="c"]   = C „Creioane colorate”  (primare îmblânzite pe hârtie albă; contur de creion; mai puțin rotunjit)
+
+   Culorile sunt derivate în OKLCH (rampă tonală din semințe, aceeași
+   cromă/luminozitate pe rol) și verificate matematic (WCAG): text ≥ 4.5:1,
+   UI/contururi ≥ 3:1. Fiecare umplere are perechea --on-*.
+
+   Reguli fixe: ținte copil 128–160 dp (--target-min / --target-l), nimic
+   interactiv la mai puțin de --edge-safe (28 dp) de marginea ecranului,
+   max 4–6 alegeri pe ecran, fără cod de culoare pe gen, diacritice cu
+   VIRGULĂ (ș ț Ș Ț), niciodată emoji ca iconițe. 1 dp = 1 px în HTML.
+   ========================================================================= */
+
+:root{
+  /* — Interacțiune (o singură familie dominantă) — */
+  --primary:#F7B28C;            --on-primary:#4F210E;
+  --primary-container:#FFE1CF; --on-primary-container:#542613;
+  --primary-ink:#9A4825;        /* ton puternic: text pe suprafață + controale mici (rolul M3 „primary” clasic) */
+  --secondary:#A3E1C5;          --on-secondary:#0A392C;
+  --secondary-container:#D7F3E5; --on-secondary-container:#0D3C2E;
+  --tertiary:#F6E59B;           --on-tertiary:#48340E;
+  --tertiary-container:#FBF3CD; --on-tertiary-container:#4B3711;
+  /* — Feedback — */
+  --error:#BC4A41;              --on-error:#FEFBF8;
+  --error-container:#FEE0DC;    --on-error-container:#68231E;
+  --success:#287C42;            --on-success:#FEFBF8;
+  --success-soft:#CFF3D5;       --on-success-soft:#163F21;
+  --hint:#F7DD7D;               --on-hint:#45310B;
+  --ring:#137E63;               /* inelul de numărătoare „ascultă, apoi apasă” (≥3:1 pe orice suprafață) */
+  /* — Suprafețe (fundal plat) — */
+  --surface:#FDF6E8;            --on-surface:#3E2C1F;
+  --surface-2:#F9ECD8;          --on-surface-variant:#655142;
+  --background:var(--surface);  --on-background:var(--on-surface);
+  --surface-variant:var(--surface-2);
+  --surface-container-lowest:#FFFCF6;
+  --surface-container-low:#FCF3E4;
+  --surface-container:#FAEFDD;
+  --surface-container-high:#F7E9D5;
+  --surface-container-highest:#F4E4CE;
+  --outline:#8A7666;            --outline-variant:#DECEBC;
+  --inverse-surface:#3D3026;    --inverse-on-surface:#F4EEE4;  --inverse-primary:#FBBA96;
+  --ring-track:var(--outline-variant);
+  --scrim:rgb(var(--shadow-rgb) / .45);  --shadow:rgb(var(--shadow-rgb));
+  /* — Culori de domeniu (date, NU familia de interacțiune): fill + --on + -strong (contur/icon ≥3:1) + -soft (fundal) — */
+  --accent-1:#F6CEA0; --on-accent-1:#452900; --accent-1-strong:#9D6304; --accent-1-soft:#FCE9D5;  /* numere */
+  --accent-2:#B7DAFF; --on-accent-2:#0C3254; --accent-2-strong:#2A75BA; --accent-2-soft:#E0EFFE;  /* litere */
+  --accent-3:#DDCCFE; --on-accent-3:#362650; --accent-3-strong:#7E5DB1; --accent-3-soft:#F0E9FE;  /* logică */
+  --accent-4:#9BE6E1; --on-accent-4:#013936; --accent-4-strong:#05837E; --accent-4-soft:#D4F5F2;  /* grafisme */
+  --accent-5:#B8E4B8; --on-accent-5:#133A16; --accent-5-strong:#38853E; --accent-5-soft:#E0F3DF;  /* lumea */
+  --accent-6:#FEC6C3; --on-accent-6:#501E1F; --accent-6-strong:#B14E4E; --accent-6-soft:#FEE7E5;  /* colorat */
+
+  /* ---- Culori de pictat (paleta din „Colorează”) — conținut, identică în toate direcțiile ---- */
+  --paint-rosu:#E53935; --paint-portocaliu:#FB8C00; --paint-galben:#FDD835; --paint-verde:#43A047;
+  --paint-albastru:#1E88E5; --paint-mov:#8E24AA; --paint-maro:#795548; --paint-negru:#263238;
+  --paint-alb:#FFFFFF; --paint-roz:#F48FB1; --paint-bleu:#81D4FA; --paint-piele:#F5C99B;
+
+  /* ---- Contur de componentă (A/B: fără; C: contur de creion) ---- */
+  --stroke-w:0px;
+  --line-primary:var(--primary-ink); --line-secondary:var(--outline); --line-tertiary:var(--outline); --line-neutral:var(--outline);
+
+  /* ---- Tipografie: Andika = fața de citire (a/g cu o singură buclă), Fredoka = titluri ---- */
+  --font-title:'Fredoka','Baloo 2','Nunito','Segoe UI Rounded','Segoe UI',system-ui,sans-serif;
+  --font-text:'Andika','Andika New Basic','Segoe UI',Roboto,'Noto Sans',system-ui,sans-serif;
+  --font-mono:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  --title-weight:600;
+  /* scară M3 (15 stiluri), mărită pentru tabletă la distanța unui copil; ~1.2 modular */
+  --type-display-l:var(--title-weight) 64px/1.08 var(--font-title);
+  --type-display-m:var(--title-weight) 52px/1.1 var(--font-title);
+  --type-display-s:var(--title-weight) 44px/1.12 var(--font-title);
+  --type-headline-l:var(--title-weight) 38px/1.18 var(--font-title);
+  --type-headline-m:var(--title-weight) 32px/1.2 var(--font-title);
+  --type-headline-s:var(--title-weight) 28px/1.25 var(--font-title);
+  --type-title-l:700 26px/1.3 var(--font-text);
+  --type-title-m:700 22px/1.3 var(--font-text);
+  --type-title-s:700 19px/1.35 var(--font-text);
+  --type-body-l:400 22px/1.5 var(--font-text);
+  --type-body-m:400 19px/1.5 var(--font-text);
+  --type-body-s:400 16px/1.5 var(--font-text);
+  --type-label-l:700 19px/1.25 var(--font-text);
+  --type-label-m:700 16px/1.25 var(--font-text);
+  --type-label-s:700 14px/1.25 var(--font-text);
+  --track-display:-.01em; --track-label:.01em;
+
+  /* ---- Formă (M3: none / extra-small / small / medium / large / extra-large / full) ---- */
+  --radius-none:0px; --radius-xs:8px; --radius-s:14px; --radius-m:22px; --radius-l:32px; --radius-xl:44px; --radius-full:999px;
+  --shape-button:var(--radius-full);   /* butoane M3 din zona părinte */
+
+  /* ---- Elevație 0–5 (A: umbră moale caldă) ---- */
+  --shadow-rgb:62 44 31;
+  --elev-0:none;
+  --elev-1:0 1px 2px rgb(var(--shadow-rgb)/.08),0 2px 6px rgb(var(--shadow-rgb)/.06);
+  --elev-2:0 2px 4px rgb(var(--shadow-rgb)/.07),0 6px 16px rgb(var(--shadow-rgb)/.09);
+  --elev-3:0 4px 8px rgb(var(--shadow-rgb)/.08),0 12px 28px rgb(var(--shadow-rgb)/.11);
+  --elev-4:0 6px 12px rgb(var(--shadow-rgb)/.09),0 18px 36px rgb(var(--shadow-rgb)/.13);
+  --elev-5:0 8px 16px rgb(var(--shadow-rgb)/.10),0 24px 48px rgb(var(--shadow-rgb)/.15);
+
+  /* ---- Straturi de stare (opacități M3) ---- */
+  --state-hover:.08; --state-focus:.10; --state-pressed:.12; --state-dragged:.16;
+  --press-scale:.95;
+  --focus-ring:0 0 0 3px var(--surface),0 0 0 6px var(--ring);
+
+  /* ---- Spațiere: grilă de 4 dp ---- */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
+  --gap-related:var(--space-3); --gap-section:var(--space-6); --gap-major:var(--space-7);
+  --layout-gutter:var(--space-6);   /* ≥ --edge-safe */
+
+  /* ---- Ținte & margini (reguli pentru copii) ---- */
+  --target-min:128px;     /* minimul oricărui control atins de copil */
+  --target-l:160px;       /* intrări principale */
+  --target-parent:48px;   /* zona părinte: M3 normal */
+  --edge-safe:28px;       /* nimic interactiv mai aproape de marginea ecranului */
+
+  /* ---- „Ascultă, apoi apasă” (starea ARMAT) ---- */
+  --arm-duration:4s; --ring-w:8px; --ring-gap:6px;
+
+  /* ---- Mișcare: scurtă și cu rost ---- */
+  --dur-short:120ms; --dur-medium:240ms; --dur-long:400ms;
+  --ease-standard:cubic-bezier(.2,0,0,1);
+  --ease-emphasized:cubic-bezier(.05,.7,.1,1);
+  --ease-spring:cubic-bezier(.34,1.36,.5,1);
+
+  /* ---- Iconițe (sprite SVG inline; Material outlined, capete rotunde) ---- */
+  --icon-size:24px; --icon-inline:20px; --icon-large:32px; --icon-child:56px; --icon-child-l:72px;
+  --icon-stroke:2.25; --icon-cap:round; --icon-join:round; --icon-fill:none;
+}
+
+/* ============================ DIRECȚIA B ============================ */
+:root[data-dir="b"]{
+  /* — Interacțiune (o singură familie dominantă) — */
+  --primary:#BEB0EC;            --on-primary:#2F214E;
+  --primary-container:#E6E0FD; --on-primary-container:#342654;
+  --primary-ink:#614AA5;        /* ton puternic: text pe suprafață + controale mici (rolul M3 „primary” clasic) */
+  --secondary:#85DDD9;          --on-secondary:#003538;
+  --secondary-container:#CAF1EF; --on-secondary-container:#03383A;
+  --tertiary:#F8AB97;           --on-tertiary:#501F17;
+  --tertiary-container:#FFE0D8; --on-tertiary-container:#55251C;
+  /* — Feedback — */
+  --error:#B94548;              --on-error:#F9FCFE;
+  --error-container:#FEE0DE;    --on-error-container:#682224;
+  --success:#057C59;            --on-success:#F9FCFE;
+  --success-soft:#C7F0DC;       --on-success-soft:#033D2A;
+  --hint:#FAD18A;               --on-hint:#492F0E;
+  --ring:#674EB0;               /* inelul de numărătoare „ascultă, apoi apasă” (≥3:1 pe orice suprafață) */
+  /* — Suprafețe (fundal plat) — */
+  --surface:#EEF9FF;            --on-surface:#232A42;
+  --surface-2:#DFF1FC;          --on-surface-variant:#485269;
+  --background:var(--surface);  --on-background:var(--on-surface);
+  --surface-variant:var(--surface-2);
+  --surface-container-lowest:#FAFDFF;
+  --surface-container-low:#E8F6FE;
+  --surface-container:#E0F2FD;
+  --surface-container-high:#D7ECFB;
+  --surface-container-highest:#D1E6F8;
+  --outline:#6B7890;            --outline-variant:#C0D0E1;
+  --inverse-surface:#262D42;    --inverse-on-surface:#E7F0F5;  --inverse-primary:#C7BAF3;
+  --ring-track:var(--outline-variant);
+  --scrim:rgb(var(--shadow-rgb) / .45);  --shadow:rgb(var(--shadow-rgb));
+  /* — Culori de domeniu (date, NU familia de interacțiune): fill + --on + -strong (contur/icon ≥3:1) + -soft (fundal) — */
+  --accent-1:#EDC89F; --on-accent-1:#422701; --accent-1-strong:#955E02; --accent-1-soft:#FBEAD7;  /* numere */
+  --accent-2:#AED4FB; --on-accent-2:#0D2F4F; --accent-2-strong:#2C6FAE; --accent-2-soft:#E0EFFF;  /* litere */
+  --accent-3:#D6C6F6; --on-accent-3:#33244B; --accent-3-strong:#775AA6; --accent-3-soft:#F0E9FF;  /* logică */
+  --accent-4:#9BDED9; --on-accent-4:#003634; --accent-4-strong:#087C77; --accent-4-soft:#D7F4F1;  /* grafisme */
+  --accent-5:#B4DCB4; --on-accent-5:#133716; --accent-5-strong:#387D3D; --accent-5-soft:#E1F3E1;  /* lumea */
+  --accent-6:#F9BEBB; --on-accent-6:#4B1D1D; --accent-6-strong:#A64B4B; --accent-6-soft:#FEE6E5;  /* colorat */
+  --stroke-w:0px;
+  --title-weight:500;
+  --radius-xs:8px; --radius-s:12px; --radius-m:18px; --radius-l:28px; --radius-xl:36px;
+  --shape-button:var(--radius-full);
+  /* adâncime TONALĂ: pașii de suprafață duc ierarhia; umbre aproape inexistente */
+  --shadow-rgb:35 42 66;
+  --elev-1:0 1px 1px rgb(var(--shadow-rgb)/.05);
+  --elev-2:0 1px 2px rgb(var(--shadow-rgb)/.06),0 2px 6px rgb(var(--shadow-rgb)/.04);
+  --elev-3:0 2px 4px rgb(var(--shadow-rgb)/.06),0 6px 14px rgb(var(--shadow-rgb)/.06);
+  --elev-4:0 3px 6px rgb(var(--shadow-rgb)/.07),0 10px 20px rgb(var(--shadow-rgb)/.07);
+  --elev-5:0 4px 8px rgb(var(--shadow-rgb)/.08),0 14px 28px rgb(var(--shadow-rgb)/.08);
+  --press-scale:.96;
+  --icon-stroke:2; --icon-fill:color-mix(in srgb,currentColor 18%,transparent);   /* duotone moale */
+}
+
+/* ============================ DIRECȚIA C ============================ */
+:root[data-dir="c"]{
+  /* — Interacțiune (o singură familie dominantă) — */
+  --primary:#79B6F4;            --on-primary:#0A1D42;
+  --primary-container:#CBE4FF; --on-primary-container:#0F244D;
+  --primary-ink:#2552AA;        /* ton puternic: text pe suprafață + controale mici (rolul M3 „primary” clasic) */
+  --secondary:#F8DA64;          --on-secondary:#402800;
+  --secondary-container:#FBF0BA; --on-secondary-container:#462D03;
+  --tertiary:#F68678;           --on-tertiary:#330B08;
+  --tertiary-container:#FEDBD6; --on-tertiary-container:#5F1A15;
+  /* — Feedback — */
+  --error:#BA3630;              --on-error:#FFFFFF;
+  --error-container:#FEE0DC;    --on-error-container:#6B1E1B;
+  --success:#287F3D;            --on-success:#FFFFFF;
+  --success-soft:#C6F2CB;       --on-success-soft:#0A3B17;
+  --hint:#FDDC5B;               --on-hint:#462D03;
+  --ring:#1D60BC;               /* inelul de numărătoare „ascultă, apoi apasă” (≥3:1 pe orice suprafață) */
+  /* — Suprafețe (fundal plat) — */
+  --surface:#FFFFFF;            --on-surface:#1F242E;
+  --surface-2:#F8F6EE;          --on-surface-variant:#4A505B;
+  --background:var(--surface);  --on-background:var(--on-surface);
+  --surface-variant:var(--surface-2);
+  --surface-container-lowest:#FFFFFF;
+  --surface-container-low:#FAF9F5;
+  --surface-container:#F6F4ED;
+  --surface-container-high:#F1EFE6;
+  --surface-container-highest:#ECEADF;
+  --outline:#3F4858;            --outline-variant:#C0C4CC;
+  --inverse-surface:#1F242E;    --inverse-on-surface:#F6F5F1;  --inverse-primary:#8CC3FC;
+  --ring-track:var(--outline-variant);
+  --scrim:rgb(var(--shadow-rgb) / .45);  --shadow:rgb(var(--shadow-rgb));
+  /* — Culori de domeniu (date, NU familia de interacțiune): fill + --on + -strong (contur/icon ≥3:1) + -soft (fundal) — */
+  --accent-1:#F4B76E; --on-accent-1:#351E01; --accent-1-strong:#8A5601; --accent-1-soft:#FFEBD5;  /* numere */
+  --accent-2:#96C9FF; --on-accent-2:#002545; --accent-2-strong:#0465AF; --accent-2-soft:#E3F0FE;  /* litere */
+  --accent-3:#CEB5FE; --on-accent-3:#2A1942; --accent-3-strong:#724AAB; --accent-3-soft:#F1EBFF;  /* logică */
+  --accent-4:#58DCD5; --on-accent-4:#002B29; --accent-4-strong:#02736E; --accent-4-soft:#C8FAF6;  /* grafisme */
+  --accent-5:#94D896; --on-accent-5:#042D09; --accent-5-strong:#107823; --accent-5-soft:#DAF8DA;  /* lumea */
+  --accent-6:#FEABA7; --on-accent-6:#411113; --accent-6-strong:#A8353A; --accent-6-soft:#FEE9E7;  /* colorat */
+  /* contur de creion pe fiecare componentă; nuanța conturului = tonul puternic al umplerii */
+  --stroke-w:3px;
+  --line-primary:var(--ring); --line-secondary:#8A6A00; --line-tertiary:#A8353A; --line-neutral:var(--outline);
+  --title-weight:600;
+  --radius-xs:4px; --radius-s:8px; --radius-m:12px; --radius-l:16px; --radius-xl:22px;
+  --shape-button:var(--radius-m);
+  /* plat: fără blur; doar un decalaj dur, ca hârtia decupată */
+  --shadow-rgb:31 36 46;
+  --elev-1:0 2px 0 rgb(var(--shadow-rgb)/.16);
+  --elev-2:0 3px 0 rgb(var(--shadow-rgb)/.18);
+  --elev-3:0 4px 0 rgb(var(--shadow-rgb)/.20);
+  --elev-4:0 5px 0 rgb(var(--shadow-rgb)/.22);
+  --elev-5:0 6px 0 rgb(var(--shadow-rgb)/.24);
+  --press-scale:.97;
+  --icon-stroke:2.6; --icon-fill:none;
+}
+
+/* ============================ BAZĂ ============================ */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:var(--type-body-m);color:var(--on-background);background:var(--background);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0}
+
+/* Tipografie (15 stiluri M3) */
+.t-display-l{font:var(--type-display-l);letter-spacing:var(--track-display)}
+.t-display-m{font:var(--type-display-m);letter-spacing:var(--track-display)}
+.t-display-s{font:var(--type-display-s);letter-spacing:var(--track-display)}
+.t-headline-l{font:var(--type-headline-l)}
+.t-headline-m{font:var(--type-headline-m)}
+.t-headline-s{font:var(--type-headline-s)}
+.t-title-l{font:var(--type-title-l)}
+.t-title-m{font:var(--type-title-m)}
+.t-title-s{font:var(--type-title-s)}
+.t-body-l{font:var(--type-body-l)}
+.t-body-m{font:var(--type-body-m)}
+.t-body-s{font:var(--type-body-s)}
+.t-label-l{font:var(--type-label-l);letter-spacing:var(--track-label)}
+.t-label-m{font:var(--type-label-m);letter-spacing:var(--track-label)}
+.t-label-s{font:var(--type-label-s);letter-spacing:var(--track-label)}
+.t-variant{color:var(--on-surface-variant)}
+
+/* Iconițe: <svg class="ico"><use href="#i-acasa"/></svg> */
+.ico{width:var(--icon-size);height:var(--icon-size);flex:none;display:inline-block;vertical-align:middle;
+  fill:var(--icon-fill);stroke:currentColor;stroke-width:var(--icon-stroke);stroke-linecap:var(--icon-cap);stroke-linejoin:var(--icon-join)}
+.ico--inline{--icon-size:var(--icon-inline)}
+.ico--lg{--icon-size:var(--icon-large)}
+.ico--copil{--icon-size:var(--icon-child)}
+
+/* Domenii (culori de date) — pun --dom* pe orice componentă */
+.dom-numere  {--dom:var(--accent-1);--on-dom:var(--on-accent-1);--dom-strong:var(--accent-1-strong);--dom-soft:var(--accent-1-soft)}
+.dom-litere  {--dom:var(--accent-2);--on-dom:var(--on-accent-2);--dom-strong:var(--accent-2-strong);--dom-soft:var(--accent-2-soft)}
+.dom-logica  {--dom:var(--accent-3);--on-dom:var(--on-accent-3);--dom-strong:var(--accent-3-strong);--dom-soft:var(--accent-3-soft)}
+.dom-grafisme{--dom:var(--accent-4);--on-dom:var(--on-accent-4);--dom-strong:var(--accent-4-strong);--dom-soft:var(--accent-4-soft)}
+.dom-lumea   {--dom:var(--accent-5);--on-dom:var(--on-accent-5);--dom-strong:var(--accent-5-strong);--dom-soft:var(--accent-5-soft)}
+.dom-colorat {--dom:var(--accent-6);--on-dom:var(--on-accent-6);--dom-strong:var(--accent-6-strong);--dom-soft:var(--accent-6-soft)}
+
+/* Strat de stare generic (M3): pseudo-element peste umplere, culoarea = conținutul */
+.btn::before,.icon-btn::before,.fab::before,.seg::before,.chip::before,.list-item::before,.tab::before,.menu-item::before,
+.nav-ind::before,.drawer-item::before,.buton-mare::before,.buton-fix::before,.profil-card::before,.fisa::before,.tasta::before,.bulina::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;pointer-events:none;
+  transition:opacity var(--dur-short) var(--ease-standard)}
+:is(.btn,.icon-btn,.fab,.seg,.chip,.list-item,.tab,.menu-item,.nav-ind,.drawer-item,.buton-mare,.buton-fix,.profil-card,.fisa,.tasta):is(:hover,.is-hover)::before{opacity:var(--state-hover)}
+:is(.btn,.icon-btn,.fab,.seg,.chip,.list-item,.tab,.menu-item,.nav-ind,.drawer-item,.buton-mare,.buton-fix,.profil-card,.fisa,.tasta):is(:active,.is-pressed)::before{opacity:var(--state-pressed)}
+:is(.btn,.icon-btn,.fab,.seg,.chip,.list-item,.tab,.menu-item,.buton-mare,.buton-fix,.profil-card,.fisa,.tasta):is(:focus-visible,.is-focus){outline:none;box-shadow:var(--focus-ring)}
+
+/* =========================================================================
+   SEMNĂTURA: „ascultă, apoi apasă” — starea ARMAT (inel de numărătoare)
+   Prima atingere: armează (evidențiere + își spune numele + inel 4 s).
+   A doua atingere pe același buton în fereastră: activează. Expirare: revine.
+   Orice componentă cu .armabil primește inelul; raza vine din --arm-radius.
+   ========================================================================= */
+@property --arm-p{syntax:'<percentage>';inherits:false;initial-value:100%}
+.armabil{position:relative}
+.armabil.is-armed{transform:translateY(calc(-1 * var(--space-1)));box-shadow:var(--elev-3)}
+.armabil.is-armed::after{content:"";position:absolute;pointer-events:none;
+  inset:calc(-1 * (var(--ring-gap) + var(--ring-w) + var(--stroke-w)));
+  border-radius:calc(var(--arm-radius,var(--radius-xl)) + var(--ring-gap) + var(--ring-w));
+  padding:var(--ring-w);
+  background:conic-gradient(var(--ring) var(--arm-p),var(--ring-track) 0);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+          mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:arm-countdown var(--arm-duration) linear infinite}
+@keyframes arm-countdown{from{--arm-p:100%}to{--arm-p:0%}}
+@media (prefers-reduced-motion:reduce){.armabil.is-armed::after{animation-timing-function:steps(4,end)}}
+
+/* =========================================================================
+   EXTENSII JOCUL CARLEI (copil: ținte 128–160)
+   ========================================================================= */
+
+/* 1 · Buton-țintă mare */
+.buton-mare{--bm-size:var(--target-min);--bm-fill:var(--primary);--bm-on:var(--on-primary);--bm-line:var(--line-primary);--arm-radius:var(--radius-xl);
+  position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2);
+  min-width:var(--bm-size);height:var(--bm-size);padding:var(--space-3) var(--space-4);border-radius:var(--radius-xl);
+  background:var(--bm-fill);color:var(--bm-on);border:var(--stroke-w) solid var(--bm-line);box-shadow:var(--elev-2);
+  font:var(--type-label-l);text-align:center;cursor:pointer;user-select:none;
+  transition:transform var(--dur-medium) var(--ease-spring),box-shadow var(--dur-short) var(--ease-standard)}
+.buton-mare .ico{--icon-size:var(--icon-child)}
+.buton-mare--160{--bm-size:var(--target-l);font:var(--type-title-m)}
+.buton-mare--160 .ico{--icon-size:var(--icon-child-l)}
+.buton-mare--tonal{--bm-fill:var(--secondary-container);--bm-on:var(--on-secondary-container);--bm-line:var(--line-secondary)}
+.buton-mare--tertiar{--bm-fill:var(--tertiary-container);--bm-on:var(--on-tertiary-container);--bm-line:var(--line-tertiary)}
+.buton-mare--suprafata{--bm-fill:var(--surface-container-lowest);--bm-on:var(--on-surface);--bm-line:var(--line-neutral)}
+.buton-mare--domeniu{--bm-fill:var(--dom);--bm-on:var(--on-dom);--bm-line:var(--dom-strong)}
+.buton-mare .cifra{font:var(--type-display-l);line-height:1}
+.buton-mare:is(:active,.is-pressed){transform:scale(var(--press-scale));box-shadow:var(--elev-1)}
+.buton-mare.is-disabled{background:var(--surface-container-high);color:color-mix(in srgb,var(--on-surface) 45%,transparent);
+  border-color:var(--outline-variant);box-shadow:none;cursor:not-allowed}
+.buton-mare.is-hint{box-shadow:0 0 0 var(--space-2) var(--hint),var(--elev-2)}
+.buton-mare.is-correct{--bm-fill:var(--success-soft);--bm-on:var(--on-success-soft);--bm-line:var(--success)}
+
+/* 2 · Card de profil */
+.profil-card{--arm-radius:var(--radius-l);position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-3);
+  width:var(--target-l);min-height:200px;padding:var(--space-4);border-radius:var(--radius-l);
+  background:var(--surface-container-lowest);color:var(--on-surface);border:var(--stroke-w) solid var(--line-neutral);box-shadow:var(--elev-1);cursor:pointer;
+  transition:transform var(--dur-medium) var(--ease-spring)}
+.profil-card .avatar{width:112px;height:112px;border-radius:var(--radius-full);display:grid;place-items:center;
+  background:var(--avatar-bg,var(--primary-container));color:var(--avatar-on,var(--on-primary-container));font:var(--type-display-s)}
+.profil-card .nume{font:var(--type-title-m)}
+.profil-card--nou{background:transparent;box-shadow:none;border:var(--stroke-w) dashed var(--line-neutral)}
+.profil-card--nou .avatar{background:transparent;border:3px dashed var(--outline);color:var(--primary-ink)}
+.profil-card--nou .avatar .ico{--icon-size:var(--icon-child)}
+.profil-card:is(:active,.is-pressed){transform:scale(var(--press-scale))}
+
+/* 3 · Butoane fixe Acasă / Repetă / Înapoi */
+.buton-fix{--arm-radius:var(--radius-full);position:relative;display:inline-grid;place-items:center;
+  width:var(--target-min);height:var(--target-min);border-radius:var(--radius-full);
+  background:var(--surface-container-lowest);color:var(--primary-ink);border:var(--stroke-w) solid var(--line-neutral);box-shadow:var(--elev-2);cursor:pointer;
+  transition:transform var(--dur-medium) var(--ease-spring)}
+.buton-fix .ico{--icon-size:var(--icon-child)}
+.buton-fix--repeta{background:var(--primary);color:var(--on-primary);border-color:var(--line-primary)}
+.buton-fix:is(:active,.is-pressed){transform:scale(var(--press-scale));box-shadow:var(--elev-1)}
+.buton-fix.is-speaking .ico{animation:pulse-unde 1s var(--ease-standard) infinite}
+@keyframes pulse-unde{50%{transform:scale(1.08)}}
+
+/* 4 · Bulină de culoare */
+.bulina{position:relative;display:inline-grid;place-items:center;width:var(--target-min);height:var(--target-min);border-radius:var(--radius-full);cursor:pointer;color:var(--on-surface)}
+.bulina .pata{width:88px;height:88px;border-radius:var(--radius-full);background:var(--sw);
+  box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--on-surface) 22%,transparent);transition:transform var(--dur-medium) var(--ease-spring)}
+.bulina.is-selected .pata{transform:scale(1.12);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--on-surface) 22%,transparent),0 0 0 5px var(--surface),0 0 0 11px var(--ring)}
+.bulina .bifa{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:var(--radius-full);display:none;place-items:center;
+  background:var(--ring);color:var(--surface-container-lowest)}
+.bulina.is-selected .bifa{display:grid}
+
+/* 5 · Stație din traseul zilei + traseu (indicator de progres, NU control) */
+.traseu{display:flex;align-items:center}
+.traseu .leg{width:var(--space-6);height:6px;border-radius:var(--radius-full);background:var(--outline-variant)}
+.traseu .leg.is-done{background:var(--success)}
+.statie{position:relative;flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:var(--radius-full);
+  border:var(--stroke-w) solid transparent}
+.statie .ico{--icon-size:28px}
+.statie--facuta{background:var(--success-soft);color:var(--on-success-soft);border-color:var(--success)}
+.statie--curenta{width:80px;height:80px;background:var(--dom,var(--primary));color:var(--on-dom,var(--on-primary));
+  border-color:var(--dom-strong,var(--line-primary));box-shadow:0 0 0 4px var(--surface),0 0 0 9px var(--ring)}
+.statie--curenta .ico{--icon-size:40px}
+.statie--urmeaza{background:var(--surface-container-high);color:var(--on-surface-variant);border-color:var(--outline-variant)}
+
+/* 6 · Sticker în album */
+.sticker{position:relative;display:inline-grid;place-items:center;width:var(--target-l);height:var(--target-l);border-radius:var(--radius-l);text-align:center}
+.sticker--colectat{background:var(--surface-container-lowest);border:var(--stroke-w) solid var(--line-neutral);box-shadow:var(--elev-2);transform:rotate(-3deg)}
+.sticker--colectat .ilustratie{width:120px;height:120px}
+.sticker--gol{background:var(--surface-container-low);border:3px dashed var(--outline);color:var(--on-surface-variant)}
+.sticker--gol .ico{--icon-size:var(--icon-child);opacity:.7}
+.sticker--nou::after{content:"";position:absolute;inset:-6px;border-radius:calc(var(--radius-l) + 6px);box-shadow:0 0 0 4px var(--hint)}
+
+/* 7 · Tastatura telefonului */
+.telefon{display:flex;gap:var(--space-6);align-items:flex-start}
+.telefon-stanga{display:flex;flex-direction:column;gap:var(--space-4)}
+.telefon-ecran{height:96px;border-radius:var(--radius-l);display:flex;align-items:center;justify-content:center;
+  background:var(--inverse-surface);color:var(--inverse-on-surface);font:var(--type-display-m);letter-spacing:.12em;border:var(--stroke-w) solid var(--outline)}
+.tastatura{display:grid;grid-template-columns:repeat(3,var(--target-min));gap:var(--space-4)}
+.tasta{position:relative;display:grid;place-items:center;width:var(--target-min);height:var(--target-min);border-radius:var(--radius-full);
+  background:var(--surface-container-highest);color:var(--on-surface);font:var(--type-display-s);border:var(--stroke-w) solid var(--line-neutral);
+  box-shadow:var(--elev-1);cursor:pointer;transition:transform var(--dur-short) var(--ease-spring)}
+.tasta:is(:active,.is-pressed){transform:scale(var(--press-scale))}
+.tasta--apel{width:var(--target-l);height:var(--target-l);background:var(--success);color:var(--on-success);border-color:var(--success)}
+.tasta--inchide{width:var(--target-l);height:var(--target-l);background:var(--error);color:var(--on-error);border-color:var(--error)}
+.tasta--apel .ico,.tasta--inchide .ico{--icon-size:var(--icon-child-l)}
+.telefon-actiuni{display:flex;flex-direction:column;gap:var(--space-5)}
+
+/* 8 · Poarta pentru părinte */
+.poarta{width:640px;max-width:100%;padding:var(--space-6);border-radius:var(--radius-xl);text-align:center;
+  background:var(--surface-container-lowest);color:var(--on-surface);border:var(--stroke-w) solid var(--line-neutral);box-shadow:var(--elev-3)}
+.poarta-cap{display:flex;align-items:center;justify-content:center;gap:var(--space-2);color:var(--on-surface-variant);font:var(--type-label-l)}
+.poarta-intrebare{font:var(--type-headline-l);margin:var(--space-4) 0 var(--space-5)}
+.poarta-variante{display:grid;grid-template-columns:repeat(4,var(--target-min));gap:var(--space-4);justify-content:center}
+.poarta-variante .buton-mare .cifra{font:var(--type-display-s)}
+.buton-mare.is-wrong{--bm-fill:var(--error-container);--bm-on:var(--on-error-container);--bm-line:var(--error);animation:clatina var(--dur-long) var(--ease-standard)}
+@keyframes clatina{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.poarta-nota{margin-top:var(--space-4);font:var(--type-body-s);color:var(--on-surface-variant)}
+
+/* 9 · Card de fișă/activitate (colorat pe domeniu) */
+.fisa{--arm-radius:var(--radius-l);position:relative;display:inline-flex;flex-direction:column;width:272px;border-radius:var(--radius-l);
+  background:var(--surface-container-lowest);color:var(--on-surface);border:var(--stroke-w) solid var(--dom-strong,var(--line-neutral));
+  box-shadow:var(--elev-2);cursor:pointer;text-align:left;transition:transform var(--dur-medium) var(--ease-spring)}
+.fisa-banda{position:relative;height:136px;display:grid;place-items:center;border-radius:calc(var(--radius-l) - var(--stroke-w)) calc(var(--radius-l) - var(--stroke-w)) 0 0;
+  background:var(--dom);color:var(--on-dom)}
+.fisa-banda .ico{--icon-size:var(--icon-child-l)}
+.fisa-corp{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-4)}
+.fisa-titlu{font:var(--type-title-m)}
+.fisa-domeniu{font:var(--type-label-m);color:var(--on-surface-variant);margin-top:var(--space-1)}
+.fisa-stare{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--radius-full);flex:none;
+  background:var(--dom-soft);color:var(--on-dom)}
+.fisa.is-done .fisa-stare{background:var(--success-soft);color:var(--on-success-soft);box-shadow:inset 0 0 0 2px var(--success)}
+.fisa:is(:active,.is-pressed){transform:scale(var(--press-scale))}
+
+/* 10 · Bula de vorbire a educatoarei */
+.vorbire{display:flex;align-items:flex-end;gap:var(--space-5)}
+.avatar-slot{flex:none;display:grid;place-items:center;width:var(--avatar-size,160px);height:var(--avatar-size,160px);padding:var(--space-3);
+  border-radius:var(--radius-full);background:var(--surface-container-high);border:2px dashed var(--outline);
+  color:var(--on-surface-variant);font:var(--type-label-s);text-align:center}
+.bula{position:relative;max-width:620px;padding:var(--space-5) var(--space-6);border-radius:var(--radius-xl);
+  background:var(--surface-container-lowest);color:var(--on-surface);border:var(--stroke-w) solid var(--line-neutral);box-shadow:var(--elev-2);
+  font:var(--type-headline-s)}
+.bula::before{content:"";position:absolute;left:calc(-1 * var(--space-3));bottom:var(--space-6);width:26px;height:26px;transform:rotate(45deg);
+  background:inherit;border-left:var(--stroke-w) solid var(--line-neutral);border-bottom:var(--stroke-w) solid var(--line-neutral);border-radius:0 0 0 var(--radius-xs)}
+.bula .bula-sub{display:block;font:var(--type-body-l);color:var(--on-surface-variant);margin-top:var(--space-2)}
+.bula .unde{display:none;gap:5px;align-items:flex-end;height:22px;margin-top:var(--space-3)}
+.bula .unde i{width:6px;border-radius:var(--radius-full);background:var(--ring);animation:unda 900ms var(--ease-standard) infinite}
+.bula .unde i:nth-child(1){height:40%}.bula .unde i:nth-child(2){height:100%;animation-delay:.15s}.bula .unde i:nth-child(3){height:65%;animation-delay:.3s}
+.bula.is-speaking .unde{display:flex}
+@keyframes unda{50%{transform:scaleY(.45)}}
+
+/* Spațiu rezervat pentru ilustrații (vin din alt pipeline) */
+.ilustratie{display:grid;place-items:center;text-align:center;padding:var(--space-2);border-radius:var(--radius-m);
+  background:var(--surface-container-high);border:2px dashed var(--outline);color:var(--on-surface-variant);font:var(--type-label-s)}
+
+/* =========================================================================
+   MATERIAL 3 — set obligatoriu (zona părinte / setări: ținte 48 dp)
+   ========================================================================= */
+
+/* Butoane comune */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);height:var(--target-parent);
+  padding:0 var(--space-5);border-radius:var(--shape-button);font:var(--type-label-l);white-space:nowrap;cursor:pointer;
+  border:var(--stroke-w) solid transparent;background:transparent;color:var(--primary-ink)}
+.btn .ico{--icon-size:var(--icon-inline)}
+.btn--filled{background:var(--primary);color:var(--on-primary);border-color:var(--line-primary)}
+.btn--tonal{background:var(--secondary-container);color:var(--on-secondary-container);border-color:var(--line-secondary)}
+.btn--elevated{background:var(--surface-container-low);color:var(--primary-ink);box-shadow:var(--elev-1);border-color:var(--line-neutral)}
+.btn--outlined{border:max(1.5px,var(--stroke-w)) solid var(--outline)}
+.btn--text{padding:0 var(--space-3)}
+.btn.is-disabled,.icon-btn.is-disabled,.fab.is-disabled,.chip.is-disabled{background:color-mix(in srgb,var(--on-surface) 10%,transparent);
+  color:color-mix(in srgb,var(--on-surface) 45%,transparent);border-color:transparent;box-shadow:none;cursor:not-allowed}
+.btn--text.is-disabled{background:transparent}
+
+/* Butoane-iconiță */
+.icon-btn{position:relative;display:inline-grid;place-items:center;width:var(--target-parent);height:var(--target-parent);border-radius:var(--radius-full);
+  color:var(--on-surface-variant);cursor:pointer;border:var(--stroke-w) solid transparent}
+.icon-btn--filled{background:var(--primary);color:var(--on-primary);border-color:var(--line-primary)}
+.icon-btn--tonal{background:var(--secondary-container);color:var(--on-secondary-container)}
+.icon-btn--outlined{border:max(1.5px,var(--stroke-w)) solid var(--outline)}
+.icon-btn.is-toggle:not(.is-selected){background:var(--surface-container-highest);color:var(--on-surface-variant)}
+.icon-btn.is-toggle.is-selected{background:var(--primary-ink);color:var(--surface-container-lowest)}
+
+/* FAB */
+.fab{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-3);width:56px;height:56px;border-radius:var(--radius-m);
+  background:var(--primary-container);color:var(--on-primary-container);box-shadow:var(--elev-3);cursor:pointer;border:var(--stroke-w) solid var(--line-primary);font:var(--type-label-l)}
+.fab--small{width:40px;height:40px;border-radius:var(--radius-s)}
+.fab--small .ico{--icon-size:var(--icon-inline)}
+.fab--large{width:96px;height:96px;border-radius:var(--radius-l)}
+.fab--large .ico{--icon-size:36px}
+.fab--extended{width:auto;padding:0 var(--space-5) 0 var(--space-4)}
+
+/* Butoane segmentate */
+.segmented{display:inline-flex;border:max(1.5px,var(--stroke-w)) solid var(--outline);border-radius:var(--shape-button);overflow:hidden}
+.seg{position:relative;display:inline-flex;align-items:center;gap:var(--space-2);height:var(--target-parent);padding:0 var(--space-5);font:var(--type-label-m);
+  color:var(--on-surface);cursor:pointer}
+.seg+.seg{border-left:max(1.5px,var(--stroke-w)) solid var(--outline)}
+.seg.is-selected{background:var(--secondary-container);color:var(--on-secondary-container)}
+.seg .ico{--icon-size:var(--icon-inline)}
+
+/* Insignă */
+.badge-host{position:relative;display:inline-grid;place-items:center}
+.badge{position:absolute;top:6px;right:6px;min-width:8px;height:8px;border-radius:var(--radius-full);background:var(--error)}
+.badge--large{top:2px;right:0;min-width:18px;height:18px;padding:0 5px;color:var(--on-error);font:var(--type-label-s);font-size:12px;line-height:18px;text-align:center}
+
+/* Indicatori de progres */
+.progress-linear{position:relative;width:240px;height:8px;border-radius:var(--radius-full);background:var(--surface-container-highest);overflow:hidden}
+.progress-linear>i{position:absolute;inset:0 auto 0 0;width:var(--val,60%);border-radius:inherit;background:var(--ring)}
+.progress-linear.is-indeterminate>i{width:35%;animation:indet 1.6s var(--ease-standard) infinite}
+@keyframes indet{from{left:-35%}to{left:100%}}
+.progress-circular{width:48px;height:48px;transform:rotate(-90deg)}
+.progress-circular circle{fill:none;stroke-width:5;stroke-linecap:round}
+.progress-circular .track{stroke:var(--surface-container-highest)}
+.progress-circular .val{stroke:var(--ring);stroke-dasharray:126;stroke-dashoffset:var(--off,44)}
+.progress-circular.is-indeterminate{animation:spin 1.2s linear infinite}
+.progress-circular.is-indeterminate .val{stroke-dashoffset:90}
+@keyframes spin{to{transform:rotate(270deg)}}
+
+/* Snackbar */
+.snackbar{display:inline-flex;align-items:center;gap:var(--space-4);min-height:48px;max-width:560px;padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius:var(--radius-xs);background:var(--inverse-surface);color:var(--inverse-on-surface);font:var(--type-body-m);box-shadow:var(--elev-3)}
+.snackbar .btn{color:var(--inverse-primary);padding:0 var(--space-3)}
+
+/* Tooltip */
+.tooltip{display:inline-block;padding:var(--space-1) var(--space-2);border-radius:var(--radius-xs);background:var(--inverse-surface);color:var(--inverse-on-surface);font:var(--type-body-s)}
+.tooltip--rich{display:block;max-width:320px;padding:var(--space-3) var(--space-4) var(--space-2);border-radius:var(--radius-m);background:var(--surface-container);color:var(--on-surface-variant);box-shadow:var(--elev-2);border:var(--stroke-w) solid var(--line-neutral)}
+.tooltip--rich b{display:block;font:var(--type-title-s);color:var(--on-surface);margin-bottom:var(--space-1)}
+
+/* Card M3 */
+.card{position:relative;border-radius:var(--radius-m);padding:var(--space-4);color:var(--on-surface)}
+.card--elevated{background:var(--surface-container-low);box-shadow:var(--elev-1);border:var(--stroke-w) solid var(--line-neutral)}
+.card--filled{background:var(--surface-container-highest)}
+.card--outlined{background:var(--surface);border:max(1.5px,var(--stroke-w)) solid var(--outline-variant)}
+
+/* Carusel */
+.carousel{display:flex;gap:var(--space-2);overflow:hidden;padding-bottom:var(--space-2);width:100%}
+.carousel-item{flex:none;height:180px;border-radius:var(--radius-l);overflow:hidden;position:relative;display:flex;align-items:flex-end;padding:var(--space-3);
+  background:var(--dom-soft,var(--surface-container-high));color:var(--on-dom,var(--on-surface));font:var(--type-title-s);border:var(--stroke-w) solid var(--dom-strong,var(--line-neutral))}
+.carousel-item--l{width:300px}.carousel-item--m{width:180px}.carousel-item--s{width:56px}
+
+/* Separator */
+.divider{height:0;border:0;border-top:1px solid var(--outline-variant)}
+.divider--inset{margin-left:72px}
+
+/* Liste */
+.list{display:flex;flex-direction:column;background:var(--surface-container-lowest);border-radius:var(--radius-m);overflow:hidden;border:var(--stroke-w) solid var(--line-neutral)}
+.list-item{position:relative;display:flex;align-items:center;gap:var(--space-4);min-height:56px;padding:var(--space-2) var(--space-4);cursor:pointer;color:var(--on-surface)}
+.list-item--2{min-height:72px}.list-item--3{min-height:88px;align-items:flex-start;padding-top:var(--space-3)}
+.list-item .lead{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:var(--radius-full);background:var(--primary-container);color:var(--on-primary-container);font:var(--type-label-l)}
+.list-item .lead-ico{flex:none;color:var(--on-surface-variant)}
+.list-item .txt{flex:1;min-width:0}
+.list-item .h{font:var(--type-body-l)}
+.list-item .s{font:var(--type-body-s);color:var(--on-surface-variant)}
+.list-item .trail{flex:none;color:var(--on-surface-variant);font:var(--type-label-m)}
+
+/* Bottom sheet */
+.sheet{position:relative;border-radius:var(--radius-xl) var(--radius-xl) 0 0;background:var(--surface-container-low);color:var(--on-surface);
+  padding:var(--space-2) var(--space-5) var(--space-5);box-shadow:var(--elev-1);border:var(--stroke-w) solid var(--line-neutral);border-bottom:0}
+.sheet-handle{width:32px;height:4px;border-radius:var(--radius-full);background:var(--on-surface-variant);opacity:.4;margin:var(--space-2) auto var(--space-4)}
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+
+/* Dialog */
+.dialog{position:relative;width:420px;max-width:100%;padding:var(--space-5);border-radius:var(--radius-xl);background:var(--surface-container-high);color:var(--on-surface);
+  box-shadow:var(--elev-3);border:var(--stroke-w) solid var(--line-neutral)}
+.dialog .d-ico{display:flex;justify-content:center;color:var(--primary-ink);margin-bottom:var(--space-3)}
+.dialog .d-h{font:var(--type-headline-s);text-align:center}
+.dialog .d-b{font:var(--type-body-m);color:var(--on-surface-variant);margin-top:var(--space-3)}
+.dialog .d-a{display:flex;justify-content:flex-end;gap:var(--space-2);margin-top:var(--space-5)}
+.dialog--full{width:100%;height:100%;border-radius:0;padding:0;background:var(--surface);box-shadow:none}
+
+/* Bara de sus (top app bar) */
+.topbar{display:flex;align-items:center;gap:var(--space-1);height:64px;padding:0 var(--space-1);background:var(--surface);color:var(--on-surface)}
+.topbar .tb-t{flex:1;font:var(--type-title-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:var(--space-2)}
+.topbar--center .tb-t{text-align:center;padding:0}
+.topbar--medium{height:112px;flex-wrap:wrap;align-content:space-between;padding-bottom:var(--space-4)}
+.topbar--large{height:152px;flex-wrap:wrap;align-content:space-between;padding-bottom:var(--space-6)}
+.topbar--medium .tb-t,.topbar--large .tb-t{order:9;flex:0 0 100%;padding-left:var(--space-4)}
+.topbar--medium .tb-t{font:var(--type-headline-s)}.topbar--large .tb-t{font:var(--type-headline-l)}
+.topbar.is-scrolled{background:var(--surface-container)}
+.topbar .sp{flex:1}
+
+/* Bara de navigare (jos) */
+.navbar{display:flex;height:80px;background:var(--surface-container);border-top:var(--stroke-w) solid var(--line-neutral)}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-1);color:var(--on-surface-variant);font:var(--type-label-s);cursor:pointer}
+.nav-ind{position:relative;display:grid;place-items:center;width:64px;height:32px;border-radius:var(--radius-full)}
+.nav-item.is-selected{color:var(--on-surface)}
+.nav-item.is-selected .nav-ind{background:var(--secondary-container);color:var(--on-secondary-container)}
+.navrail{display:flex;flex-direction:column;align-items:center;gap:var(--space-3);width:88px;padding:var(--space-4) 0;background:var(--surface);border-right:var(--stroke-w) solid var(--line-neutral)}
+.navrail .fab{margin-bottom:var(--space-3)}
+
+/* Sertar de navigare */
+.drawer{width:320px;padding:var(--space-3);border-radius:0 var(--radius-l) var(--radius-l) 0;background:var(--surface-container-low);color:var(--on-surface-variant);border:var(--stroke-w) solid var(--line-neutral)}
+.drawer h4{font:var(--type-title-s);padding:var(--space-4) var(--space-4) var(--space-2);color:var(--on-surface-variant)}
+.drawer-item{position:relative;display:flex;align-items:center;gap:var(--space-3);height:56px;padding:0 var(--space-4);border-radius:var(--radius-full);font:var(--type-label-l);cursor:pointer}
+.drawer-item.is-selected{background:var(--secondary-container);color:var(--on-secondary-container)}
+.drawer-item .trail{margin-left:auto;font:var(--type-label-m)}
+.drawer--modal{box-shadow:var(--elev-1);background:var(--surface-container-low)}
+
+/* File (tabs) */
+.tabs{display:flex;border-bottom:1px solid var(--outline-variant);background:var(--surface)}
+.tab{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-1);min-height:48px;padding:var(--space-2) var(--space-4);
+  font:var(--type-label-m);color:var(--on-surface-variant);cursor:pointer}
+.tabs--primary .tab{min-height:64px}
+.tab.is-selected{color:var(--primary-ink)}
+.tabs--primary .tab.is-selected::after{content:"";position:absolute;bottom:0;left:30%;right:30%;height:3px;border-radius:3px 3px 0 0;background:var(--primary-ink)}
+.tabs--secondary .tab.is-selected{color:var(--on-surface)}
+.tabs--secondary .tab.is-selected::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--primary-ink)}
+
+/* Căutare */
+.search-bar{display:flex;align-items:center;gap:var(--space-2);height:56px;padding:0 var(--space-1) 0 var(--space-4);border-radius:var(--radius-full);
+  background:var(--surface-container-high);color:var(--on-surface-variant);font:var(--type-body-l);border:var(--stroke-w) solid var(--line-neutral)}
+.search-bar .q{flex:1}
+.search-bar .q.has-value{color:var(--on-surface)}
+.search-view{border-radius:var(--radius-xl);background:var(--surface-container-high);overflow:hidden;border:var(--stroke-w) solid var(--line-neutral)}
+.search-view .search-bar{border:0;border-radius:0;background:transparent}
+
+/* Meniu */
+.menu{display:inline-flex;flex-direction:column;min-width:220px;padding:var(--space-2) 0;border-radius:var(--radius-xs);background:var(--surface-container);box-shadow:var(--elev-2);border:var(--stroke-w) solid var(--line-neutral)}
+.menu-item{position:relative;display:flex;align-items:center;gap:var(--space-3);height:48px;padding:0 var(--space-3);font:var(--type-body-m);color:var(--on-surface);cursor:pointer}
+.menu-item .ico{color:var(--on-surface-variant);--icon-size:var(--icon-inline)}
+.menu-item .trail{margin-left:auto;font:var(--type-label-m);color:var(--on-surface-variant)}
+.menu-item.is-disabled{color:color-mix(in srgb,var(--on-surface) 45%,transparent)}
+.menu .divider{margin:var(--space-2) 0}
+.select-anchor{display:inline-flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-width:220px;height:56px;padding:0 var(--space-3) 0 var(--space-4);
+  border:max(1.5px,var(--stroke-w)) solid var(--outline);border-radius:var(--radius-xs);font:var(--type-body-l)}
+
+/* Selecție: checkbox / radio / switch (ținta 48) */
+.ctl{display:inline-flex;align-items:center;gap:var(--space-2);min-height:48px;font:var(--type-body-l);color:var(--on-surface);cursor:pointer}
+.ctl .hit{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--radius-full)}
+.ctl.is-hover .hit{background:color-mix(in srgb,var(--on-surface) 8%,transparent)}
+.checkbox{width:22px;height:22px;border-radius:var(--radius-xs);border:2px solid var(--on-surface-variant);display:grid;place-items:center;color:var(--surface-container-lowest)}
+:root:not([data-dir="c"]) .checkbox{border-radius:5px}
+.checkbox .ico{--icon-size:18px;--icon-stroke:3;opacity:0}
+.checkbox.is-checked,.checkbox.is-indeterminate{background:var(--primary-ink);border-color:var(--primary-ink)}
+.checkbox.is-checked .ico{opacity:1}
+.checkbox.is-indeterminate::after{content:"";width:10px;height:3px;border-radius:2px;background:var(--surface-container-lowest)}
+.checkbox.is-error{border-color:var(--error)}.checkbox.is-error.is-checked{background:var(--error)}
+.ctl.is-disabled{color:color-mix(in srgb,var(--on-surface) 45%,transparent);cursor:not-allowed}
+.ctl.is-disabled .checkbox,.ctl.is-disabled .radio{border-color:color-mix(in srgb,var(--on-surface) 38%,transparent);background:transparent}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--on-surface-variant);display:grid;place-items:center}
+.radio.is-checked{border-color:var(--primary-ink)}
+.radio.is-checked::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--primary-ink)}
+.switch{position:relative;width:56px;height:32px;border-radius:var(--radius-full);background:var(--surface-container-highest);border:2px solid var(--outline);flex:none}
+.switch::after{content:"";position:absolute;top:50%;left:6px;width:16px;height:16px;border-radius:50%;background:var(--outline);transform:translateY(-50%);
+  transition:all var(--dur-medium) var(--ease-spring)}
+.switch.is-on{background:var(--primary-ink);border-color:var(--primary-ink)}
+.switch.is-on::after{left:28px;width:22px;height:22px;background:var(--surface-container-lowest)}
+.switch.is-disabled{opacity:.45}
+
+/* Slider */
+.slider{position:relative;width:280px;height:44px;--a:0%;--b:60%}
+.slider .rail{position:absolute;left:0;right:0;top:50%;height:8px;transform:translateY(-50%);border-radius:var(--radius-full);background:var(--secondary-container)}
+.slider .fill{position:absolute;top:50%;height:8px;transform:translateY(-50%);left:var(--a);width:calc(var(--b) - var(--a));border-radius:var(--radius-full);background:var(--primary-ink)}
+.slider .thumb{position:absolute;top:50%;width:6px;height:40px;border-radius:var(--radius-full);background:var(--primary-ink);transform:translate(-50%,-50%);left:var(--b)}
+.slider .thumb.a{left:var(--a)}
+.slider .ticks{position:absolute;left:0;right:0;top:50%;height:4px;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 4px}
+.slider .ticks i{width:4px;height:4px;border-radius:50%;background:var(--on-secondary-container);opacity:.6}
+.slider .lbl{position:absolute;bottom:100%;left:var(--b);transform:translate(-50%,-6px);padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);
+  background:var(--inverse-surface);color:var(--inverse-on-surface);font:var(--type-label-m)}
+
+/* Chips */
+.chip{position:relative;display:inline-flex;align-items:center;gap:var(--space-2);height:36px;padding:0 var(--space-4);border-radius:var(--radius-s);
+  border:max(1.5px,var(--stroke-w)) solid var(--outline);font:var(--type-label-m);color:var(--on-surface);cursor:pointer;background:transparent}
+.chip .ico{--icon-size:18px}
+.chip--assist .ico{color:var(--primary-ink)}
+.chip--filter.is-selected{background:var(--secondary-container);color:var(--on-secondary-container);border-color:transparent}
+.chip--input{padding:0 var(--space-2) 0 var(--space-1)}
+.chip--input .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--primary-container);color:var(--on-primary-container);font:var(--type-label-s)}
+.chip--elevated{border-color:transparent;background:var(--surface-container-low);box-shadow:var(--elev-1)}
+.chip--domeniu{background:var(--dom);color:var(--on-dom);border-color:var(--dom-strong)}
+:root:not([data-dir="c"]) .chip--domeniu{border-color:transparent}
+
+/* Date picker */
+.datepicker{width:340px;padding:var(--space-4);border-radius:var(--radius-l);background:var(--surface-container-high);color:var(--on-surface);box-shadow:var(--elev-3);border:var(--stroke-w) solid var(--line-neutral)}
+.dp-head{display:flex;align-items:center;justify-content:space-between;font:var(--type-title-s);margin-bottom:var(--space-2)}
+.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:var(--space-1)}
+.dp-grid .wd{font:var(--type-label-m);color:var(--on-surface-variant);height:36px;line-height:36px}
+.dp-grid .d{height:40px;width:40px;margin:auto;border-radius:50%;display:grid;place-items:center;font:var(--type-body-s);cursor:pointer}
+.dp-grid .d.is-today{box-shadow:inset 0 0 0 1.5px var(--primary-ink);color:var(--primary-ink)}
+.dp-grid .d.is-selected{background:var(--primary-ink);color:var(--surface-container-lowest)}
+.dp-grid .d.out{opacity:0}
+
+/* Time picker */
+.timepicker{width:340px;padding:var(--space-5);border-radius:var(--radius-xl);background:var(--surface-container-high);color:var(--on-surface);box-shadow:var(--elev-3);border:var(--stroke-w) solid var(--line-neutral)}
+.tp-fields{display:flex;align-items:center;gap:var(--space-2);margin:var(--space-3) 0 var(--space-5)}
+.tp-f{flex:1;height:80px;border-radius:var(--radius-s);display:grid;place-items:center;font:var(--type-display-s);background:var(--surface-container-highest)}
+.tp-f.is-selected{background:var(--primary-container);color:var(--on-primary-container)}
+.tp-dial{position:relative;width:256px;height:256px;margin:0 auto;border-radius:50%;background:var(--surface-container-highest)}
+.tp-dial .n{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;display:grid;place-items:center;font:var(--type-body-m)}
+.tp-dial .n.is-selected{background:var(--primary-ink);color:var(--surface-container-lowest)}
+.tp-dial .hand{position:absolute;left:50%;top:50%;width:2px;height:100px;background:var(--primary-ink);transform-origin:50% 0;transform:translateX(-50%) rotate(var(--deg,180deg))}
+.tp-dial .ctr{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--primary-ink)}
+
+/* Câmpuri text */
+.field{display:inline-flex;flex-direction:column;gap:var(--space-1);width:300px}
+.field-box{position:relative;display:flex;align-items:center;gap:var(--space-3);height:60px;padding:0 var(--space-3) 0 var(--space-4);color:var(--on-surface);font:var(--type-body-l)}
+.field-box .ico{color:var(--on-surface-variant)}
+.field-box .in{flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.field-box .lab{font:var(--type-body-l);color:var(--on-surface-variant)}
+.field-box .val{white-space:nowrap}
+.field.is-filled .lab,.field.is-focused .lab{font:var(--type-body-s);color:var(--on-surface-variant)}
+.field.is-focused .lab{color:var(--primary-ink)}
+.field.is-focused .val::after{content:"";display:inline-block;width:2px;height:1.1em;margin-left:1px;vertical-align:-3px;background:var(--primary-ink);animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.field-help{font:var(--type-body-s);color:var(--on-surface-variant);padding:0 var(--space-4)}
+.field--filled .field-box{background:var(--surface-container-highest);border-radius:var(--radius-xs) var(--radius-xs) 0 0;border-bottom:1.5px solid var(--on-surface-variant)}
+.field--filled.is-focused .field-box{border-bottom:3px solid var(--primary-ink)}
+.field--outlined .field-box{border:max(1.5px,var(--stroke-w)) solid var(--outline);border-radius:var(--radius-xs)}
+.field--outlined.is-focused .field-box{border:3px solid var(--primary-ink)}
+.field.is-error .field-box{border-color:var(--error)}
+.field.is-error .lab,.field.is-error .field-help,.field.is-error .field-box .trail-ico{color:var(--error)}
+.field.is-disabled{opacity:.45}
+
+/* Utilitare de layout (lipici, nu componente) */
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4)}
+.stack{display:flex;flex-direction:column;gap:var(--gap-related)}
