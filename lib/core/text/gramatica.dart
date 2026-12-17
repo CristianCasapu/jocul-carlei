@@ -49,6 +49,9 @@ String numarInLitere(int n, {GenGramatical gen = GenGramatical.masculin}) {
   return _numere[n];
 }
 
+/// Întrebarea de cantitate acordată cu genul pluralului: „Câți urși”, „Câte mere”.
+String cate(GenGramatical g) => g == GenGramatical.masculin ? 'Câți' : 'Câte';
+
 /// Laude centrate pe efort, nu pe talent.
 List<String> laude(Gen g) {
   String a(String m, String f) => acord(g, m: m, f: f);

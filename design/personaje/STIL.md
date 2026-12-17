@@ -14,3 +14,7 @@
 | `animale/iepuras.svg`, `ursulet.svg`, `pisicuta.svg` | primii prieteni din telefon |
 
 Fișierele au fundal alb (un path pe toată suprafața) și metadate C2PA; pregătirea pentru aplicație (fundal transparent, metadate scoase) se face la import.
+
+## Obiecte pentru fișe (2026-12-17)
+
+31 de obiecte noi (124 de credite) cu același stil, prompt „A single …, single object only, centered, children's book flat illustration, no text, white background”; sursele în `design/obiecte/surse.txt`. `vulpe` și `iepure` refolosesc personajele. Pregătire: `python tool/importa_obiecte.py` → `assets/obiecte/` și foaia `_contact.png`.
