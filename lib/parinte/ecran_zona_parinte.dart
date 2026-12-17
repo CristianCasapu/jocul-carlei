@@ -15,6 +15,7 @@ import '../core/voce/voce_provider.dart';
 import '../profil/profil_repo.dart';
 import '../ui/elemente.dart';
 import '../ui/personaje.dart';
+import 'card_actualizari.dart';
 import 'sectiune_interactiune.dart';
 import 'sectiune_voce.dart';
 import 'zona_comun.dart';
@@ -346,6 +347,8 @@ class _SectiuneDespre extends ConsumerWidget {
             ),
           ],
         ),
+        const SizedBox(height: Tokeni.space4),
+        const CardActualizari(),
       ],
     );
   }

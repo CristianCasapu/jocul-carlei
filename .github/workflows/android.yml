@@ -40,3 +40,74 @@ jobs:
           name: jocul-carlei-debug
           path: build/app/outputs/flutter-apk/app-github-debug.apk
           retention-days: 30
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - name: Tag de producție, egal cu versiunea din pubspec
+        run: |
+          if ! [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::$GITHUB_REF_NAME nu e un tag de producție vX.Y.Z."
+            exit 1
+          fi
+          PUB=$(grep -E '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*([0-9.]+).*/\1/')
+          if [ "v$PUB" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tagul $GITHUB_REF_NAME nu se potrivește cu versiunea $PUB din pubspec.yaml."
+            exit 1
+          fi
+      - name: Secrete
+        id: secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::warning::Lipsesc secretele de semnare (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD); nu public nimic."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Notele versiunii
+        if: steps.secrets.outputs.ok == 'true'
+        run: bash tool/release_notes.sh "$GITHUB_REF_NAME" > "$RUNNER_TEMP/note.md"
+      - name: APK-uri semnate (github și play)
+        if: steps.secrets.outputs.ok == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          export KEYSTORE_PATH="$RUNNER_TEMP/release.jks"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_PATH"
+          VERSION="${GITHUB_REF_NAME#v}"
+          flutter pub get
+          for f in github play; do
+            flutter build apk --release --flavor "$f" --build-name "$VERSION" --build-number "${{ github.run_number }}"
+            cp "build/app/outputs/flutter-apk/app-$f-release.apk" "jocul-carlei-$VERSION-$f.apk"
+          done
+          rm -f "$KEYSTORE_PATH"
+      - name: Release
+        if: steps.secrets.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" jocul-carlei-*.apk \
+            --title "Jocul Carlei $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/note.md"
