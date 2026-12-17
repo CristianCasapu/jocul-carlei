@@ -164,14 +164,14 @@ Ramura: `feature/fundatie` din `develop`. Emulator: `vr_tab10` (`C:\dev\android-
 
 **Interfaces:**
 - Produces:
-  - `String normalizeazaDiacritice(String s)` — ş→ș, ţ→ț, Ş→Ș, Ţ→Ț.
+  - `String normalizeazaDiacritice(String s)` — U+015F→ș, U+0163→ț, U+015E→Ș, U+0162→Ț.
   - `String? curataNume(String s)` — normalizează, taie și comprimă spațiile, prima literă mare, `null` dacă e gol, maxim 20 de caractere.
   - `enum Gen { baiat, fata }`; `String acord(Gen g, {required String m, required String f})`; `String numarInLitere(int n, {GenGramatical gen = GenGramatical.masculin})` pentru 0–20 („un”/„o”, „doi”/„două”, „doisprezece”/„douăsprezece”); `enum GenGramatical { masculin, feminin, neutru }` (neutru: „un” la 1, „două” la 2).
   - `String laudaAleatoare(Gen g, Random r)` din cel puțin 12 laude, centrate pe efort, cu acord („Ești foarte harnică!” / „harnic”).
   - `class ProfilRepo { Stream<List<Profil>> toate(); Future<int> creeaza(ProfiluriCompanion p); Future<void> actualizeaza(Profil p); Future<void> sterge(int id); }` — `creeaza` aruncă `LimitaProfiluri` la al 7-lea.
   - `class ListeNume { Future<List<NumePropus>> prenume(); Future<List<String>> educatoare(); List<NumePropus> cauta(String prefix) }` — căutare fără diacritice („stef” găsește „Ștefan”).
 
-- [ ] **Step 1: Teste** — `normalizeazaDiacritice('Ştefan şi Ţuţu') == 'Ștefan și Țuțu'`; `curataNume('  carla  ') == 'Carla'`; `curataNume('   ') == null`; `curataNume('a'*30)!.length == 20`; `numarInLitere(2, gen: GenGramatical.feminin) == 'două'`; `numarInLitere(12) == 'doisprezece'`; `numarInLitere(12, gen: GenGramatical.feminin) == 'douăsprezece'`; `acord(Gen.fata, m: 'harnic', f: 'harnică') == 'harnică'`; repo: al 7-lea profil → `LimitaProfiluri`; `cauta('stef')` conține „Ștefan”; niciun nume din cele două JSON nu conține sedilă.
+- [ ] **Step 1: Teste** — `normalizeazaDiacritice('\u015Etefan \u015Fi \u0162u\u0163u') == 'Ștefan și Țuțu'` (în test, sedilele scrise ca escape-uri, ca fișierul să treacă de `check_sedila.sh`); `curataNume('  carla  ') == 'Carla'`; `curataNume('   ') == null`; `curataNume('a'*30)!.length == 20`; `numarInLitere(2, gen: GenGramatical.feminin) == 'două'`; `numarInLitere(12) == 'doisprezece'`; `numarInLitere(12, gen: GenGramatical.feminin) == 'douăsprezece'`; `acord(Gen.fata, m: 'harnic', f: 'harnică') == 'harnică'`; repo: al 7-lea profil → `LimitaProfiluri`; `cauta('stef')` conține „Ștefan”; niciun nume din cele două JSON nu conține sedilă.
 - [ ] **Step 2:** Rulează → FAIL. **Step 3:** Implementează. **Step 4:** Rulează → PASS. **Step 5:** Commit.
 
 ### Task 1.5: Vocea doamnei educatoare
