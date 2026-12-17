@@ -24,14 +24,18 @@ bool deblocata(Abilitate a, int varsta, StareAbilitate Function(String) stare) =
 /// Nivelul cu probabilitatea de reușită cea mai apropiată de [pt]; la întâmplare între primii trei.
 int alegeNivel(String generator, double theta, double pt, Aleator a) {
   final niv = generatoare[generator]!.niveluri;
-  final idx = List.generate(niv.length, (i) => i)
-    ..sort((x, y) {
-      final dx = (probabilitate(theta, niv[x].d, niv[x].k) - pt).abs();
-      final dy = (probabilitate(theta, niv[y].d, niv[y].k) - pt).abs();
-      return dx.compareTo(dy);
-    });
-  return a.alege(idx.take(3).toList());
+  final dist = [for (final n in niv) (probabilitate(theta, n.d, n.k) - pt).abs()];
+  final best = dist.reduce(math.min);
+  // varietate doar între nivelurile aproape la fel de potrivite ca cel mai bun
+  final candidati = [
+    for (var i = 0; i < niv.length; i++)
+      if (dist[i] <= best + toleranta) i,
+  ];
+  return a.alege(candidati);
 }
+
+/// Cât de departe (în probabilitate de reușită) poate fi un nivel de cel mai potrivit ca să mai fie ales.
+const toleranta = 0.06;
 
 /// Setul zilei (spec §7.1): încălzire, recapitulări Leitner, frontieră, final ușor.
 /// Determinist pentru același copil și aceeași zi.

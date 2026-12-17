@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jocul_carlei/core/text/gramatica.dart';
 import 'package:jocul_carlei/fise/compara/generator.dart';
 import 'package:jocul_carlei/motor/aleator.dart';
 
@@ -50,5 +51,13 @@ void main() {
   test('instrucțiunea', () {
     final f = [for (var s = 0; s < 400; s++) g.genereaza(0, Aleator(s), c)].firstWhere((f) => f.obiect.id == 'mar');
     expect(f.instructiune, 'Unde sunt mai multe mere?');
+  });
+
+  test('instrucțiunea acordă „mulți/multe” cu genul obiectului', () {
+    for (var z = 0; z < 60; z++) {
+      final f = g.genereaza(0, Aleator(z), c);
+      final m = f.obiect.gen == GenGramatical.masculin;
+      expect(f.instructiune, contains(m ? 'mai mulți ' : 'mai multe '));
+    }
   });
 }

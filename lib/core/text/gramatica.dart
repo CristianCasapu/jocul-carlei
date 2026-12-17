@@ -77,3 +77,9 @@ String laudaAleatoare(Gen g, Random r) {
   final l = laude(g);
   return l[r.nextInt(l.length)];
 }
+
+/// „mulți brazi”, dar „multe mere” (feminin și neutru au același plural).
+String multe(GenGramatical g) => g == GenGramatical.masculin ? 'mulți' : 'multe';
+
+/// „puțini brazi”, dar „puține mere”.
+String putine(GenGramatical g) => g == GenGramatical.masculin ? 'puțini' : 'puține';

@@ -172,11 +172,11 @@ class _EcranTraseuState extends ConsumerState<EcranTraseu> {
   Widget _drum(SetZilnic s) {
     final n = s.itemi.length;
     final xs = [for (var i = 0; i < n; i++) n == 1 ? 580.0 : 130 + 900 * i / (n - 1)];
-    final ys = [for (var i = 0; i < n; i++) i.isEven ? 600.0 : 440.0];
+    final ys = [for (var i = 0; i < n; i++) i.isEven ? 640.0 : 500.0];
     final cur = s.progres;
-    final sus = ys[cur] > 500;
-    final butTop = sus ? ys[cur] - 76 - 160 : ys[cur] + 76;
-    final butLeft = (xs[cur] - 100).clamp(192.0, 1040.0);
+    // butonul stă într-o bandă a lui, deasupra drumului, ca să nu acopere nicio stație
+    const butTop = 236.0;
+    final butLeft = (xs[cur] - 100).clamp(28.0, 1052.0);
     final dom = abilitate(s.itemi[cur].abilitate).domeniu;
     return Stack(
       clipBehavior: Clip.none,
@@ -194,7 +194,7 @@ class _EcranTraseuState extends ConsumerState<EcranTraseu> {
           ),
         Positioned(
           left: 1150 - 70,
-          top: 400 - 70,
+          top: 500 - 70,
           width: 140,
           height: 140,
           child: Container(
@@ -273,7 +273,7 @@ class _Cale extends CustomPainter {
       final mx = (xs[i - 1] + xs[i]) / 2;
       p.cubicTo(mx, ys[i - 1], mx, ys[i], xs[i], ys[i]);
     }
-    p.cubicTo(1110, ys.last, 1150, 520, 1150, 400);
+    p.cubicTo(1090, ys.last, 1110, 500, 1150, 500);
     c.drawPath(
       p,
       Paint()

@@ -6,10 +6,13 @@ import 'package:jocul_carlei/fise/generatoare.dart';
 import 'package:jocul_carlei/motor/abilitati.dart';
 import 'package:jocul_carlei/motor/aleator.dart';
 import 'package:jocul_carlei/motor/calendar.dart';
+import 'package:jocul_carlei/motor/elo.dart';
 import 'package:jocul_carlei/motor/set_zilnic.dart';
 import 'package:jocul_carlei/motor/set_zilnic_model.dart';
 
 import '../helpers/obiecte.dart';
+
+final numaraNiveluri = generatoare['numara']!.niveluri;
 
 void main() {
   final cal = Calendar.dinJson(
@@ -138,6 +141,24 @@ void main() {
       final f1 = g.genereaza(i.nivel, Aleator(i.samanta), contextTest());
       final f2 = g.genereaza(j.nivel, Aleator(j.samanta), contextTest());
       expect(f2.instructiune, f1.instructiune);
+    }
+  });
+
+  test('alegeNivel nu sare la un nivel mult mai greu decât ținta (încălzirea la 3 ani)', () {
+    for (var z = 0; z < 200; z++) {
+      // θ inițial la 3 ani; perechile au doar 5 niveluri, deci al treilea cel mai apropiat e departe
+      expect(alegeNivel('perechi', -1.0, 0.93, Aleator(z)), 0);
+    }
+  });
+
+  test('alegeNivel rămâne aproape de țintă; varietatea vine din ținta P_t, care e trasă zilnic', () {
+    final vazute = {for (var z = 0; z < 200; z++) alegeNivel('numara', 0.0, 0.80, Aleator(z))};
+    final peTinte = {
+      for (final pt in [0.65, 0.80, 0.95]) alegeNivel('numara', 0.0, pt, Aleator(1)),
+    };
+    expect(peTinte.length, greaterThan(1));
+    for (final n in vazute) {
+      expect((probabilitate(0.0, numaraNiveluri[n].d, numaraNiveluri[n].k) - 0.80).abs(), lessThan(0.12));
     }
   });
 }

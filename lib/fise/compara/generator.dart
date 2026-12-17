@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import '../../continut/obiecte.dart';
+import '../../core/text/gramatica.dart';
 import '../../motor/aleator.dart';
 import '../asezare.dart';
 import '../fisa.dart';
@@ -88,7 +89,7 @@ class GeneratorCompara extends GeneratorFisa<FisaCompara> {
     final mare = gr[0] > gr[1] ? 0 : 1;
     return FisaCompara(
       nivel: nivel,
-      instructiune: 'Unde sunt ${intrebare == Intrebare.maiMulte ? 'mai multe' : 'mai puține'} ${o.plural}?',
+      instructiune: 'Unde sunt mai ${intrebare == Intrebare.maiMulte ? multe(o.gen) : putine(o.gen)} ${o.plural}?',
       obiect: o,
       intrebare: intrebare,
       grupuri: gr,

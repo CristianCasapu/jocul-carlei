@@ -44,6 +44,10 @@ void main() {
     expect(cate(GenGramatical.masculin), 'Câți');
     expect(cate(GenGramatical.feminin), 'Câte');
     expect(cate(GenGramatical.neutru), 'Câte');
+    expect(multe(GenGramatical.masculin), 'mulți');
+    expect(multe(GenGramatical.neutru), 'multe');
+    expect(putine(GenGramatical.masculin), 'puțini');
+    expect(putine(GenGramatical.feminin), 'puține');
   });
 
   test('categoriile au o formă rostită cu articol nehotărât', () {
