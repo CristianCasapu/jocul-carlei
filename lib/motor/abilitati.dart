@@ -48,8 +48,7 @@ class StareAbilitate {
     this.scadenta,
   });
 
-  factory StareAbilitate.initiala(String id, int varsta) =>
-      StareAbilitate(id: id, theta: abilitate(id).theta0(varsta));
+  factory StareAbilitate.initiala(String id, int varsta) => StareAbilitate(id: id, theta: abilitate(id).theta0(varsta));
 
   /// Id-ul abilității.
   final String id;
