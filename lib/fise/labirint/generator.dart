@@ -11,7 +11,7 @@ class Celula {
   bool vecinCu(Celula o) => (x - o.x).abs() + (y - o.y).abs() == 1;
 
   @override
-  bool operator ==(Object o) => o is Celula && o.x == x && o.y == y;
+  bool operator ==(Object other) => other is Celula && other.x == x && other.y == y;
 
   @override
   int get hashCode => Object.hash(x, y);
@@ -29,7 +29,7 @@ class Perete {
   final Celula b;
 
   @override
-  bool operator ==(Object o) => o is Perete && o.a == a && o.b == b;
+  bool operator ==(Object other) => other is Perete && other.a == a && other.b == b;
 
   @override
   int get hashCode => Object.hash(a, b);
