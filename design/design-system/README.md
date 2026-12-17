@@ -97,7 +97,7 @@ Pentru text pe suprafață și controale mici (checkbox, switch, slider, file) s
 
 ## Fonturi
 - **Andika** (SIL OFL) — fața de citire: a și g cu o singură buclă, gândită pentru cititori începători.
-- **Fredoka** (OFL) — titluri (display / headline).
+- **Baloo 2** (OFL) — titluri (display / headline). Înlocuiește Fredoka, care nu are ă, ș, ț.
 Se încarcă din Google Fonts; fără rețea, cad pe `Segoe UI` / `system-ui`. În aplicația Flutter
 se includ local ca asset-uri (ambele acoperă diacriticele românești).
 

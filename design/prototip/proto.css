@@ -1,0 +1,278 @@
+/* =========================================================================
+   Jocul Carlei — prototip: DOAR lipici de așezare + compoziția ecranelor.
+   Tot ce e vizual (culori, tipografie, forme, umbre, componente, starea
+   ARMAT) vine din ../design-system/styles.css (direcția A, :root).
+   Aici: poziții, mărimi de compoziție, decor din forme, animații de rost.
+   Toate valorile de culoare sunt var(--token); nicio culoare brută.
+   ========================================================================= */
+
+/* ---------- pagina: meniu pentru recenzenți + cadrul tabletei scalat ---------- */
+html,body{height:100%}
+body{display:flex;background:var(--surface-container-highest);overflow:hidden}
+.panou{flex:none;width:232px;height:100%;overflow:auto;padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4);
+  background:var(--surface-container-lowest);border-right:1px solid var(--outline-variant)}
+.panou-titlu{font:var(--type-headline-s);color:var(--on-surface)}
+.panou-sub{font:var(--type-label-s);color:var(--on-surface-variant)}
+.panou-grup{font:var(--type-label-s);letter-spacing:.1em;text-transform:uppercase;color:var(--primary-ink);margin:var(--space-2) 0 var(--space-1)}
+.panou nav{display:flex;flex-direction:column;gap:1px}
+.panou nav a{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding:5px var(--space-2);border-radius:var(--radius-xs);
+  font:var(--type-label-m);color:var(--on-surface);text-decoration:none}
+.panou nav a code{font:11px var(--font-mono);color:var(--on-surface-variant)}
+.panou nav a:hover{background:var(--surface-container-high)}
+.panou nav a.is-selected{background:var(--secondary-container);color:var(--on-secondary-container)}
+.panou-sec{display:flex;flex-direction:column;gap:var(--space-2)}
+.rostit{min-height:72px;padding:var(--space-2) var(--space-3);border-radius:var(--radius-s);background:var(--surface-container);color:var(--on-surface);font:var(--type-body-s)}
+.panou-nota{font:var(--type-body-s);font-size:13px;color:var(--on-surface-variant)}
+.panou .btn{height:40px;align-self:flex-start}
+
+.scena{flex:1;min-width:0;display:grid;place-items:center}
+.cadru{position:relative;width:calc(1280px * var(--s,.5));height:calc(800px * var(--s,.5));overflow:hidden;box-shadow:var(--elev-3)}
+.ecrane{position:absolute;left:0;top:0;width:1280px;height:800px;overflow:hidden;background:var(--surface);transform:scale(var(--s,.5));transform-origin:0 0;user-select:none}
+.ecran{position:absolute;inset:0;display:none;overflow:hidden;background:var(--surface)}
+.ecran.activ{display:block}
+.ecran--overlay{z-index:20;background:var(--scrim)}
+.fundal{position:absolute;inset:0}
+.s1{background:var(--surface-2)}
+
+/* subtitrarea (când nu există voce română) — nu e interactivă */
+.subtitrare{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);max-width:900px;z-index:30;pointer-events:none;
+  opacity:0;transition:opacity var(--dur-medium) var(--ease-standard)}
+.subtitrare.vizibil{opacity:.95}
+
+/* ---------- poziții comune ---------- */
+.abs{position:absolute}
+.colt-st{position:absolute;left:var(--layout-gutter);top:var(--layout-gutter)}
+.colt-dr{position:absolute;right:var(--layout-gutter);top:var(--layout-gutter)}
+.colt-dj{position:absolute;right:var(--layout-gutter);bottom:var(--layout-gutter)}
+.colt-jos{position:absolute;right:var(--layout-gutter);bottom:var(--layout-gutter);display:flex;gap:var(--space-5)}
+.buton-mare,.buton-fix,.profil-card,.tasta,.bulina,.sticker,.fisa,.pn-avatar{font-family:var(--font-text)}
+
+/* decor de iarnă din forme (identic cu concept.html) */
+.deal{position:absolute;border-radius:50%;background:var(--surface-container-lowest);border:var(--stroke-w) solid var(--outline-variant)}
+.fulg{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--surface-container-lowest);border:var(--stroke-w) solid var(--outline-variant)}
+.fulg.m{width:8px;height:8px}.fulg.l{width:16px;height:16px}
+.brad{position:absolute;width:96px;height:132px;background:var(--accent-5);clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.85}
+.brad.mic{width:64px;height:88px}
+
+/* ---------- personajele (SVG-uri reale) ----------
+   Se folosesc copiile din prototip/personaje/: aceleași desene ca în ../personaje/, cu path-ul alb
+   de fundal („M 0 0 L 4358 0 …”) și metadatele C2PA scoase (fundal transparent, ca la importul în aplicație).
+   Fără mix-blend-mode: umplerile rămân opace, decorul nu se vede prin haine. */
+.figura{position:absolute;pointer-events:none;-webkit-user-drag:none;object-fit:contain}
+.oglinda{transform:scaleX(-1)}
+.portret{position:relative;display:block;width:100%;aspect-ratio:1;overflow:hidden;border-radius:var(--radius-full);background:var(--surface-container-lowest)}
+.portret img{position:absolute;max-width:none;width:calc(var(--k) * 100%);height:auto;
+  left:calc(50% - var(--cx) * var(--k) * 100%);top:calc(50% - var(--cy) * var(--k) * 100%);pointer-events:none;-webkit-user-drag:none}
+.portret--patrat{border-radius:var(--radius-l)}
+.avatar-edu{flex:none;display:block;width:var(--avatar-size,104px)}
+.avatar-edu .portret{box-shadow:0 0 0 4px var(--surface-container-lowest),var(--elev-1)}
+
+/* selecție în activități (același inel ca .bulina.is-selected din DS) */
+.ales{box-shadow:0 0 0 5px var(--surface),0 0 0 11px var(--ring),var(--elev-2)}
+
+/* feedback în fișă: clătinare blândă (fără roșu), puls pe răspunsul corect */
+.clatina{animation:clatina var(--dur-long) var(--ease-standard)}
+.pulseaza{animation:pulse-unde 1s var(--ease-standard) 3}
+.confetti{position:absolute;z-index:40;width:12px;height:18px;border-radius:3px;pointer-events:none;animation:confetti 1.8s var(--ease-standard) both}
+@keyframes confetti{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),560px) rotate(600deg);opacity:0}}
+
+/* tastatura mare (33 de taste: 3 × 11; 100×88 dp — singurul loc sub 128 dp, folosit în special de părinte) */
+.tastatura-mare{position:absolute;left:50px;bottom:var(--layout-gutter);display:grid;grid-template-columns:repeat(11,100px);gap:var(--space-2)}
+.tastatura-mare .tasta{width:100px;height:88px;border-radius:var(--radius-m);font:var(--type-headline-m)}
+.tastatura-mare .tasta--sterge{background:var(--tertiary-container);color:var(--on-tertiary-container)}
+.tastatura-mare .tasta .ico{--icon-size:var(--icon-large)}
+
+/* ---------- 1 · Alege profilul ---------- */
+.mascota-start{left:16px;bottom:-30px;width:320px;height:320px}
+.titlu-start{position:absolute;left:0;right:0;top:56px;text-align:center}
+.titlu-start .t-display-l{color:var(--primary-ink)}
+.carduri-profil{position:absolute;left:0;right:0;top:250px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-6);padding:0 220px}
+.carduri-profil .profil-card{width:232px;min-height:300px}
+.carduri-profil .avatar{width:168px;height:168px;overflow:hidden;border:8px solid var(--fav,var(--primary));background:var(--surface-container-lowest)}
+.carduri-profil .profil-card--nou .avatar{border:3px dashed var(--outline);background:transparent}
+.carduri-profil .nume{font:var(--type-headline-s)}
+.carduri-profil.multe{top:196px;gap:var(--space-5)}
+.carduri-profil.multe .profil-card{width:184px;min-height:250px;padding:var(--space-3)}
+.carduri-profil.multe .avatar{width:132px;height:132px}
+
+/* ---------- 2 · Poarta ---------- */
+.poarta-loc{position:absolute;inset:0;display:grid;place-items:center}
+
+/* ---------- 3 · Profil nou ---------- */
+.pn-cap{position:absolute;left:0;right:0;top:48px;text-align:center;color:var(--on-surface)}
+.pn-pasi{display:flex;justify-content:center;gap:var(--space-2);margin-top:var(--space-3)}
+.pn-punct{width:14px;height:14px;border-radius:var(--radius-full);background:var(--outline-variant);transition:width var(--dur-medium) var(--ease-standard)}
+.pn-punct.is-on{width:40px;background:var(--ring)}
+.pn-punct.is-done{background:var(--success)}
+.pn-urm{width:200px}
+.pn-camp{position:absolute;left:260px;width:760px;top:176px;height:88px;font:var(--type-headline-l)}
+.pn-camp .q{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-sugestii{position:absolute;left:var(--layout-gutter);right:var(--layout-gutter);top:276px;height:200px;padding:10px 12px;
+  display:grid;grid-template-rows:repeat(2,84px);grid-auto-flow:column;grid-auto-columns:184px;gap:12px var(--space-4);overflow-x:auto;overflow-y:hidden}
+.pn-sug{height:84px;width:184px;font:var(--type-title-l)}
+.pn-gol{grid-row:1 / span 2;align-self:center;width:720px;padding-left:var(--space-4)}
+.pn-sec{position:absolute;left:var(--layout-gutter);right:var(--layout-gutter);display:flex;flex-direction:column;align-items:center;gap:var(--space-4);color:var(--on-surface)}
+.pn-rand{display:flex;align-items:center;justify-content:center;gap:var(--space-5)}
+.pn-rand .buton-mare--160{width:160px}
+.pn-gen{flex-direction:row;width:300px;height:200px;gap:var(--space-4);font:var(--type-headline-s)}
+.pn-gen .portret{width:148px}
+.pn-nota{max-width:330px}
+.pn-avatar{position:relative;display:block;width:140px;height:140px;padding:0;border-radius:var(--radius-full);overflow:hidden;cursor:pointer;
+  border:8px solid var(--fav,var(--primary));background:var(--surface-container-lowest);box-shadow:var(--elev-1);transition:transform var(--dur-medium) var(--ease-spring)}
+.pn-avatar:active{transform:scale(var(--press-scale))}
+.pn-avatar.ales{box-shadow:0 0 0 5px var(--surface),0 0 0 11px var(--ring),var(--elev-2)}
+.pn-culori{gap:var(--space-3)}
+
+/* ---------- 4 · Intro ---------- */
+.edu-intro{left:10px;bottom:-40px;width:560px;height:560px}
+.intro-bula{left:540px;top:176px;width:620px}
+.intro-demo{left:760px;top:470px}
+.intro-demo .buton-mare{width:280px}
+.mana{position:absolute;left:196px;top:112px;width:140px;height:152px;pointer-events:none;transform-origin:56px 2px;animation:mana-atinge 2.8s var(--ease-standard) 3 both}
+.mana svg{width:100%;height:100%;fill:var(--surface-container-lowest);stroke:var(--on-surface);stroke-width:4;stroke-linejoin:round;overflow:visible}
+.mana .unda{position:absolute;left:20px;top:-34px;width:72px;height:72px;border-radius:50%;border:4px solid var(--ring);opacity:0}
+.mana .u1{animation:unda1 2.8s ease-out 3}
+.mana .u2{animation:unda2 2.8s ease-out 3}
+@keyframes mana-atinge{0%{transform:translate(70px,70px);opacity:0}14%{transform:translate(0,0);opacity:1}22%{transform:scale(.86)}30%{transform:scale(1)}
+  52%{transform:scale(.86)}60%{transform:scale(1)}86%{opacity:1}100%{opacity:0}}
+@keyframes unda1{0%,21%{transform:scale(.3);opacity:0}23%{opacity:.9}42%,100%{transform:scale(1.4);opacity:0}}
+@keyframes unda2{0%,51%{transform:scale(.3);opacity:0}53%{opacity:.9}72%,100%{transform:scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mana,.mana .unda{animation:none;opacity:1}.mana .unda{display:none}}
+
+/* ---------- 5 · Acasă (așezarea din concept.html) ---------- */
+.bula-acasa{left:var(--layout-gutter);top:40px;width:420px}
+.bula-acasa .bula{font:var(--type-display-s)}
+.edu-acasa{left:0;bottom:-34px;width:480px;height:480px}
+.intrari{position:absolute;left:480px;top:150px;display:flex;flex-direction:column;gap:72px}
+.intrari .rand{display:flex;gap:var(--space-6)}
+.intrari .rand.r2{padding-left:108px}
+.intrari .buton-mare{width:184px}
+
+/* ---------- 6 · Setările mele ---------- */
+.set-titlu{position:absolute;left:0;right:0;top:66px;text-align:center;color:var(--on-surface)}
+.set-file{position:absolute;left:var(--layout-gutter);top:188px;display:flex;flex-direction:column;gap:var(--space-5)}
+.set-file .buton-mare{width:208px;height:152px;font:var(--type-title-s)}
+.set-panou{position:absolute;left:272px;right:var(--layout-gutter);top:172px;bottom:var(--layout-gutter);display:flex;flex-direction:column;gap:var(--space-2);color:var(--on-surface)}
+.set-edu{display:flex;gap:var(--space-5);padding:12px}
+.card-edu{width:168px;height:168px;padding:10px}
+.set-nume{display:grid;grid-template-rows:repeat(2,128px);grid-auto-flow:column;grid-auto-columns:172px;gap:var(--space-4);overflow-x:auto;overflow-y:hidden;padding:12px}
+.nume-edu{width:172px;font:var(--type-title-m)}
+.nume-edu .ico{--icon-size:var(--icon-large)}
+.set-av{display:flex;gap:var(--space-5);padding:12px}
+.set-cul{display:grid;grid-template-columns:repeat(4,var(--target-min));gap:var(--space-3) var(--space-5);padding:4px 12px}
+.set-sunete{display:grid;grid-template-columns:repeat(3,292px);gap:var(--space-5);padding:12px}
+.set-sunete .buton-mare{width:292px}
+.set-scrie{position:absolute;inset:0;z-index:3;background:var(--surface)}
+.scrie-camp{top:200px}
+.set-scrie .colt-dr{width:180px}
+
+/* ---------- 7 · Zona părintelui (M3, 48 dp) ---------- */
+.par{position:absolute;inset:var(--layout-gutter);display:flex;flex-direction:column;gap:var(--space-4)}
+.par .topbar{flex:none;gap:var(--space-4);padding:0 var(--space-3);border-radius:var(--radius-m);background:var(--surface-container-low)}
+.par-corp{flex:1;min-height:0;display:flex;gap:var(--space-5)}
+.par .drawer{flex:none;width:272px;border-radius:var(--radius-l);overflow:auto}
+.par-cont{flex:1;min-width:0;overflow:auto;display:flex;flex-direction:column;gap:var(--space-4);padding:0 var(--space-2) var(--space-4) 0;color:var(--on-surface)}
+.par-cont .card{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-5)}
+.par-rand{display:flex;align-items:center;justify-content:space-between;gap:var(--space-5)}
+.par-rand > div:first-child{flex:1;min-width:0}
+.par-eticheta{font:var(--type-title-s)}
+.par-ajutor{font:var(--type-body-s);color:var(--on-surface-variant);margin-top:2px}
+.par-cont .segmented{align-self:flex-start;flex:none}
+.segmented.is-off{opacity:.45;pointer-events:none}
+.slider-rand{display:flex;align-items:center;gap:var(--space-4)}
+.slider-in{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.slider-val{min-width:64px;text-align:right}
+.lead-av{overflow:hidden;border:3px solid var(--fav,var(--primary))}
+.lead-av .portret{width:100%}
+.par .list-item .icon-btn{flex:none}
+#parDialog{position:absolute;inset:calc(-1 * var(--layout-gutter));z-index:10}
+#parDialog:empty{display:none}
+.dialog-loc{position:absolute;inset:0;display:grid;place-items:center}
+
+/* ---------- 8a · Traseul zilei ---------- */
+.traseu-cale{position:absolute;left:0;top:0;width:1280px;height:800px;pointer-events:none}
+.traseu-cale path{fill:none;stroke:var(--outline-variant);stroke-width:34;stroke-linecap:round}
+.traseu-cale path.mijloc{stroke:var(--surface-container-lowest);stroke-width:6;stroke-dasharray:2 18}
+.statie-loc{position:absolute;transform:translate(-50%,-50%)}
+.traseu-mare .statie{width:88px;height:88px}
+.traseu-mare .statie .ico{--icon-size:44px}
+.traseu-mare .statie--curenta{width:120px;height:120px}
+.traseu-mare .statie--curenta .ico{--icon-size:60px}
+.traseu-sticker{position:absolute;left:1070px;top:300px}
+.sticker-img{position:static;width:148px;height:148px}
+.traseu-but{position:absolute;width:200px}
+
+/* ---------- 8b · Fișa (așezarea din concept.html) ---------- */
+.sus{position:absolute;left:var(--layout-gutter);right:var(--layout-gutter);top:var(--layout-gutter);display:flex;align-items:center;justify-content:space-between}
+.zona-joc{position:absolute;left:var(--layout-gutter);right:var(--layout-gutter);top:316px;height:232px;border-radius:var(--radius-xl);
+  background:var(--surface-container-lowest);border:var(--stroke-w) solid var(--line-neutral);box-shadow:var(--elev-1);display:flex;align-items:center;justify-content:space-evenly;padding:0 var(--space-7)}
+.clopotel-btn{position:relative;display:grid;place-items:center;width:144px;height:190px;padding:0;cursor:pointer;border-radius:var(--radius-l)}
+.clopotel{width:124px;height:140px}
+.clopotel .corp{fill:var(--hint);stroke:var(--on-hint);stroke-width:4;stroke-linejoin:round}
+.clopotel .limba{fill:var(--on-hint)}
+.clopotel-btn:nth-child(2) .clopotel{transform:rotate(-8deg) translateY(10px)}.clopotel-btn:nth-child(4) .clopotel{transform:rotate(7deg) translateY(-8px)}
+.nr-clopotel{position:absolute;right:0;top:0;display:none;place-items:center;width:48px;height:48px;border-radius:var(--radius-full);
+  background:var(--success-soft);color:var(--on-success-soft);font:var(--type-title-l);box-shadow:inset 0 0 0 2px var(--success)}
+.clopotel-btn.numarat .nr-clopotel{display:grid}
+.raspunsuri{position:absolute;left:0;right:0;bottom:var(--space-6);display:flex;justify-content:center;gap:var(--space-7)}
+.raspunsuri .buton-mare{width:var(--target-l)}
+.fisa-urm{position:absolute;right:var(--layout-gutter);bottom:var(--layout-gutter);width:200px}
+.fisa-urm[hidden]{display:none}
+
+/* ---------- 8c · Colorează ---------- */
+.col-unelte{position:absolute;left:var(--layout-gutter);top:176px;display:flex;flex-direction:column;gap:var(--space-4)}
+.col-unelte .buton-mare{width:var(--target-min);font:var(--type-label-m)}
+.col-hartie{position:absolute;left:192px;top:176px;width:688px;height:592px;border-radius:var(--radius-l);overflow:hidden;
+  background:var(--surface-container-lowest);box-shadow:var(--elev-2)}
+.col-hartie svg{display:block;width:100%;height:100%;touch-action:none}
+.reg{fill:var(--paint-alb);cursor:pointer;transition:fill var(--dur-medium) var(--ease-standard)}
+.reg-contur > *{fill:none;stroke:var(--on-surface);stroke-width:4;stroke-linejoin:round;pointer-events:none}
+.reg-contur > rect:first-child{stroke:none}
+.reg-detalii{fill:var(--on-surface);pointer-events:none}
+.trasatura{fill:none;stroke-width:14;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#desen[data-unealta="radiera"] .trasatura{pointer-events:stroke}
+#desen[data-unealta="pensula"]{cursor:crosshair}
+.col-paleta{position:absolute;right:var(--layout-gutter);top:176px;display:grid;grid-template-columns:repeat(2,var(--target-min));gap:var(--space-4) var(--space-5)}
+
+/* ---------- 8d · Telefonul ---------- */
+.tel{position:absolute;left:0;right:0;top:var(--layout-gutter);display:flex;justify-content:center;align-items:flex-start;gap:var(--space-7)}
+.agenda{display:flex;flex-direction:column;gap:var(--space-4);margin-top:180px}
+.contact{flex-direction:row;justify-content:flex-start;width:340px;height:136px;gap:var(--space-4);text-align:left}
+.contact .portret{width:104px;flex:none}
+.contact > span:last-child{display:flex;flex-direction:column;gap:var(--space-1)}
+.contact .nr{font:var(--type-headline-m);letter-spacing:.1em}
+.tel .telefon-stanga{width:416px}
+.tel .telefon-actiuni{margin-top:250px}
+
+/* ---------- 8e · Apel ---------- */
+.apel-fig{left:60px;bottom:-40px;width:640px;height:640px}
+.apel-info{position:absolute;left:700px;right:var(--layout-gutter);top:180px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-5);color:var(--on-surface)}
+.apel-info .bula{max-width:540px}
+.apel-inchide{margin-top:var(--space-2)}
+
+/* ---------- 8f · Joacă-te ---------- */
+.joaca-rand{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center;gap:var(--space-6)}
+
+/* ---------- 8g · Albumul meu ---------- */
+.album-pag{position:absolute;left:336px;top:200px;display:grid;grid-template-columns:repeat(3,160px);gap:48px 64px}
+button.sticker{cursor:pointer;padding:0}
+.sticker-desen .clopotel{width:100px;height:112px}
+.sticker-stea .ico{--icon-size:104px;fill:var(--hint);stroke:var(--on-hint)}
+.album-st{position:absolute;left:var(--layout-gutter);top:336px}
+.album-dr{position:absolute;right:var(--layout-gutter);top:336px}
+.buton-fix.is-disabled{opacity:.35;cursor:default;box-shadow:none}
+.album-puncte{position:absolute;left:0;right:0;top:616px;display:flex;justify-content:center;gap:var(--space-3)}
+.album-puncte i{width:14px;height:14px;border-radius:var(--radius-full);background:var(--outline-variant)}
+.album-puncte i.is-on{width:40px;background:var(--ring)}
+
+/* ---------- 8h · Pauză ---------- */
+.pauza-fundal{background:var(--surface-container-high)}
+.luna{position:absolute;left:840px;top:70px;width:120px;height:120px;border-radius:50%;box-shadow:28px 12px 0 0 var(--tertiary)}
+.steluta{position:absolute;color:var(--on-tertiary-container)}
+.steluta .ico{--icon-size:36px;fill:var(--tertiary)}
+.steluta.m .ico{--icon-size:24px}
+.edu-pauza{left:80px;bottom:-40px;width:560px;height:560px}
+.zzz{position:absolute;left:520px;top:250px;font:var(--type-headline-l);color:var(--on-surface-variant)}
+.zzz span{position:relative;display:inline-block;margin-left:6px;top:-18px;font-size:1.15em}
+.zzz span + span{top:-40px;font-size:1.3em}
+.pauza-bula{left:640px;top:320px;width:560px}
