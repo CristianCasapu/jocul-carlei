@@ -40,6 +40,11 @@ flutter:
 
   assets:
     - assets/data/
+    - assets/sunete/butoane/bule/
+    - assets/sunete/butoane/xilofon/
+    - assets/sunete/butoane/animalute/
+    - assets/sunete/butoane/boing/
+    - assets/sunete/butoane/clopotei/
 
   fonts:
     - family: Andika

@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/sunete/sunete.dart';
+import '../core/sunete/sunete_provider.dart';
 import '../core/voce/voce.dart';
 import '../core/voce/voce_provider.dart';
 
@@ -46,6 +48,19 @@ class _EcranTemporarState extends ConsumerState<EcranTemporar> {
             onPressed: () => voce.spune('Bună, Carla! Eu sunt doamna educatoare Ana.'),
             child: const Text('Ascultă'),
           ),
+          const SizedBox(height: 16),
+          Wrap(spacing: 12, children: [
+            for (final s in SetSunete.values)
+              TextButton(
+                onPressed: () async {
+                  final sunete = await ref.read(suneteProvider.future);
+                  await sunete.alegeSet(s);
+                  debugPrint('SUNET ${s.name}');
+                  await sunete.buton(s);
+                },
+                child: Text(s.name),
+              ),
+          ]),
           if (_stare == StareVoce.lipsesteLimba || _stare == StareVoce.lipsesteMotorul)
             TextButton(onPressed: voce.instaleazaRomana, child: const Text('Instalează vocea')),
         ]),
