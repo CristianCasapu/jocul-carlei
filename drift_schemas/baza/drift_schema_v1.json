@@ -1,0 +1,258 @@
+{
+  "_meta": {
+    "description": "This file contains a serialized version of schema entities for drift.",
+    "version": "1.3.0"
+  },
+  "options": {
+    "store_date_time_values_as_text": false
+  },
+  "entities": [
+    {
+      "id": 0,
+      "references": [],
+      "type": "table",
+      "data": {
+        "name": "profiluri",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "PRIMARY KEY AUTOINCREMENT",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "PRIMARY KEY AUTOINCREMENT"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              "auto-increment"
+            ]
+          },
+          {
+            "name": "nume",
+            "getter_name": "nume",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "allowed-lengths": {
+                  "min": 1,
+                  "max": 20
+                }
+              }
+            ]
+          },
+          {
+            "name": "gen",
+            "getter_name": "gen",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "check": {
+                  "dart_expression": {
+                    "elements": [
+                      {
+                        "lexeme": "gen",
+                        "tag": "gen"
+                      },
+                      ".isIn(const ['baiat','fata'])"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "varsta_declarata",
+            "getter_name": "varstaDeclarata",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "check": {
+                  "dart_expression": {
+                    "elements": [
+                      {
+                        "lexeme": "ComparableExpr",
+                        "import_uri": "package:drift/src/runtime/query_builder/query_builder.dart"
+                      },
+                      "(",
+                      {
+                        "lexeme": "varstaDeclarata",
+                        "tag": "varstaDeclarata"
+                      },
+                      ").isBetweenValues(3,6)"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "declarat_la",
+            "getter_name": "declaratLa",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "data_nasterii",
+            "getter_name": "dataNasterii",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "avatar",
+            "getter_name": "avatar",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "culoare",
+            "getter_name": "culoare",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "nume_educatoare",
+            "getter_name": "numeEducatoare",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "infatisare_educatoare",
+            "getter_name": "infatisareEducatoare",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "set_sunete",
+            "getter_name": "setSunete",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "ordine",
+            "getter_name": "ordine",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "creat_la",
+            "getter_name": "creatLa",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": "const CustomExpression('CAST(strftime(\\'%s\\', CURRENT_TIMESTAMP) AS INTEGER)')",
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": []
+      }
+    },
+    {
+      "id": 1,
+      "references": [],
+      "type": "table",
+      "data": {
+        "name": "setari",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "cheie",
+            "getter_name": "cheie",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "valoare",
+            "getter_name": "valoare",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "explicit_pk": [
+          "cheie"
+        ]
+      }
+    }
+  ],
+  "fixed_sql": [
+    {
+      "name": "profiluri",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"profiluri\" (\"id\" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, \"nume\" TEXT NOT NULL, \"gen\" TEXT NOT NULL CHECK(\"gen\" IN ('baiat', 'fata')), \"varsta_declarata\" INTEGER NOT NULL CHECK(\"varsta_declarata\" BETWEEN 3 AND 6), \"declarat_la\" INTEGER NOT NULL, \"data_nasterii\" INTEGER NULL, \"avatar\" TEXT NOT NULL, \"culoare\" INTEGER NOT NULL, \"nume_educatoare\" TEXT NOT NULL, \"infatisare_educatoare\" TEXT NOT NULL, \"set_sunete\" TEXT NOT NULL, \"ordine\" INTEGER NOT NULL, \"creat_la\" INTEGER NOT NULL DEFAULT (CAST(strftime('%s', CURRENT_TIMESTAMP) AS INTEGER)));"
+        }
+      ]
+    },
+    {
+      "name": "setari",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"setari\" (\"cheie\" TEXT NOT NULL, \"valoare\" TEXT NOT NULL, PRIMARY KEY (\"cheie\"));"
+        }
+      ]
+    }
+  ]
+}

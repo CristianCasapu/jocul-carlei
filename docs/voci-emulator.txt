@@ -1,0 +1,9 @@
+Vocile românești găsite de Jocul Carlei pe emulatorul vr_tab7 (Android 16, API 36),
+motorul Google (com.google.android.tts), 2026-12-17:
+
+ro-ro-x-vfv-local    ro-RO  network_required=0  quality=high   ← aleasă (feminină, offline)
+ro-ro-x-vfv-network  ro-RO  network_required=1  quality=high
+ro-RO-language       ro-RO  network_required=0  quality=high
+
+Rostire „Bună, Carla! Eu sunt doamna educatoare Ana.”: pornită și terminată
+(≈4,5 s), dispatch ro-ro-x-vfv-lstm-embedded.
