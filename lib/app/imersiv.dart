@@ -4,12 +4,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/voce/voce.dart';
 import '../core/voce/voce_provider.dart';
+import '../motor/motor_provider.dart';
 
 /// Ecran plin (bare ascunse, revin la glisare și se ascund singure).
 Future<void> modImersiv() => SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
 /// Vocea tace când aplicația iese în fundal; la revenire, ecran plin din nou
-/// și, dacă vocea lipsea (părintele a instalat-o între timp), o reverifică.
+/// (setul zilei se recitește) și, dacă vocea lipsea (părintele a instalat-o între timp), o reverifică.
 class CiclulVietii extends ConsumerStatefulWidget {
   const CiclulVietii({super.key, required this.child});
   final Widget child;
@@ -25,6 +26,8 @@ class _CiclulVietiiState extends ConsumerState<CiclulVietii> {
     onResume: () {
       modImersiv();
       if (ref.read(voceProvider).stare != StareVoce.gata) ref.invalidate(stareVoceProvider);
+      // poate a trecut miezul nopții cât tableta a dormit: ecranele recitesc setul zilei
+      ref.invalidate(setulZileiProvider);
     },
   );
 

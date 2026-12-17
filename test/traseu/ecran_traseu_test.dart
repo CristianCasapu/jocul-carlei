@@ -19,10 +19,10 @@ void main() {
     ItemSet(abilitate: 'grafisme.labirint', generator: 'labirint', nivel: 0, samanta: 15),
   ];
 
-  Future<void> cuSet(WidgetTester tester, List<ItemSet> itemi, {int progres = 0}) => tester.runAsync(
+  Future<void> cuSet(WidgetTester tester, List<ItemSet> itemi, {int progres = 0, String? zi}) => tester.runAsync(
     () =>
         MotorRepo(app.baza)
-            .salveazaSet(SetZilnic(profilId: 1, zi: azi(), temaId: 'test', itemi: itemi, progres: progres)),
+            .salveazaSet(SetZilnic(profilId: 1, zi: zi ?? azi(), temaId: 'test', itemi: itemi, progres: progres)),
   );
 
   Future<SetZilnic> setul(WidgetTester tester) async =>
@@ -110,6 +110,47 @@ void main() {
     await tester.binding.handlePopRoute();
     await app.asteapta(tester);
     expect(find.text('Bună, Carla!'), findsOneWidget);
+    await app.inchide(tester);
+  });
+
+  testWidgets('tableta trezită a doua zi cu aplicația deschisă → setul zilei noi', (tester) async {
+    await app.porneste(tester, copii: ['Carla']);
+    await cuSet(tester, cinci, progres: 5);
+    await tester.runAsync(() async {
+      await MotorRepo(app.baza).autoevaluare(1, azi(), 1);
+      await MotorRepo(app.baza).daSticker(1, azi(), 'urs');
+    });
+    await app.atinge(tester, 'profil-1');
+    await app.atinge(tester, 'fise');
+    expect(app.motor.spuse.last, 'Gata pe azi! Ne vedem mâine cu fișe noi.');
+    app.decalaj = const Duration(days: 1);
+    await app.fundalSiInapoi(tester);
+    expect(app.motor.spuse.last, startsWith('Azi avem '));
+    await app.inchide(tester);
+  });
+
+  testWidgets('ultima fișă terminată după miezul nopții → autoevaluarea și stickerul setului început ieri', (
+    tester,
+  ) async {
+    await app.porneste(tester, copii: ['Carla']);
+    final ieri = cheieZi(DateTime.now().subtract(const Duration(days: 1)));
+    app.decalaj = const Duration(days: -1);
+    await cuSet(tester, cinci, progres: 4, zi: ieri);
+    await app.atinge(tester, 'profil-1');
+    await app.atinge(tester, 'fise');
+    await app.atinge(tester, 'hai-la-fisa');
+    app.decalaj = Duration.zero; // a trecut miezul nopții
+    app.motor.termina();
+    await app.asteapta(tester);
+    await rezolva(tester, fisaDin(cinci[4]), () => app.asteapta(tester));
+    await app.atinge(tester, 'mai-departe');
+    expect(find.text('Cum ți s-a părut?'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('fata-1')));
+    await app.asteapta(tester);
+    expect(find.text('Ai primit un sticker!'), findsOneWidget);
+    final vechi = (await tester.runAsync(() => MotorRepo(app.baza).setul(1, ieri)))!;
+    expect(vechi.autoevaluare, 1);
+    expect(vechi.stickerId, isNotNull);
     await app.inchide(tester);
   });
 }

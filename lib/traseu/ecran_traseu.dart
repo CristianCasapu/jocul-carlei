@@ -54,6 +54,9 @@ class EcranTraseu extends ConsumerStatefulWidget {
 class _EcranTraseuState extends ConsumerState<EcranTraseu> {
   String? _spus;
   bool _tocmaiPrimit = false;
+
+  /// Setul cu stickerul tocmai primit (rămâne afișat până se pleacă de pe ecran).
+  SetZilnic? _incheiat;
   bool _lucreaza = false;
 
   String _text(SetZilnic s) {
@@ -80,17 +83,30 @@ class _EcranTraseuState extends ConsumerState<EcranTraseu> {
     _lucreaza = true;
     final repo = ref.read(motorRepoProvider);
     await repo.autoevaluare(s.profilId, s.zi, fata);
-    await _daSticker(s);
+    await _daSticker(s, fata);
   }
 
-  Future<void> _daSticker(SetZilnic s) async {
+  Future<void> _daSticker(SetZilnic s, int fata) async {
     final repo = ref.read(motorRepoProvider);
     final obiecte = await ref.read(obiecteProvider.future);
     final primite = await repo.stickere(s.profilId).first;
-    await repo.daSticker(s.profilId, s.zi, stickerNou(s.profilId, obiecte, primite));
+    final sticker = stickerNou(s.profilId, obiecte, primite);
+    await repo.daSticker(s.profilId, s.zi, sticker);
     if (!mounted) return;
-    setState(() => _tocmaiPrimit = true);
-    ref.invalidate(setulZileiProvider(s.profilId));
+    // setul încheiat rămâne pe ecran (cel nou al zilei se poate încărca între timp)
+    setState(() {
+      _tocmaiPrimit = true;
+      _incheiat = SetZilnic(
+        profilId: s.profilId,
+        zi: s.zi,
+        temaId: s.temaId,
+        itemi: s.itemi,
+        progres: s.progres,
+        autoevaluare: fata,
+        stickerId: sticker,
+      );
+    });
+    ref.invalidate(setulZileiProvider);
     _lucreaza = false;
   }
 
@@ -98,14 +114,14 @@ class _EcranTraseuState extends ConsumerState<EcranTraseu> {
   Widget build(BuildContext context) {
     final p = ref.watch(profilActivProvider);
     if (p == null) return const SizedBox.shrink();
-    final s = ref.watch(setulZileiProvider(p.id)).value;
+    final s = _incheiat ?? ref.watch(setulZileiProvider(cheiaZilei(p.id, ref.read(ceasProvider)()))).value;
     if (s == null) return const EcranCopil(inapoi: '/acasa', child: SizedBox.shrink());
     final text = _text(s);
     _rosteste(text);
     // autoevaluarea făcută, dar stickerul nu (aplicația s-a închis între ele)
     if (s.terminat && s.autoevaluare != null && s.stickerId == null && !_lucreaza) {
       _lucreaza = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) => _daSticker(s));
+      WidgetsBinding.instance.addPostFrameCallback((_) => _daSticker(s, s.autoevaluare!));
     }
     final t = Theme.of(context).textTheme;
     return EcranCopil(

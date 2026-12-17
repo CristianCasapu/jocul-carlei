@@ -53,7 +53,7 @@ class _EcranFisaZileiState extends ConsumerState<EcranFisaZilei> {
       la: acum,
     );
     await repo.avanseaza(p.id, s.zi, s.progres + 1);
-    ref.invalidate(setulZileiProvider(p.id));
+    ref.invalidate(setulZileiProvider);
     if (mounted) context.go('/traseu');
   }
 
@@ -61,7 +61,7 @@ class _EcranFisaZileiState extends ConsumerState<EcranFisaZilei> {
   Widget build(BuildContext context) {
     if (_salveaza && _ultim != null) return _ultim!;
     final p = ref.watch(profilActivProvider);
-    final s = p == null ? null : ref.watch(setulZileiProvider(p.id)).value;
+    final s = p == null ? null : ref.watch(setulZileiProvider(cheiaZilei(p.id, ref.read(ceasProvider)()))).value;
     final cal = ref.watch(calendarProvider).value;
     if (s == null || cal == null) return const EcranCopil(inapoi: '/traseu', child: SizedBox.shrink());
     if (s.terminat) {

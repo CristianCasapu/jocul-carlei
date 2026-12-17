@@ -41,11 +41,11 @@ void main() {
 
   test('setul se construiește o dată și se păstrează toată ziua', () async {
     final c1 = container(DateTime(2026, 12, 17, 9));
-    final s1 = await c1.read(setulZileiProvider(carla).future);
+    final s1 = await c1.read(setulZileiProvider(cheiaZilei(carla, DateTime(2026, 12, 17))).future);
     c1.dispose();
     await MotorRepo(baza).avanseaza(carla, '2026-12-17', 2);
     final c2 = container(DateTime(2026, 12, 17, 18));
-    final s2 = await c2.read(setulZileiProvider(carla).future);
+    final s2 = await c2.read(setulZileiProvider(cheiaZilei(carla, DateTime(2026, 12, 17))).future);
     c2.dispose();
     expect(s2.itemi.map((i) => i.samanta), s1.itemi.map((i) => i.samanta));
     expect(s2.progres, 2);
@@ -75,7 +75,7 @@ void main() {
             ),
           );
       final c = container(DateTime(2026, 12, 17, 9));
-      fara += mediaNivel(await c.read(setulZileiProvider(id).future));
+      fara += mediaNivel(await c.read(setulZileiProvider(cheiaZilei(id, DateTime(2026, 12, 17))).future));
       c.dispose();
       await (baza.delete(baza.seturiZilnice)..where((s) => s.profilId.equals(id))).go();
       await MotorRepo(baza).salveazaSet(
@@ -87,7 +87,46 @@ void main() {
         ),
       );
       final c2 = container(DateTime(2026, 12, 17, 9));
-      cu += mediaNivel(await c2.read(setulZileiProvider(id).future));
+      cu += mediaNivel(await c2.read(setulZileiProvider(cheiaZilei(id, DateTime(2026, 12, 17))).future));
+      c2.dispose();
+    }
+    expect(cu, lessThan(fara));
+  });
+
+  test('ultima sesiune neterminată, de acum trei zile (vineri → luni) → azi P_t mai ușor', () async {
+    // aceeași zi „azi” pe 25 de profiluri: cu și fără abandon ieri
+    var cu = 0.0, fara = 0.0;
+    for (var i = 0; i < 25; i++) {
+      final id = await baza
+          .into(baza.profiluri)
+          .insert(
+            ProfiluriCompanion.insert(
+              nume: 'V$i',
+              gen: 'baiat',
+              varstaDeclarata: 6,
+              declaratLa: DateTime(2026, 12),
+              avatar: 'vulpita',
+              culoare: 1,
+              numeEducatoare: 'Ana',
+              infatisareEducatoare: 'educatoare-1',
+              setSunete: 'bule',
+              ordine: i + 100,
+            ),
+          );
+      final c = container(DateTime(2026, 12, 17, 9));
+      fara += mediaNivel(await c.read(setulZileiProvider(cheiaZilei(id, DateTime(2026, 12, 17))).future));
+      c.dispose();
+      await (baza.delete(baza.seturiZilnice)..where((s) => s.profilId.equals(id))).go();
+      await MotorRepo(baza).salveazaSet(
+        SetZilnic(
+          profilId: id,
+          zi: '2026-12-14',
+          temaId: 'craciun',
+          itemi: const [ItemSet(abilitate: 'logica.forme', generator: 'forme', nivel: 0, samanta: 1)],
+        ),
+      );
+      final c2 = container(DateTime(2026, 12, 17, 9));
+      cu += mediaNivel(await c2.read(setulZileiProvider(cheiaZilei(id, DateTime(2026, 12, 17))).future));
       c2.dispose();
     }
     expect(cu, lessThan(fara));
