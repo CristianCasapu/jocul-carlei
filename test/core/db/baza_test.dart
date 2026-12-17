@@ -22,7 +22,7 @@ void main() {
   setUp(() => baza = BazaJoc(NativeDatabase.memory()));
   tearDown(() => baza.close());
 
-  test('schema 1', () => expect(baza.schemaVersion, 1));
+  test('schema 2', () => expect(baza.schemaVersion, 2));
 
   test('inserează și citește un profil', () async {
     final id = await baza.into(baza.profiluri).insert(profilNou());

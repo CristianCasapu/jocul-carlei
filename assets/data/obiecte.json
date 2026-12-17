@@ -1,0 +1,267 @@
+[
+ {
+  "id": "mar",
+  "singular": "măr",
+  "plural": "mere",
+  "articulat": "mărul",
+  "gen": "neutru",
+  "categorie": "fructe"
+ },
+ {
+  "id": "para",
+  "singular": "pară",
+  "plural": "pere",
+  "articulat": "para",
+  "gen": "feminin",
+  "categorie": "fructe"
+ },
+ {
+  "id": "banana",
+  "singular": "banană",
+  "plural": "banane",
+  "articulat": "banana",
+  "gen": "feminin",
+  "categorie": "fructe"
+ },
+ {
+  "id": "cirese",
+  "singular": "cireșe",
+  "plural": "cireșe",
+  "articulat": "cireșele",
+  "gen": "feminin",
+  "categorie": "fructe",
+  "numarabil": false
+ },
+ {
+  "id": "piersica",
+  "singular": "piersică",
+  "plural": "piersici",
+  "articulat": "piersica",
+  "gen": "feminin",
+  "categorie": "fructe"
+ },
+ {
+  "id": "morcov",
+  "singular": "morcov",
+  "plural": "morcovi",
+  "articulat": "morcovul",
+  "gen": "masculin",
+  "categorie": "legume"
+ },
+ {
+  "id": "rosie",
+  "singular": "roșie",
+  "plural": "roșii",
+  "articulat": "roșia",
+  "gen": "feminin",
+  "categorie": "legume"
+ },
+ {
+  "id": "ardei",
+  "singular": "ardei",
+  "plural": "ardei",
+  "articulat": "ardeiul",
+  "gen": "masculin",
+  "categorie": "legume"
+ },
+ {
+  "id": "castravete",
+  "singular": "castravete",
+  "plural": "castraveți",
+  "articulat": "castravetele",
+  "gen": "masculin",
+  "categorie": "legume"
+ },
+ {
+  "id": "pisica",
+  "singular": "pisică",
+  "plural": "pisici",
+  "articulat": "pisica",
+  "gen": "feminin",
+  "categorie": "animaleDomestice"
+ },
+ {
+  "id": "catel",
+  "singular": "cățel",
+  "plural": "căței",
+  "articulat": "cățelul",
+  "gen": "masculin",
+  "categorie": "animaleDomestice"
+ },
+ {
+  "id": "vaca",
+  "singular": "vacă",
+  "plural": "vaci",
+  "articulat": "vaca",
+  "gen": "feminin",
+  "categorie": "animaleDomestice"
+ },
+ {
+  "id": "gaina",
+  "singular": "găină",
+  "plural": "găini",
+  "articulat": "găina",
+  "gen": "feminin",
+  "categorie": "animaleDomestice"
+ },
+ {
+  "id": "rata",
+  "singular": "rață",
+  "plural": "rațe",
+  "articulat": "rața",
+  "gen": "feminin",
+  "categorie": "animaleDomestice"
+ },
+ {
+  "id": "porc",
+  "singular": "porc",
+  "plural": "porci",
+  "articulat": "porcul",
+  "gen": "masculin",
+  "categorie": "animaleDomestice"
+ },
+ {
+  "id": "urs",
+  "singular": "urs",
+  "plural": "urși",
+  "articulat": "ursul",
+  "gen": "masculin",
+  "categorie": "animaleSalbatice"
+ },
+ {
+  "id": "arici",
+  "singular": "arici",
+  "plural": "arici",
+  "articulat": "ariciul",
+  "gen": "masculin",
+  "categorie": "animaleSalbatice"
+ },
+ {
+  "id": "bufnita",
+  "singular": "bufniță",
+  "plural": "bufnițe",
+  "articulat": "bufnița",
+  "gen": "feminin",
+  "categorie": "animaleSalbatice"
+ },
+ {
+  "id": "vulpe",
+  "singular": "vulpe",
+  "plural": "vulpi",
+  "articulat": "vulpea",
+  "gen": "feminin",
+  "categorie": "animaleSalbatice"
+ },
+ {
+  "id": "iepure",
+  "singular": "iepure",
+  "plural": "iepuri",
+  "articulat": "iepurele",
+  "gen": "masculin",
+  "categorie": "animaleSalbatice"
+ },
+ {
+  "id": "masina",
+  "singular": "mașină",
+  "plural": "mașini",
+  "articulat": "mașina",
+  "gen": "feminin",
+  "categorie": "vehicule"
+ },
+ {
+  "id": "autobuz",
+  "singular": "autobuz",
+  "plural": "autobuze",
+  "articulat": "autobuzul",
+  "gen": "neutru",
+  "categorie": "vehicule"
+ },
+ {
+  "id": "tren",
+  "singular": "tren",
+  "plural": "trenuri",
+  "articulat": "trenul",
+  "gen": "neutru",
+  "categorie": "vehicule"
+ },
+ {
+  "id": "avion",
+  "singular": "avion",
+  "plural": "avioane",
+  "articulat": "avionul",
+  "gen": "neutru",
+  "categorie": "vehicule"
+ },
+ {
+  "id": "bicicleta",
+  "singular": "bicicletă",
+  "plural": "biciclete",
+  "articulat": "bicicleta",
+  "gen": "feminin",
+  "categorie": "vehicule"
+ },
+ {
+  "id": "vapor",
+  "singular": "vapor",
+  "plural": "vapoare",
+  "articulat": "vaporul",
+  "gen": "neutru",
+  "categorie": "vehicule"
+ },
+ {
+  "id": "floare",
+  "singular": "floare",
+  "plural": "flori",
+  "articulat": "floarea",
+  "gen": "feminin",
+  "categorie": "natura"
+ },
+ {
+  "id": "copac",
+  "singular": "copac",
+  "plural": "copaci",
+  "articulat": "copacul",
+  "gen": "masculin",
+  "categorie": "natura"
+ },
+ {
+  "id": "frunza",
+  "singular": "frunză",
+  "plural": "frunze",
+  "articulat": "frunza",
+  "gen": "feminin",
+  "categorie": "natura"
+ },
+ {
+  "id": "clopotel",
+  "singular": "clopoțel",
+  "plural": "clopoței",
+  "articulat": "clopoțelul",
+  "gen": "masculin",
+  "categorie": "iarna"
+ },
+ {
+  "id": "brad",
+  "singular": "brad",
+  "plural": "brazi",
+  "articulat": "bradul",
+  "gen": "masculin",
+  "categorie": "iarna"
+ },
+ {
+  "id": "om-de-zapada",
+  "singular": "om de zăpadă",
+  "plural": "oameni de zăpadă",
+  "articulat": "omul de zăpadă",
+  "gen": "masculin",
+  "categorie": "iarna"
+ },
+ {
+  "id": "minge",
+  "singular": "minge",
+  "plural": "mingi",
+  "articulat": "mingea",
+  "gen": "feminin",
+  "categorie": "jucarii"
+ }
+]

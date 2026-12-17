@@ -5,13 +5,14 @@ import 'package:drift_flutter/drift_flutter.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import 'baza.steps.dart';
 import 'tabele.dart';
 
 export 'tabele.dart';
 
 part 'baza.g.dart';
 
-@DriftDatabase(tables: [Profiluri, Setari])
+@DriftDatabase(tables: [Profiluri, Setari, StariAbilitati, Raspunsuri, SeturiZilnice, Stickere])
 class BazaJoc extends _$BazaJoc {
   BazaJoc(super.e);
 
@@ -25,11 +26,20 @@ class BazaJoc extends _$BazaJoc {
   );
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
+    // Pași de migrare generați (`dart run drift_dev make-migrations`); niciunul nu șterge date.
+    onUpgrade: stepByStep(
+      from1To2: (m, schema) async {
+        await m.createTable(schema.stariAbilitati);
+        await m.createTable(schema.raspunsuri);
+        await m.createTable(schema.seturiZilnice);
+        await m.createTable(schema.stickere);
+      },
+    ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },

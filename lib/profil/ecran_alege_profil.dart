@@ -21,10 +21,12 @@ class EcranAlegeProfil extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final profiluri = ref.watch(profiluriProvider).value ?? const <Profil>[];
     final t = Theme.of(context).textTheme;
-    final mic = profiluri.length >= 4;
+    final nou = profiluri.length < maximProfiluri;
+    // de la 4 carduri (3 copii + „Profil nou”) încap pe un rând doar cele mici
+    final mic = profiluri.length + (nou ? 1 : 0) >= 4;
     final carduri = [
       for (final p in profiluri) _CardProfil(p, mic: mic),
-      if (profiluri.length < maximProfiluri) _CardNou(mic: mic),
+      if (nou) _CardNou(mic: mic),
     ];
     return EcranCopil(
       rostire: _rostire,
@@ -68,7 +70,7 @@ class EcranAlegeProfil extends ConsumerWidget {
           Align(
             alignment: const Alignment(0, .25),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 200),
+              padding: const EdgeInsets.symmetric(horizontal: 180),
               child: Wrap(
                 alignment: WrapAlignment.center,
                 spacing: Tokeni.space6,

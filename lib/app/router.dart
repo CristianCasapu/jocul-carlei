@@ -9,6 +9,8 @@ import '../parinte/ecran_zona_parinte.dart';
 import '../profil/ecran_alege_profil.dart';
 import '../profil/ecran_profil.dart';
 import '../setari/ecran_setarile_mele.dart';
+import '../traseu/ecran_fisa_zilei.dart';
+import '../traseu/ecran_traseu.dart';
 import 'providers.dart';
 
 /// Prima rulare (fără profiluri) → intro; altfel alegerea profilului.
@@ -17,7 +19,7 @@ final rutaInitialaProvider = FutureProvider<String>((ref) async {
   return profiluri.isEmpty ? '/intro' : '/';
 });
 
-const _cuProfil = {'/acasa', '/setarile-mele'};
+const _cuProfil = {'/acasa', '/setarile-mele', '/traseu', '/fisa'};
 
 CustomTransitionPage<void> _pagina(GoRouterState s, Widget ecran) => CustomTransitionPage(
   key: s.pageKey,
@@ -45,6 +47,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(path: '/acasa', pageBuilder: (c, s) => _pagina(s, const EcranAcasa())),
       GoRoute(path: '/setarile-mele', pageBuilder: (c, s) => _pagina(s, const EcranSetarileMele())),
+      GoRoute(path: '/traseu', pageBuilder: (c, s) => _pagina(s, const EcranTraseu())),
+      GoRoute(path: '/fisa', pageBuilder: (c, s) => _pagina(s, const EcranFisaZilei())),
       GoRoute(path: '/parinte', pageBuilder: (c, s) => _pagina(s, const EcranZonaParinte())),
     ],
   );

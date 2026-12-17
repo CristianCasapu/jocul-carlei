@@ -19,16 +19,17 @@ class EcranAcasa extends ConsumerWidget {
     final rostire = 'Bună, ${p.nume}! Ce vrei să facem azi?';
     void curand() => arataInCurand(context, ref);
 
-    ButonMare intrare(String id, String eticheta, IconData icoana, {bool principal = false}) => ButonMare(
-      id: id,
-      eticheta: eticheta,
-      icoana: Icon(icoana),
-      latime: 196,
-      inaltime: 168,
-      culoare: principal ? Tokeni.primary : Tokeni.secondaryContainer,
-      culoareText: principal ? Tokeni.onPrimary : Tokeni.onSecondaryContainer,
-      laActivare: curand,
-    );
+    ButonMare intrare(String id, String eticheta, IconData icoana, {bool principal = false, VoidCallback? f}) =>
+        ButonMare(
+          id: id,
+          eticheta: eticheta,
+          icoana: Icon(icoana),
+          latime: 196,
+          inaltime: 168,
+          culoare: principal ? Tokeni.primary : Tokeni.secondaryContainer,
+          culoareText: principal ? Tokeni.onPrimary : Tokeni.onSecondaryContainer,
+          laActivare: f ?? curand,
+        );
 
     ButonMare jos(String id, String eticheta, IconData icoana, VoidCallback f) => ButonMare(
       id: id,
@@ -71,7 +72,13 @@ class EcranAcasa extends ConsumerWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      intrare('fise', 'Fișele zilei', Icons.description_outlined, principal: true),
+                      intrare(
+                        'fise',
+                        'Fișele zilei',
+                        Icons.description_outlined,
+                        principal: true,
+                        f: () => context.go('/traseu'),
+                      ),
                       const SizedBox(width: Tokeni.space6),
                       intrare('colorat', 'Colorează', Icons.brush_outlined),
                       const SizedBox(width: Tokeni.space6),
