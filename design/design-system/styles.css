@@ -66,8 +66,8 @@
   --stroke-w:0px;
   --line-primary:var(--primary-ink); --line-secondary:var(--outline); --line-tertiary:var(--outline); --line-neutral:var(--outline);
 
-  /* ---- Tipografie: Andika = fața de citire (a/g cu o singură buclă), Fredoka = titluri ---- */
-  --font-title:'Fredoka','Baloo 2','Nunito','Segoe UI Rounded','Segoe UI',system-ui,sans-serif;
+  /* ---- Tipografie: Andika = fața de citire (a/g cu o singură buclă), Baloo 2 = titluri ---- */
+  --font-title:'Baloo 2','Nunito','Segoe UI Rounded','Segoe UI',system-ui,sans-serif;
   --font-text:'Andika','Andika New Basic','Segoe UI',Roboto,'Noto Sans',system-ui,sans-serif;
   --font-mono:ui-monospace,'Cascadia Mono',Consolas,monospace;
   --title-weight:600;
