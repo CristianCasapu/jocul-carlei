@@ -43,17 +43,25 @@ class GeneratorIntrus extends GeneratorFisa<FisaIntrus> {
       (pe[o.categorie] ??= []).add(o);
     }
     final subtil = nivel >= 2;
-    // categoriile majoritare posibile: destule obiecte și, la nivel subtil, o categorie apropiată
-    final candidati = pe.keys.where((k) {
-      if (pe[k]!.length < n - 1) return false;
-      final intrusi = pe.keys.where((x) => x != k && categoriiApropiate(x, k) == subtil);
-      return intrusi.isNotEmpty;
-    }).toList();
+    // grupul: din categoria majoritară, fără nimic care să țină și de categoria intrusului;
+    // intrusul: din altă categorie, fără să țină și de cea majoritară (răspuns unic, laudă adevărată)
+    List<Obiect> grupPosibil(Categorie maj, Categorie ci) => pe[maj]!.where((o) => !apartine(o, ci)).toList();
+    List<Obiect> intrusiPosibili(Categorie maj, Categorie ci) => pe[ci]!.where((o) => !apartine(o, maj)).toList();
+    List<Categorie> categoriiIntrus(Categorie maj) => pe.keys
+        .where(
+          (x) =>
+              x != maj &&
+              categoriiApropiate(x, maj) == subtil &&
+              grupPosibil(maj, x).length >= n - 1 &&
+              intrusiPosibili(maj, x).isNotEmpty,
+        )
+        .toList();
+    final candidati = pe.keys.where((k) => categoriiIntrus(k).isNotEmpty).toList();
     final tema = candidati.where(c.categoriiTema.contains).toList();
     final maj = a.alege(tema.isNotEmpty && a.real() < 2 / 3 ? tema : candidati);
-    final catIntrus = a.alege(pe.keys.where((x) => x != maj && categoriiApropiate(x, maj) == subtil).toList());
-    final grup = a.amesteca(pe[maj]!).take(n - 1).toList();
-    final intrus = a.alege(pe[catIntrus]!);
+    final catIntrus = a.alege(categoriiIntrus(maj));
+    final grup = a.amesteca(grupPosibil(maj, catIntrus)).take(n - 1).toList();
+    final intrus = a.alege(intrusiPosibili(maj, catIntrus));
     final e = a.amesteca([...grup, intrus]);
     final art = intrus.articulat;
     return FisaIntrus(

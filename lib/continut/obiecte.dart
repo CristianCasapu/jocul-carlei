@@ -21,6 +21,19 @@ enum Categorie {
   final String unul;
 }
 
+/// Obiecte care țin, pe bună dreptate, și de altă categorie decât cea din catalog:
+/// bradul e și o plantă, iepurele se crește și la fermă.
+const _siDe = {
+  'brad': {Categorie.natura},
+  'iepure': {Categorie.animaleDomestice},
+};
+
+/// Dacă [o] ține de [c]: categoria lui, fructele și legumele sunt și plante, plus [_siDe].
+bool apartine(Obiect o, Categorie c) =>
+    o.categorie == c ||
+    (c == Categorie.natura && (o.categorie == Categorie.fructe || o.categorie == Categorie.legume)) ||
+    (_siDe[o.id]?.contains(c) ?? false);
+
 /// Un obiect ilustrat folosit în fișe (numărat, sortat, perechi, intrus).
 class Obiect {
   const Obiect({

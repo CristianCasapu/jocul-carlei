@@ -37,6 +37,30 @@ void main() {
       expect(f.motiv, '${art[0].toUpperCase()}${art.substring(1)} nu e ${maj.unul}.');
       expect(f.instructiune, 'Care nu se potrivește cu celelalte?');
     });
+    test('intrusul nu ține și de categoria celorlalte, iar ceilalți nu țin de a intrusului (răspuns unic, laudă adevărată)', () {
+      for (var nivel = 0; nivel < g.niveluri.length; nivel++) {
+        for (var s = 0; s < 300; s++) {
+          final f = g.genereaza(nivel, Aleator(s), c);
+          final intrus = f.elemente[f.intrus];
+          final maj = f.elemente[(f.intrus + 1) % f.elemente.length].categorie;
+          expect(apartine(intrus, maj), isFalse, reason: '${f.motiv} (nivel $nivel)');
+          for (final o in f.elemente) {
+            if (o != intrus) expect(apartine(o, intrus.categorie), isFalse, reason: '${o.id} / ${intrus.id}');
+          }
+        }
+      }
+    });
+
+    test('ce ține de mai multe categorii', () {
+      final o = {for (final x in obiecteTest()) x.id: x};
+      expect(apartine(o['morcov']!, Categorie.natura), isTrue);
+      expect(apartine(o['mar']!, Categorie.natura), isTrue);
+      expect(apartine(o['brad']!, Categorie.natura), isTrue);
+      expect(apartine(o['iepure']!, Categorie.animaleDomestice), isTrue);
+      expect(apartine(o['masina']!, Categorie.natura), isFalse);
+      expect(apartine(o['catel']!, Categorie.animaleDomestice), isTrue);
+    });
+
     test('categoriile apropiate', () {
       expect(categoriiApropiate(Categorie.fructe, Categorie.legume), isTrue);
       expect(categoriiApropiate(Categorie.animaleSalbatice, Categorie.animaleDomestice), isTrue);
