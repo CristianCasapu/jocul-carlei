@@ -164,6 +164,7 @@ Tema temaZilei(Calendar c, DateTime zi) {
 }
 
 final calendarProvider = FutureProvider<Calendar>(
-  (ref) async =>
-      Calendar.dinJson(jsonDecode(await rootBundle.loadString('assets/data/calendar.json')) as Map<String, Object?>),
+  (ref) async => Calendar.dinJson(
+    jsonDecode(await rootBundle.loadString('assets/data/calendar.json', cache: false)) as Map<String, Object?>,
+  ),
 );

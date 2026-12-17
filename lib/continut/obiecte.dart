@@ -60,7 +60,7 @@ class Obiect {
 }
 
 Future<List<Obiect>> incarcaObiecte(AssetBundle b) async {
-  final l = jsonDecode(await b.loadString('assets/data/obiecte.json')) as List<Object?>;
+  final l = jsonDecode(await b.loadString('assets/data/obiecte.json', cache: false)) as List<Object?>;
   return [for (final j in l) Obiect.dinJson(j! as Map<String, Object?>)];
 }
 

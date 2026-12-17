@@ -2,7 +2,6 @@ import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jocul_carlei/app/providers.dart';
-import 'package:jocul_carlei/continut/obiecte.dart';
 import 'package:jocul_carlei/core/atingere/controller_atingere.dart';
 import 'package:jocul_carlei/core/db/baza.dart';
 import 'package:jocul_carlei/core/sunete/sunete.dart';
@@ -47,8 +46,6 @@ class Banc {
         overrides: [
           bazaProvider.overrideWithValue(baza),
           voceProvider.overrideWithValue(voce),
-          // catalogul citit direct: activele încărcate de un test rămân în cache-ul altei zone
-          obiecteProvider.overrideWith((ref) async => obiecteTest()),
           suneteProvider.overrideWith((ref) async => Sunete(AudioFals(), fisiere: const {})),
           setariInitialeProvider.overrideWithValue(const SetariApp(modAtingere: ModAtingere.simpla)),
         ],
