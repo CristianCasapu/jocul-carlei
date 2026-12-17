@@ -1,0 +1,24 @@
+{
+  "sarbatori": [
+    {"id": "1-decembrie", "nume": "Ziua României", "de_la": "11-27", "pana_la": "12-01", "litera": "R", "cifra": 1, "categorii": ["natura"]},
+    {"id": "mos-nicolae", "nume": "Moș Nicolae", "de_la": "12-02", "pana_la": "12-06", "litera": "N", "cifra": 6, "categorii": ["iarna", "jucarii"]},
+    {"id": "craciun", "nume": "Crăciunul", "de_la": "12-15", "pana_la": "12-27", "litera": "C", "cifra": 3, "categorii": ["iarna", "jucarii"]},
+    {"id": "martisor", "nume": "Mărțișorul", "de_la": "02-24", "pana_la": "03-03", "litera": "M", "cifra": 1, "categorii": ["natura"]},
+    {"id": "8-martie", "nume": "Ziua Mamei", "de_la": "03-04", "pana_la": "03-08", "litera": "M", "cifra": 8, "categorii": ["natura", "fructe"]},
+    {"id": "paste", "nume": "Paștele", "paste": 7, "litera": "P", "cifra": 2, "categorii": ["animaleDomestice", "natura"]},
+    {"id": "ziua-copilului", "nume": "Ziua Copilului", "de_la": "05-28", "pana_la": "06-01", "litera": "C", "cifra": 1, "categorii": ["jucarii", "fructe"]},
+    {"id": "ziua-iei", "nume": "Ziua Iei", "de_la": "06-20", "pana_la": "06-24", "litera": "I", "cifra": 4, "categorii": ["natura"]}
+  ],
+  "proiecte": [
+    {"id": "toamna", "nume": "Toamna", "litera": "T", "anotimpuri": ["toamna"], "categorii": ["fructe", "legume", "natura"]},
+    {"id": "animale-domestice", "nume": "Animalele de la fermă", "litera": "V", "anotimpuri": ["toamna", "iarna", "primavara", "vara"], "categorii": ["animaleDomestice"]},
+    {"id": "animale-salbatice", "nume": "Animalele din pădure", "litera": "U", "anotimpuri": ["toamna", "iarna", "primavara", "vara"], "categorii": ["animaleSalbatice"]},
+    {"id": "meserii", "nume": "Meseriile", "litera": "B", "anotimpuri": ["toamna", "iarna", "primavara"], "categorii": ["vehicule", "legume"]},
+    {"id": "transport", "nume": "Mijloacele de transport", "litera": "A", "anotimpuri": ["toamna", "iarna", "primavara", "vara"], "categorii": ["vehicule"]},
+    {"id": "familia", "nume": "Familia mea", "litera": "F", "anotimpuri": ["toamna", "iarna", "primavara"], "categorii": ["jucarii", "animaleDomestice"]},
+    {"id": "corpul", "nume": "Corpul meu", "litera": "O", "anotimpuri": ["toamna", "iarna", "primavara", "vara"], "categorii": ["fructe", "legume"]},
+    {"id": "fructe-legume", "nume": "Fructe și legume", "litera": "P", "anotimpuri": ["toamna", "vara"], "categorii": ["fructe", "legume"]},
+    {"id": "iarna", "nume": "Iarna", "litera": "I", "anotimpuri": ["iarna"], "categorii": ["iarna", "natura"]},
+    {"id": "scolari", "nume": "Vom fi școlari", "litera": "S", "anotimpuri": ["primavara", "vara"], "categorii": ["jucarii", "natura"]}
+  ]
+}

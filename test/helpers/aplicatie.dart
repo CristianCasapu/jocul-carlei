@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:material_ui/material_ui.dart' show Size, SizedBox, ValueKey;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jocul_carlei/app/app.dart';
 import 'package:jocul_carlei/app/providers.dart';
 import 'package:jocul_carlei/app/router.dart';
+import 'package:jocul_carlei/core/atingere/atingere_provider.dart';
 import 'package:jocul_carlei/core/atingere/controller_atingere.dart';
 import 'package:jocul_carlei/core/db/baza.dart';
 import 'package:jocul_carlei/core/sunete/sunete.dart';
@@ -22,12 +24,16 @@ class AplicatieTest {
   late Voce voce;
   late AudioFals audio;
 
+  /// Cât e decalat ceasul aplicației față de cel real (pentru trecerea peste miezul nopții).
+  Duration decalaj = Duration.zero;
+
   Future<void> porneste(
     WidgetTester tester, {
     List<String> copii = const [],
     String? ruta,
     Size marime = const Size(1280, 800),
   }) async {
+    decalaj = Duration.zero;
     motor = MotorFals();
     voce = Voce(motor);
     audio = AudioFals();
@@ -60,6 +66,7 @@ class AplicatieTest {
         overrides: [
           bazaProvider.overrideWithValue(baza),
           voceProvider.overrideWithValue(voce),
+          ceasProvider.overrideWithValue(() => DateTime.now().add(decalaj)),
           suneteProvider.overrideWith((ref) async => Sunete(audio, fisiere: const {})),
           setariInitialeProvider.overrideWithValue(const SetariApp(modAtingere: ModAtingere.simpla)),
           if (ruta != null) rutaInitialaProvider.overrideWith((ref) async => ruta),
@@ -80,6 +87,21 @@ class AplicatieTest {
 
   Future<void> atinge(WidgetTester tester, String id) async {
     await tester.tap(find.byKey(ValueKey('buton-$id')));
+    await asteapta(tester);
+  }
+
+  /// Tableta adoarme cu aplicația în fundal și se trezește mai târziu.
+  Future<void> fundalSiInapoi(WidgetTester tester) async {
+    for (final st in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(st);
+    }
     await asteapta(tester);
   }
 

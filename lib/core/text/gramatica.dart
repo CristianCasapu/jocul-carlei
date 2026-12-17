@@ -49,6 +49,9 @@ String numarInLitere(int n, {GenGramatical gen = GenGramatical.masculin}) {
   return _numere[n];
 }
 
+/// Întrebarea de cantitate acordată cu genul pluralului: „Câți urși”, „Câte mere”.
+String cate(GenGramatical g) => g == GenGramatical.masculin ? 'Câți' : 'Câte';
+
 /// Laude centrate pe efort, nu pe talent.
 List<String> laude(Gen g) {
   String a(String m, String f) => acord(g, m: m, f: f);
@@ -74,3 +77,12 @@ String laudaAleatoare(Gen g, Random r) {
   final l = laude(g);
   return l[r.nextInt(l.length)];
 }
+
+/// „mulți brazi”, dar „multe mere” (feminin și neutru au același plural).
+String multe(GenGramatical g) => g == GenGramatical.masculin ? 'mulți' : 'multe';
+
+/// „puțini brazi”, dar „puține mere”.
+String putine(GenGramatical g) => g == GenGramatical.masculin ? 'puțini' : 'puține';
+
+/// „tot atâția brazi”, dar „tot atâtea mere”.
+String atatea(GenGramatical g) => g == GenGramatical.masculin ? 'atâția' : 'atâtea';
