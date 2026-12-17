@@ -3,13 +3,11 @@ import 'package:jocul_carlei/core/text/diacritice.dart';
 
 void main() {
   test('sedila devine virgulă', () {
-    expect(normalizeazaDiacritice('\u015Etefan \u015Fi \u0162u\u0163u'),
-        'Ștefan și Țuțu');
+    expect(normalizeazaDiacritice('\u015Etefan \u015Fi \u0162u\u0163u'), 'Ștefan și Țuțu');
   });
 
   test('fără diacritice, pentru căutare', () {
-    expect(faraDiacritice('Ștefan Țăndărică Îngeraș Âna'),
-        'stefan tandarica ingeras ana');
+    expect(faraDiacritice('Ștefan Țăndărică Îngeraș Âna'), 'stefan tandarica ingeras ana');
     expect(faraDiacritice('\u015Etefan'), 'stefan');
   });
 

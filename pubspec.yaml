@@ -40,6 +40,7 @@ flutter:
 
   assets:
     - assets/data/
+    - assets/personaje/
     - assets/sunete/butoane/bule/
     - assets/sunete/butoane/xilofon/
     - assets/sunete/butoane/animalute/

@@ -31,30 +31,28 @@ class JocTema extends ThemeExtension<JocTema> {
   Color accentMoale(Domeniu d) => Tokeni.accentSoft[d.index];
 
   @override
-  JocTema copyWith({Color? inel, double? tintaMin, double? margineSigura}) =>
-      JocTema(
-        inel: inel ?? this.inel,
-        tintaMin: tintaMin ?? this.tintaMin,
-        tintaMare: tintaMare,
-        margineSigura: margineSigura ?? this.margineSigura,
-        succesMoale: succesMoale,
-        indiciu: indiciu,
-        primaryInk: primaryInk,
-      );
+  JocTema copyWith({Color? inel, double? tintaMin, double? margineSigura}) => JocTema(
+    inel: inel ?? this.inel,
+    tintaMin: tintaMin ?? this.tintaMin,
+    tintaMare: tintaMare,
+    margineSigura: margineSigura ?? this.margineSigura,
+    succesMoale: succesMoale,
+    indiciu: indiciu,
+    primaryInk: primaryInk,
+  );
 
   @override
   JocTema lerp(JocTema? other, double t) => t < .5 || other == null ? this : other;
 }
 
-TextStyle _t(String font, FontWeight w, double size, double h,
-        [double spacing = 0]) =>
-    TextStyle(
-        fontFamily: font,
-        fontWeight: w,
-        fontSize: size,
-        height: h,
-        letterSpacing: spacing,
-        color: Tokeni.onSurface);
+TextStyle _t(String font, FontWeight w, double size, double h, [double spacing = 0]) => TextStyle(
+  fontFamily: font,
+  fontWeight: w,
+  fontSize: size,
+  height: h,
+  letterSpacing: spacing,
+  color: Tokeni.onSurface,
+);
 
 /// Scara tipografică din design system (M3, mărită pentru tabletă).
 TextTheme _text() {
@@ -143,19 +141,19 @@ ThemeData temaJoc() {
       color: Tokeni.surfaceContainerLowest,
       elevation: 1,
       shadowColor: Tokeni.shadow,
-      shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(Tokeni.radiusL))),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Tokeni.radiusL))),
     ),
     dialogTheme: const DialogThemeData(
       backgroundColor: Tokeni.surfaceContainerLowest,
-      shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(Tokeni.radiusXl))),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Tokeni.radiusXl))),
     ),
     switchTheme: SwitchThemeData(
-      thumbColor: WidgetStateProperty.resolveWith((s) =>
-          s.contains(WidgetState.selected) ? Tokeni.onSecondary : Tokeni.outline),
-      trackColor: WidgetStateProperty.resolveWith((s) =>
-          s.contains(WidgetState.selected) ? Tokeni.secondary : Tokeni.surface2),
+      thumbColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? Tokeni.onSecondary : Tokeni.outline,
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? Tokeni.secondary : Tokeni.surface2,
+      ),
     ),
     extensions: const [JocTema()],
   );

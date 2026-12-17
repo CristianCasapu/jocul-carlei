@@ -22,16 +22,12 @@ class InelNumaratoare extends StatelessWidget {
   final double grosime;
 
   @override
-  Widget build(BuildContext context) => IgnorePointer(
-        child: CustomPaint(
-          painter: _Pictor(progres, culoare, culoareFundal, raza, grosime),
-        ),
-      );
+  Widget build(BuildContext context) =>
+      IgnorePointer(child: CustomPaint(painter: _Pictor(progres, culoare, culoareFundal, raza, grosime)));
 }
 
 class _Pictor extends CustomPainter {
-  _Pictor(this.progres, this.culoare, this.fundal, this.raza, this.grosime)
-      : super(repaint: progres);
+  _Pictor(this.progres, this.culoare, this.fundal, this.raza, this.grosime) : super(repaint: progres);
   final Animation<double> progres;
   final Color culoare;
   final Color? fundal;
@@ -40,8 +36,7 @@ class _Pictor extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    final rr = RRect.fromRectAndRadius(
-        rect.deflate(grosime / 2), Radius.circular(math.max(0, raza - grosime / 2)));
+    final rr = RRect.fromRectAndRadius(rect.deflate(grosime / 2), Radius.circular(math.max(0, raza - grosime / 2)));
     final cale = Path()..addRRect(rr);
     final p = Paint()
       ..style = PaintingStyle.stroke
@@ -60,6 +55,5 @@ class _Pictor extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Pictor old) =>
-      old.culoare != culoare || old.raza != raza || old.grosime != grosime;
+  bool shouldRepaint(_Pictor old) => old.culoare != culoare || old.raza != raza || old.grosime != grosime;
 }

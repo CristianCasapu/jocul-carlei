@@ -11,8 +11,7 @@ enum SetSunete {
   clopotei,
   fara;
 
-  static SetSunete dinText(String s) =>
-      values.where((v) => v.name == s).firstOrNull ?? bule;
+  static SetSunete dinText(String s) => values.where((v) => v.name == s).firstOrNull ?? bule;
 }
 
 /// Adaptor peste redarea audio, înlocuibil în teste.
@@ -77,9 +76,7 @@ class AudioJustAudio implements AdaptorAudio {
 }
 
 class Sunete {
-  Sunete(this._audio,
-      {required this.fisiere, Random? random})
-      : _random = random ?? Random();
+  Sunete(this._audio, {required this.fisiere, Random? random}) : _random = random ?? Random();
 
   static const _radacina = 'assets/sunete/butoane/';
   static const factorMuzicaInTimpulVocii = 0.3;
@@ -94,8 +91,7 @@ class Sunete {
   bool _vorbeste = false;
 
   /// Fișierele fiecărui set, din manifestul de asset-uri.
-  static Future<Map<SetSunete, List<String>>> fisiereDinManifest(
-      AssetBundle bundle) async {
+  static Future<Map<SetSunete, List<String>>> fisiereDinManifest(AssetBundle bundle) async {
     final manifest = await AssetManifest.loadFromAssetBundle(bundle);
     final rezultat = <SetSunete, List<String>>{};
     for (final a in manifest.listAssets()) {
@@ -121,11 +117,10 @@ class Sunete {
     _aplicaMuzica();
   }
 
-  void _aplicaMuzica() => _audio.seteazaVolumMuzica(
-      _vorbeste ? _volumMuzica * factorMuzicaInTimpulVocii : _volumMuzica);
+  void _aplicaMuzica() =>
+      _audio.seteazaVolumMuzica(_vorbeste ? _volumMuzica * factorMuzicaInTimpulVocii : _volumMuzica);
 
-  Future<void> alegeSet(SetSunete s) =>
-      _audio.preincarca(fisiere[s] ?? const []);
+  Future<void> alegeSet(SetSunete s) => _audio.preincarca(fisiere[s] ?? const []);
 
   /// Sunetul unei atingeri: o variantă aleatoare din set, alta decât
   /// cea de data trecută.

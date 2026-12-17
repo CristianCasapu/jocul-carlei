@@ -28,8 +28,7 @@ class ListeNume {
 
   Future<List<NumePropus>> prenume() async {
     if (_prenume != null) return _prenume!;
-    final date = jsonDecode(await _bundle.loadString('assets/data/prenume.json'))
-        as List<dynamic>;
+    final date = jsonDecode(await _bundle.loadString('assets/data/prenume.json')) as List<dynamic>;
     _prenume = [
       for (final e in date.cast<Map<String, dynamic>>())
         NumePropus(e['nume'] as String, Gen.dinText(e['gen'] as String)),
@@ -38,10 +37,11 @@ class ListeNume {
     return _prenume!;
   }
 
+  /// Numele pentru educatoare deja încărcate (gol înainte de [incarca]).
+  List<String> get numeEducatoare => _educatoare ?? const [];
+
   Future<List<String>> educatoare() async => _educatoare ??=
-      (jsonDecode(await _bundle.loadString('assets/data/educatoare.json'))
-              as List<dynamic>)
-          .cast<String>();
+      (jsonDecode(await _bundle.loadString('assets/data/educatoare.json')) as List<dynamic>).cast<String>();
 
   /// Numele care încep cu [prefix], ignorând majusculele și diacriticele.
   /// Cere [incarca] sau [prenume] înainte.

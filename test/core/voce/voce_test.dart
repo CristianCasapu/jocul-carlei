@@ -78,10 +78,13 @@ void main() {
 
   test('instaleazaRomana cheamă canalul nativ, cu magazinul ca rezervă', () async {
     final apeluri = <String>[];
-    final voce = Voce(MotorFals(), canal: (metoda) async {
-      apeluri.add(metoda);
-      return metoda == 'deschideMagazinTts';
-    });
+    final voce = Voce(
+      MotorFals(),
+      canal: (metoda) async {
+        apeluri.add(metoda);
+        return metoda == 'deschideMagazinTts';
+      },
+    );
     await voce.instaleazaRomana();
     expect(apeluri, ['instaleazaDate', 'deschideMagazinTts']);
   });

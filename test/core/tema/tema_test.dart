@@ -30,8 +30,7 @@ void main() {
     final culori = Domeniu.values.map(jt.accent).toSet();
     expect(culori.length, Domeniu.values.length);
     for (final d in Domeniu.values) {
-      expect(contrast(jt.peAccent(d), jt.accent(d)), greaterThanOrEqualTo(4.5),
-          reason: d.name);
+      expect(contrast(jt.peAccent(d), jt.accent(d)), greaterThanOrEqualTo(4.5), reason: d.name);
     }
   });
 

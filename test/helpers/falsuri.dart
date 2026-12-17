@@ -23,8 +23,8 @@ class MotorFals implements MotorTts {
   Future<void> seteazaLimba(String limba) async {}
   @override
   Future<List<Map<String, String>>> voci() async => [
-        {'name': 'ro-ro-x-vfv-local', 'locale': 'ro-RO'},
-      ];
+    {'name': 'ro-ro-x-vfv-local', 'locale': 'ro-RO'},
+  ];
   @override
   Future<void> seteazaVoce(Map<String, String> voce) async => voceAleasa = voce;
   @override
@@ -64,4 +64,3 @@ class AudioFals implements AdaptorAudio {
   @override
   Future<void> dispose() async {}
 }
-

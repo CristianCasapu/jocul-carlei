@@ -8,8 +8,7 @@ class Profiluri extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get nume => text().withLength(min: 1, max: 20)();
   TextColumn get gen => text().check(gen.isIn(const ['baiat', 'fata']))();
-  IntColumn get varstaDeclarata =>
-      integer().check(varstaDeclarata.isBetweenValues(3, 6))();
+  IntColumn get varstaDeclarata => integer().check(varstaDeclarata.isBetweenValues(3, 6))();
   DateTimeColumn get declaratLa => dateTime()();
   DateTimeColumn get dataNasterii => dateTime().nullable()();
   TextColumn get avatar => text()();

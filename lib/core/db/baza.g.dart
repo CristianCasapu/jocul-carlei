@@ -3,8 +3,7 @@
 part of 'baza.dart';
 
 // ignore_for_file: type=lint
-class $ProfiluriTable extends Profiluri
-    with TableInfo<$ProfiluriTable, Profil> {
+class $ProfiluriTable extends Profiluri with TableInfo<$ProfiluriTable, Profil> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -18,9 +17,7 @@ class $ProfiluriTable extends Profiluri
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _numeMeta = const VerificationMeta('nume');
   @override
@@ -28,10 +25,7 @@ class $ProfiluriTable extends Profiluri
     'nume',
     aliasedName,
     false,
-    additionalChecks: GeneratedColumn.checkTextLength(
-      minTextLength: 1,
-      maxTextLength: 20,
-    ),
+    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 1, maxTextLength: 20),
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
@@ -45,9 +39,7 @@ class $ProfiluriTable extends Profiluri
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _varstaDeclarataMeta = const VerificationMeta(
-    'varstaDeclarata',
-  );
+  static const VerificationMeta _varstaDeclarataMeta = const VerificationMeta('varstaDeclarata');
   @override
   late final GeneratedColumn<int> varstaDeclarata = GeneratedColumn<int>(
     'varsta_declarata',
@@ -57,9 +49,7 @@ class $ProfiluriTable extends Profiluri
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _declaratLaMeta = const VerificationMeta(
-    'declaratLa',
-  );
+  static const VerificationMeta _declaratLaMeta = const VerificationMeta('declaratLa');
   @override
   late final GeneratedColumn<DateTime> declaratLa = GeneratedColumn<DateTime>(
     'declarat_la',
@@ -68,9 +58,7 @@ class $ProfiluriTable extends Profiluri
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _dataNasteriiMeta = const VerificationMeta(
-    'dataNasterii',
-  );
+  static const VerificationMeta _dataNasteriiMeta = const VerificationMeta('dataNasterii');
   @override
   late final GeneratedColumn<DateTime> dataNasterii = GeneratedColumn<DateTime>(
     'data_nasterii',
@@ -88,9 +76,7 @@ class $ProfiluriTable extends Profiluri
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _culoareMeta = const VerificationMeta(
-    'culoare',
-  );
+  static const VerificationMeta _culoareMeta = const VerificationMeta('culoare');
   @override
   late final GeneratedColumn<int> culoare = GeneratedColumn<int>(
     'culoare',
@@ -99,9 +85,7 @@ class $ProfiluriTable extends Profiluri
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _numeEducatoareMeta = const VerificationMeta(
-    'numeEducatoare',
-  );
+  static const VerificationMeta _numeEducatoareMeta = const VerificationMeta('numeEducatoare');
   @override
   late final GeneratedColumn<String> numeEducatoare = GeneratedColumn<String>(
     'nume_educatoare',
@@ -110,20 +94,16 @@ class $ProfiluriTable extends Profiluri
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _infatisareEducatoareMeta =
-      const VerificationMeta('infatisareEducatoare');
+  static const VerificationMeta _infatisareEducatoareMeta = const VerificationMeta('infatisareEducatoare');
   @override
-  late final GeneratedColumn<String> infatisareEducatoare =
-      GeneratedColumn<String>(
-        'infatisare_educatoare',
-        aliasedName,
-        false,
-        type: DriftSqlType.string,
-        requiredDuringInsert: true,
-      );
-  static const VerificationMeta _setSuneteMeta = const VerificationMeta(
-    'setSunete',
+  late final GeneratedColumn<String> infatisareEducatoare = GeneratedColumn<String>(
+    'infatisare_educatoare',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
   );
+  static const VerificationMeta _setSuneteMeta = const VerificationMeta('setSunete');
   @override
   late final GeneratedColumn<String> setSunete = GeneratedColumn<String>(
     'set_sunete',
@@ -141,9 +121,7 @@ class $ProfiluriTable extends Profiluri
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _creatLaMeta = const VerificationMeta(
-    'creatLa',
-  );
+  static const VerificationMeta _creatLaMeta = const VerificationMeta('creatLa');
   @override
   late final GeneratedColumn<DateTime> creatLa = GeneratedColumn<DateTime>(
     'creat_la',
@@ -175,82 +153,52 @@ class $ProfiluriTable extends Profiluri
   String get actualTableName => $name;
   static const String $name = 'profiluri';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<Profil> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<Profil> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('nume')) {
-      context.handle(
-        _numeMeta,
-        nume.isAcceptableOrUnknown(data['nume']!, _numeMeta),
-      );
+      context.handle(_numeMeta, nume.isAcceptableOrUnknown(data['nume']!, _numeMeta));
     } else if (isInserting) {
       context.missing(_numeMeta);
     }
     if (data.containsKey('gen')) {
-      context.handle(
-        _genMeta,
-        gen.isAcceptableOrUnknown(data['gen']!, _genMeta),
-      );
+      context.handle(_genMeta, gen.isAcceptableOrUnknown(data['gen']!, _genMeta));
     } else if (isInserting) {
       context.missing(_genMeta);
     }
     if (data.containsKey('varsta_declarata')) {
       context.handle(
         _varstaDeclarataMeta,
-        varstaDeclarata.isAcceptableOrUnknown(
-          data['varsta_declarata']!,
-          _varstaDeclarataMeta,
-        ),
+        varstaDeclarata.isAcceptableOrUnknown(data['varsta_declarata']!, _varstaDeclarataMeta),
       );
     } else if (isInserting) {
       context.missing(_varstaDeclarataMeta);
     }
     if (data.containsKey('declarat_la')) {
-      context.handle(
-        _declaratLaMeta,
-        declaratLa.isAcceptableOrUnknown(data['declarat_la']!, _declaratLaMeta),
-      );
+      context.handle(_declaratLaMeta, declaratLa.isAcceptableOrUnknown(data['declarat_la']!, _declaratLaMeta));
     } else if (isInserting) {
       context.missing(_declaratLaMeta);
     }
     if (data.containsKey('data_nasterii')) {
-      context.handle(
-        _dataNasteriiMeta,
-        dataNasterii.isAcceptableOrUnknown(
-          data['data_nasterii']!,
-          _dataNasteriiMeta,
-        ),
-      );
+      context.handle(_dataNasteriiMeta, dataNasterii.isAcceptableOrUnknown(data['data_nasterii']!, _dataNasteriiMeta));
     }
     if (data.containsKey('avatar')) {
-      context.handle(
-        _avatarMeta,
-        avatar.isAcceptableOrUnknown(data['avatar']!, _avatarMeta),
-      );
+      context.handle(_avatarMeta, avatar.isAcceptableOrUnknown(data['avatar']!, _avatarMeta));
     } else if (isInserting) {
       context.missing(_avatarMeta);
     }
     if (data.containsKey('culoare')) {
-      context.handle(
-        _culoareMeta,
-        culoare.isAcceptableOrUnknown(data['culoare']!, _culoareMeta),
-      );
+      context.handle(_culoareMeta, culoare.isAcceptableOrUnknown(data['culoare']!, _culoareMeta));
     } else if (isInserting) {
       context.missing(_culoareMeta);
     }
     if (data.containsKey('nume_educatoare')) {
       context.handle(
         _numeEducatoareMeta,
-        numeEducatoare.isAcceptableOrUnknown(
-          data['nume_educatoare']!,
-          _numeEducatoareMeta,
-        ),
+        numeEducatoare.isAcceptableOrUnknown(data['nume_educatoare']!, _numeEducatoareMeta),
       );
     } else if (isInserting) {
       context.missing(_numeEducatoareMeta);
@@ -258,35 +206,23 @@ class $ProfiluriTable extends Profiluri
     if (data.containsKey('infatisare_educatoare')) {
       context.handle(
         _infatisareEducatoareMeta,
-        infatisareEducatoare.isAcceptableOrUnknown(
-          data['infatisare_educatoare']!,
-          _infatisareEducatoareMeta,
-        ),
+        infatisareEducatoare.isAcceptableOrUnknown(data['infatisare_educatoare']!, _infatisareEducatoareMeta),
       );
     } else if (isInserting) {
       context.missing(_infatisareEducatoareMeta);
     }
     if (data.containsKey('set_sunete')) {
-      context.handle(
-        _setSuneteMeta,
-        setSunete.isAcceptableOrUnknown(data['set_sunete']!, _setSuneteMeta),
-      );
+      context.handle(_setSuneteMeta, setSunete.isAcceptableOrUnknown(data['set_sunete']!, _setSuneteMeta));
     } else if (isInserting) {
       context.missing(_setSuneteMeta);
     }
     if (data.containsKey('ordine')) {
-      context.handle(
-        _ordineMeta,
-        ordine.isAcceptableOrUnknown(data['ordine']!, _ordineMeta),
-      );
+      context.handle(_ordineMeta, ordine.isAcceptableOrUnknown(data['ordine']!, _ordineMeta));
     } else if (isInserting) {
       context.missing(_ordineMeta);
     }
     if (data.containsKey('creat_la')) {
-      context.handle(
-        _creatLaMeta,
-        creatLa.isAcceptableOrUnknown(data['creat_la']!, _creatLaMeta),
-      );
+      context.handle(_creatLaMeta, creatLa.isAcceptableOrUnknown(data['creat_la']!, _creatLaMeta));
     }
     return context;
   }
@@ -297,38 +233,14 @@ class $ProfiluriTable extends Profiluri
   Profil map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Profil(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      nume: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}nume'],
-      )!,
-      gen: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}gen'],
-      )!,
-      varstaDeclarata: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}varsta_declarata'],
-      )!,
-      declaratLa: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}declarat_la'],
-      )!,
-      dataNasterii: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}data_nasterii'],
-      ),
-      avatar: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}avatar'],
-      )!,
-      culoare: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}culoare'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      nume: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}nume'])!,
+      gen: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}gen'])!,
+      varstaDeclarata: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}varsta_declarata'])!,
+      declaratLa: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}declarat_la'])!,
+      dataNasterii: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}data_nasterii']),
+      avatar: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}avatar'])!,
+      culoare: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}culoare'])!,
       numeEducatoare: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}nume_educatoare'],
@@ -337,18 +249,9 @@ class $ProfiluriTable extends Profiluri
         DriftSqlType.string,
         data['${effectivePrefix}infatisare_educatoare'],
       )!,
-      setSunete: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}set_sunete'],
-      )!,
-      ordine: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}ordine'],
-      )!,
-      creatLa: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}creat_la'],
-      )!,
+      setSunete: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}set_sunete'])!,
+      ordine: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}ordine'])!,
+      creatLa: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}creat_la'])!,
     );
   }
 
@@ -415,9 +318,7 @@ class Profil extends DataClass implements Insertable<Profil> {
       gen: Value(gen),
       varstaDeclarata: Value(varstaDeclarata),
       declaratLa: Value(declaratLa),
-      dataNasterii: dataNasterii == null && nullToAbsent
-          ? const Value.absent()
-          : Value(dataNasterii),
+      dataNasterii: dataNasterii == null && nullToAbsent ? const Value.absent() : Value(dataNasterii),
       avatar: Value(avatar),
       culoare: Value(culoare),
       numeEducatoare: Value(numeEducatoare),
@@ -428,10 +329,7 @@ class Profil extends DataClass implements Insertable<Profil> {
     );
   }
 
-  factory Profil.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory Profil.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Profil(
       id: serializer.fromJson<int>(json['id']),
@@ -443,9 +341,7 @@ class Profil extends DataClass implements Insertable<Profil> {
       avatar: serializer.fromJson<String>(json['avatar']),
       culoare: serializer.fromJson<int>(json['culoare']),
       numeEducatoare: serializer.fromJson<String>(json['numeEducatoare']),
-      infatisareEducatoare: serializer.fromJson<String>(
-        json['infatisareEducatoare'],
-      ),
+      infatisareEducatoare: serializer.fromJson<String>(json['infatisareEducatoare']),
       setSunete: serializer.fromJson<String>(json['setSunete']),
       ordine: serializer.fromJson<int>(json['ordine']),
       creatLa: serializer.fromJson<DateTime>(json['creatLa']),
@@ -505,20 +401,12 @@ class Profil extends DataClass implements Insertable<Profil> {
       id: data.id.present ? data.id.value : this.id,
       nume: data.nume.present ? data.nume.value : this.nume,
       gen: data.gen.present ? data.gen.value : this.gen,
-      varstaDeclarata: data.varstaDeclarata.present
-          ? data.varstaDeclarata.value
-          : this.varstaDeclarata,
-      declaratLa: data.declaratLa.present
-          ? data.declaratLa.value
-          : this.declaratLa,
-      dataNasterii: data.dataNasterii.present
-          ? data.dataNasterii.value
-          : this.dataNasterii,
+      varstaDeclarata: data.varstaDeclarata.present ? data.varstaDeclarata.value : this.varstaDeclarata,
+      declaratLa: data.declaratLa.present ? data.declaratLa.value : this.declaratLa,
+      dataNasterii: data.dataNasterii.present ? data.dataNasterii.value : this.dataNasterii,
       avatar: data.avatar.present ? data.avatar.value : this.avatar,
       culoare: data.culoare.present ? data.culoare.value : this.culoare,
-      numeEducatoare: data.numeEducatoare.present
-          ? data.numeEducatoare.value
-          : this.numeEducatoare,
+      numeEducatoare: data.numeEducatoare.present ? data.numeEducatoare.value : this.numeEducatoare,
       infatisareEducatoare: data.infatisareEducatoare.present
           ? data.infatisareEducatoare.value
           : this.infatisareEducatoare,
@@ -661,8 +549,7 @@ class ProfiluriCompanion extends UpdateCompanion<Profil> {
       if (avatar != null) 'avatar': avatar,
       if (culoare != null) 'culoare': culoare,
       if (numeEducatoare != null) 'nume_educatoare': numeEducatoare,
-      if (infatisareEducatoare != null)
-        'infatisare_educatoare': infatisareEducatoare,
+      if (infatisareEducatoare != null) 'infatisare_educatoare': infatisareEducatoare,
       if (setSunete != null) 'set_sunete': setSunete,
       if (ordine != null) 'ordine': ordine,
       if (creatLa != null) 'creat_la': creatLa,
@@ -732,9 +619,7 @@ class ProfiluriCompanion extends UpdateCompanion<Profil> {
       map['nume_educatoare'] = Variable<String>(numeEducatoare.value);
     }
     if (infatisareEducatoare.present) {
-      map['infatisare_educatoare'] = Variable<String>(
-        infatisareEducatoare.value,
-      );
+      map['infatisare_educatoare'] = Variable<String>(infatisareEducatoare.value);
     }
     if (setSunete.present) {
       map['set_sunete'] = Variable<String>(setSunete.value);
@@ -783,9 +668,7 @@ class $SetariTable extends Setari with TableInfo<$SetariTable, Setare> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _valoareMeta = const VerificationMeta(
-    'valoare',
-  );
+  static const VerificationMeta _valoareMeta = const VerificationMeta('valoare');
   @override
   late final GeneratedColumn<String> valoare = GeneratedColumn<String>(
     'valoare',
@@ -802,25 +685,16 @@ class $SetariTable extends Setari with TableInfo<$SetariTable, Setare> {
   String get actualTableName => $name;
   static const String $name = 'setari';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<Setare> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<Setare> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('cheie')) {
-      context.handle(
-        _cheieMeta,
-        cheie.isAcceptableOrUnknown(data['cheie']!, _cheieMeta),
-      );
+      context.handle(_cheieMeta, cheie.isAcceptableOrUnknown(data['cheie']!, _cheieMeta));
     } else if (isInserting) {
       context.missing(_cheieMeta);
     }
     if (data.containsKey('valoare')) {
-      context.handle(
-        _valoareMeta,
-        valoare.isAcceptableOrUnknown(data['valoare']!, _valoareMeta),
-      );
+      context.handle(_valoareMeta, valoare.isAcceptableOrUnknown(data['valoare']!, _valoareMeta));
     } else if (isInserting) {
       context.missing(_valoareMeta);
     }
@@ -833,14 +707,8 @@ class $SetariTable extends Setari with TableInfo<$SetariTable, Setare> {
   Setare map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Setare(
-      cheie: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}cheie'],
-      )!,
-      valoare: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}valoare'],
-      )!,
+      cheie: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}cheie'])!,
+      valoare: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}valoare'])!,
     );
   }
 
@@ -866,10 +734,7 @@ class Setare extends DataClass implements Insertable<Setare> {
     return SetariCompanion(cheie: Value(cheie), valoare: Value(valoare));
   }
 
-  factory Setare.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory Setare.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Setare(
       cheie: serializer.fromJson<String>(json['cheie']),
@@ -879,10 +744,7 @@ class Setare extends DataClass implements Insertable<Setare> {
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'cheie': serializer.toJson<String>(cheie),
-      'valoare': serializer.toJson<String>(valoare),
-    };
+    return <String, dynamic>{'cheie': serializer.toJson<String>(cheie), 'valoare': serializer.toJson<String>(valoare)};
   }
 
   Setare copyWith({String? cheie, String? valoare}) =>
@@ -907,10 +769,7 @@ class Setare extends DataClass implements Insertable<Setare> {
   int get hashCode => Object.hash(cheie, valoare);
   @override
   bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is Setare &&
-          other.cheie == this.cheie &&
-          other.valoare == this.valoare);
+      identical(this, other) || (other is Setare && other.cheie == this.cheie && other.valoare == this.valoare);
 }
 
 class SetariCompanion extends UpdateCompanion<Setare> {
@@ -922,17 +781,10 @@ class SetariCompanion extends UpdateCompanion<Setare> {
     this.valoare = const Value.absent(),
     this.rowid = const Value.absent(),
   });
-  SetariCompanion.insert({
-    required String cheie,
-    required String valoare,
-    this.rowid = const Value.absent(),
-  }) : cheie = Value(cheie),
-       valoare = Value(valoare);
-  static Insertable<Setare> custom({
-    Expression<String>? cheie,
-    Expression<String>? valoare,
-    Expression<int>? rowid,
-  }) {
+  SetariCompanion.insert({required String cheie, required String valoare, this.rowid = const Value.absent()})
+    : cheie = Value(cheie),
+      valoare = Value(valoare);
+  static Insertable<Setare> custom({Expression<String>? cheie, Expression<String>? valoare, Expression<int>? rowid}) {
     return RawValuesInsertable({
       if (cheie != null) 'cheie': cheie,
       if (valoare != null) 'valoare': valoare,
@@ -940,16 +792,8 @@ class SetariCompanion extends UpdateCompanion<Setare> {
     });
   }
 
-  SetariCompanion copyWith({
-    Value<String>? cheie,
-    Value<String>? valoare,
-    Value<int>? rowid,
-  }) {
-    return SetariCompanion(
-      cheie: cheie ?? this.cheie,
-      valoare: valoare ?? this.valoare,
-      rowid: rowid ?? this.rowid,
-    );
+  SetariCompanion copyWith({Value<String>? cheie, Value<String>? valoare, Value<int>? rowid}) {
+    return SetariCompanion(cheie: cheie ?? this.cheie, valoare: valoare ?? this.valoare, rowid: rowid ?? this.rowid);
   }
 
   @override
@@ -984,8 +828,7 @@ abstract class _$BazaJoc extends GeneratedDatabase {
   late final $ProfiluriTable profiluri = $ProfiluriTable(this);
   late final $SetariTable setari = $SetariTable(this);
   @override
-  Iterable<TableInfo<Table, Object?>> get allTables =>
-      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [profiluri, setari];
 }
@@ -1021,8 +864,7 @@ typedef $$ProfiluriTableUpdateCompanionBuilder = ProfiluriCompanion Function({
   Value<DateTime> creatLa,
 });
 
-class $$ProfiluriTableFilterComposer
-    extends Composer<_$BazaJoc, $ProfiluriTable> {
+class $$ProfiluriTableFilterComposer extends Composer<_$BazaJoc, $ProfiluriTable> {
   $$ProfiluriTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1030,74 +872,44 @@ class $$ProfiluriTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get nume => $composableBuilder(
-    column: $table.nume,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get nume => $composableBuilder(column: $table.nume, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get gen => $composableBuilder(
-    column: $table.gen,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get gen => $composableBuilder(column: $table.gen, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get varstaDeclarata => $composableBuilder(
-    column: $table.varstaDeclarata,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get varstaDeclarata =>
+      $composableBuilder(column: $table.varstaDeclarata, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get declaratLa => $composableBuilder(
-    column: $table.declaratLa,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get declaratLa =>
+      $composableBuilder(column: $table.declaratLa, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get dataNasterii => $composableBuilder(
-    column: $table.dataNasterii,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get dataNasterii =>
+      $composableBuilder(column: $table.dataNasterii, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get avatar => $composableBuilder(
-    column: $table.avatar,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get avatar =>
+      $composableBuilder(column: $table.avatar, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get culoare => $composableBuilder(
-    column: $table.culoare,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get culoare =>
+      $composableBuilder(column: $table.culoare, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get numeEducatoare => $composableBuilder(
-    column: $table.numeEducatoare,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get numeEducatoare =>
+      $composableBuilder(column: $table.numeEducatoare, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get infatisareEducatoare => $composableBuilder(
-    column: $table.infatisareEducatoare,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get infatisareEducatoare =>
+      $composableBuilder(column: $table.infatisareEducatoare, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get setSunete => $composableBuilder(
-    column: $table.setSunete,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get setSunete =>
+      $composableBuilder(column: $table.setSunete, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get ordine => $composableBuilder(
-    column: $table.ordine,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get ordine =>
+      $composableBuilder(column: $table.ordine, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get creatLa => $composableBuilder(
-    column: $table.creatLa,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get creatLa =>
+      $composableBuilder(column: $table.creatLa, builder: (column) => ColumnFilters(column));
 }
 
-class $$ProfiluriTableOrderingComposer
-    extends Composer<_$BazaJoc, $ProfiluriTable> {
+class $$ProfiluriTableOrderingComposer extends Composer<_$BazaJoc, $ProfiluriTable> {
   $$ProfiluriTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1105,74 +917,46 @@ class $$ProfiluriTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get nume => $composableBuilder(
-    column: $table.nume,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get nume =>
+      $composableBuilder(column: $table.nume, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get gen => $composableBuilder(
-    column: $table.gen,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get gen =>
+      $composableBuilder(column: $table.gen, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get varstaDeclarata => $composableBuilder(
-    column: $table.varstaDeclarata,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get varstaDeclarata =>
+      $composableBuilder(column: $table.varstaDeclarata, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get declaratLa => $composableBuilder(
-    column: $table.declaratLa,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get declaratLa =>
+      $composableBuilder(column: $table.declaratLa, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get dataNasterii => $composableBuilder(
-    column: $table.dataNasterii,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get dataNasterii =>
+      $composableBuilder(column: $table.dataNasterii, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get avatar => $composableBuilder(
-    column: $table.avatar,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get avatar =>
+      $composableBuilder(column: $table.avatar, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get culoare => $composableBuilder(
-    column: $table.culoare,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get culoare =>
+      $composableBuilder(column: $table.culoare, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get numeEducatoare => $composableBuilder(
-    column: $table.numeEducatoare,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get numeEducatoare =>
+      $composableBuilder(column: $table.numeEducatoare, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get infatisareEducatoare => $composableBuilder(
-    column: $table.infatisareEducatoare,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get infatisareEducatoare =>
+      $composableBuilder(column: $table.infatisareEducatoare, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get setSunete => $composableBuilder(
-    column: $table.setSunete,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get setSunete =>
+      $composableBuilder(column: $table.setSunete, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get ordine => $composableBuilder(
-    column: $table.ordine,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get ordine =>
+      $composableBuilder(column: $table.ordine, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get creatLa => $composableBuilder(
-    column: $table.creatLa,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get creatLa =>
+      $composableBuilder(column: $table.creatLa, builder: (column) => ColumnOrderings(column));
 }
 
-class $$ProfiluriTableAnnotationComposer
-    extends Composer<_$BazaJoc, $ProfiluriTable> {
+class $$ProfiluriTableAnnotationComposer extends Composer<_$BazaJoc, $ProfiluriTable> {
   $$ProfiluriTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1180,54 +964,36 @@ class $$ProfiluriTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get nume =>
-      $composableBuilder(column: $table.nume, builder: (column) => column);
+  GeneratedColumn<String> get nume => $composableBuilder(column: $table.nume, builder: (column) => column);
 
-  GeneratedColumn<String> get gen =>
-      $composableBuilder(column: $table.gen, builder: (column) => column);
+  GeneratedColumn<String> get gen => $composableBuilder(column: $table.gen, builder: (column) => column);
 
-  GeneratedColumn<int> get varstaDeclarata => $composableBuilder(
-    column: $table.varstaDeclarata,
-    builder: (column) => column,
-  );
+  GeneratedColumn<int> get varstaDeclarata =>
+      $composableBuilder(column: $table.varstaDeclarata, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get declaratLa => $composableBuilder(
-    column: $table.declaratLa,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get declaratLa =>
+      $composableBuilder(column: $table.declaratLa, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get dataNasterii => $composableBuilder(
-    column: $table.dataNasterii,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get dataNasterii =>
+      $composableBuilder(column: $table.dataNasterii, builder: (column) => column);
 
-  GeneratedColumn<String> get avatar =>
-      $composableBuilder(column: $table.avatar, builder: (column) => column);
+  GeneratedColumn<String> get avatar => $composableBuilder(column: $table.avatar, builder: (column) => column);
 
-  GeneratedColumn<int> get culoare =>
-      $composableBuilder(column: $table.culoare, builder: (column) => column);
+  GeneratedColumn<int> get culoare => $composableBuilder(column: $table.culoare, builder: (column) => column);
 
-  GeneratedColumn<String> get numeEducatoare => $composableBuilder(
-    column: $table.numeEducatoare,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get numeEducatoare =>
+      $composableBuilder(column: $table.numeEducatoare, builder: (column) => column);
 
-  GeneratedColumn<String> get infatisareEducatoare => $composableBuilder(
-    column: $table.infatisareEducatoare,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get infatisareEducatoare =>
+      $composableBuilder(column: $table.infatisareEducatoare, builder: (column) => column);
 
-  GeneratedColumn<String> get setSunete =>
-      $composableBuilder(column: $table.setSunete, builder: (column) => column);
+  GeneratedColumn<String> get setSunete => $composableBuilder(column: $table.setSunete, builder: (column) => column);
 
-  GeneratedColumn<int> get ordine =>
-      $composableBuilder(column: $table.ordine, builder: (column) => column);
+  GeneratedColumn<int> get ordine => $composableBuilder(column: $table.ordine, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get creatLa =>
-      $composableBuilder(column: $table.creatLa, builder: (column) => column);
+  GeneratedColumn<DateTime> get creatLa => $composableBuilder(column: $table.creatLa, builder: (column) => column);
 }
 
 class $$ProfiluriTableTableManager
@@ -1250,12 +1016,9 @@ class $$ProfiluriTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$ProfiluriTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$ProfiluriTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$ProfiluriTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$ProfiluriTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$ProfiluriTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$ProfiluriTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -1320,11 +1083,7 @@ class $$ProfiluriTableTableManager
               .map(
                 (e) => (
                   e.readTable<$ProfiluriTable, Profil>(table),
-                  BaseReferences<_$BazaJoc, $ProfiluriTable, Profil>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  BaseReferences<_$BazaJoc, $ProfiluriTable, Profil>(db, table, e),
                 ),
               )
               .toList(),
@@ -1366,15 +1125,11 @@ class $$SetariTableFilterComposer extends Composer<_$BazaJoc, $SetariTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get cheie => $composableBuilder(
-    column: $table.cheie,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get cheie =>
+      $composableBuilder(column: $table.cheie, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get valoare => $composableBuilder(
-    column: $table.valoare,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get valoare =>
+      $composableBuilder(column: $table.valoare, builder: (column) => ColumnFilters(column));
 }
 
 class $$SetariTableOrderingComposer extends Composer<_$BazaJoc, $SetariTable> {
@@ -1385,19 +1140,14 @@ class $$SetariTableOrderingComposer extends Composer<_$BazaJoc, $SetariTable> {
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get cheie => $composableBuilder(
-    column: $table.cheie,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get cheie =>
+      $composableBuilder(column: $table.cheie, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get valoare => $composableBuilder(
-    column: $table.valoare,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get valoare =>
+      $composableBuilder(column: $table.valoare, builder: (column) => ColumnOrderings(column));
 }
 
-class $$SetariTableAnnotationComposer
-    extends Composer<_$BazaJoc, $SetariTable> {
+class $$SetariTableAnnotationComposer extends Composer<_$BazaJoc, $SetariTable> {
   $$SetariTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1405,11 +1155,9 @@ class $$SetariTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get cheie =>
-      $composableBuilder(column: $table.cheie, builder: (column) => column);
+  GeneratedColumn<String> get cheie => $composableBuilder(column: $table.cheie, builder: (column) => column);
 
-  GeneratedColumn<String> get valoare =>
-      $composableBuilder(column: $table.valoare, builder: (column) => column);
+  GeneratedColumn<String> get valoare => $composableBuilder(column: $table.valoare, builder: (column) => column);
 }
 
 class $$SetariTableTableManager
@@ -1432,27 +1180,19 @@ class $$SetariTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$SetariTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$SetariTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$SetariTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$SetariTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$SetariTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$SetariTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback: ({
             Value<String> cheie = const Value.absent(),
             Value<String> valoare = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) => SetariCompanion(cheie: cheie, valoare: valoare, rowid: rowid),
-          createCompanionCallback:
-              ({
-                required String cheie,
-                required String valoare,
-                Value<int> rowid = const Value.absent(),
-              }) => SetariCompanion.insert(
-                cheie: cheie,
-                valoare: valoare,
-                rowid: rowid,
-              ),
+          createCompanionCallback: ({
+            required String cheie,
+            required String valoare,
+            Value<int> rowid = const Value.absent(),
+          }) => SetariCompanion.insert(cheie: cheie, valoare: valoare, rowid: rowid),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
@@ -1484,8 +1224,6 @@ typedef $$SetariTableProcessedTableManager =
 class $BazaJocManager {
   final _$BazaJoc _db;
   $BazaJocManager(this._db);
-  $$ProfiluriTableTableManager get profiluri =>
-      $$ProfiluriTableTableManager(_db, _db.profiluri);
-  $$SetariTableTableManager get setari =>
-      $$SetariTableTableManager(_db, _db.setari);
+  $$ProfiluriTableTableManager get profiluri => $$ProfiluriTableTableManager(_db, _db.profiluri);
+  $$SetariTableTableManager get setari => $$SetariTableTableManager(_db, _db.setari);
 }

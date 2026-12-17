@@ -9,8 +9,7 @@ enum ModAtingere {
   /// Activează la prima atingere și rostește numele.
   simplaCuRostire;
 
-  static ModAtingere dinText(String s) =>
-      values.where((v) => v.name == s).firstOrNull ?? dubla;
+  static ModAtingere dinText(String s) => values.where((v) => v.name == s).firstOrNull ?? dubla;
 }
 
 sealed class Reactie {
@@ -62,11 +61,7 @@ final class Dezarmeaza extends Reactie {
 /// „Ascultă, apoi apasă”: un singur buton armat pe ecran. Pur Dart; timpul
 /// vine din afară, ca să poată fi testat.
 class ControllerAtingere {
-  ControllerAtingere({
-    required this.mod,
-    required this.fereastra,
-    this.minimDublu = const Duration(milliseconds: 450),
-  });
+  ControllerAtingere({required this.mod, required this.fereastra, this.minimDublu = const Duration(milliseconds: 450)});
 
   ModAtingere mod;
   Duration fereastra;
@@ -77,8 +72,7 @@ class ControllerAtingere {
 
   String? get armat => _armat;
 
-  bool _expirat(DateTime acum) =>
-      _armatLa == null || acum.difference(_armatLa!) >= fereastra;
+  bool _expirat(DateTime acum) => _armatLa == null || acum.difference(_armatLa!) >= fereastra;
 
   Reactie apasa(String id, DateTime acum, {required bool vorbesteInca}) {
     if (mod != ModAtingere.dubla) {

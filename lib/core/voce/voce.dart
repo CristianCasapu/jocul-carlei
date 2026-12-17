@@ -42,8 +42,7 @@ class MotorFlutterTts implements MotorTts {
   }
 
   @override
-  Future<List<String>> motoare() async =>
-      ((await _tts.getEngines) as List?)?.map((e) => '$e').toList() ?? const [];
+  Future<List<String>> motoare() async => ((await _tts.getEngines) as List?)?.map((e) => '$e').toList() ?? const [];
   @override
   Future<void> folosesteMotor(String motor) async {
     await _tts.setEngine(motor);
@@ -51,8 +50,7 @@ class MotorFlutterTts implements MotorTts {
   }
 
   @override
-  Future<bool> limbaDisponibila(String limba) async =>
-      (await _tts.isLanguageAvailable(limba)) == true;
+  Future<bool> limbaDisponibila(String limba) async => (await _tts.isLanguageAvailable(limba)) == true;
   @override
   Future<void> seteazaLimba(String limba) async => _tts.setLanguage(limba);
   @override
@@ -65,8 +63,8 @@ class MotorFlutterTts implements MotorTts {
   }
 
   @override
-  Future<void> seteazaVoce(Map<String, String> voce) async => _tts.setVoice(
-      {'name': voce['name'] ?? '', 'locale': voce['locale'] ?? limbaRomana});
+  Future<void> seteazaVoce(Map<String, String> voce) async =>
+      _tts.setVoice({'name': voce['name'] ?? '', 'locale': voce['locale'] ?? limbaRomana});
   @override
   Future<void> seteazaViteza(double v) async => _tts.setSpeechRate(v);
   @override
@@ -98,13 +96,8 @@ Future<bool> _canalNativ(String metoda) async {
 }
 
 class Voce {
-  Voce(this._motor,
-      {this.viteza = 0.45,
-      this.ton = 1.05,
-      this.volum = 1.0,
-      this.idVoce,
-      CanalVoce? canal})
-      : _canalFn = canal ?? _canalNativ;
+  Voce(this._motor, {this.viteza = 0.45, this.ton = 1.05, this.volum = 1.0, this.idVoce, CanalVoce? canal})
+    : _canalFn = canal ?? _canalNativ;
 
   final MotorTts _motor;
   final CanalVoce _canalFn;
@@ -144,14 +137,9 @@ class Voce {
       }
       await _motor.seteazaLimba(limbaRomana);
       final toate = await _motor.voci();
-      _vociRo = toate
-          .where((v) =>
-              (v['locale'] ?? '').toLowerCase().replaceAll('_', '-') == 'ro-ro')
-          .toList();
-      final aleasa = (idVoce == null
-              ? null
-              : _vociRo.where((v) => v['name'] == idVoce).firstOrNull) ??
-          alegeVoceFeminina(toate);
+      _vociRo = toate.where((v) => (v['locale'] ?? '').toLowerCase().replaceAll('_', '-') == 'ro-ro').toList();
+      final aleasa =
+          (idVoce == null ? null : _vociRo.where((v) => v['name'] == idVoce).firstOrNull) ?? alegeVoceFeminina(toate);
       if (aleasa != null) {
         _voce = aleasa;
         await _motor.seteazaVoce(aleasa);

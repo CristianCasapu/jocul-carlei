@@ -8,15 +8,13 @@ bool _eRomana(Map<String, String> v) {
 
 /// Alege vocea românească: întâi locală (fără rețea), apoi feminină,
 /// altfel prima românească; `null` dacă nu există română.
-Map<String, String>? alegeVoceFeminina(List<Map<String, String>> voci,
-    {List<String> marcaje = marcajeFeminine}) {
+Map<String, String>? alegeVoceFeminina(List<Map<String, String>> voci, {List<String> marcaje = marcajeFeminine}) {
   final ro = voci.where(_eRomana).toList();
   if (ro.isEmpty) return null;
   int scor(Map<String, String> v) {
     final nume = (v['name'] ?? '').toLowerCase();
     final locala = v['network_required'] != '1' && !nume.contains('network');
-    final feminina = v['gender']?.toLowerCase() == 'female' ||
-        marcaje.any((m) => nume.contains(m));
+    final feminina = v['gender']?.toLowerCase() == 'female' || marcaje.any((m) => nume.contains(m));
     return (locala ? 2 : 0) + (feminina ? 1 : 0);
   }
 

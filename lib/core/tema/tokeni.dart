@@ -50,20 +50,36 @@ abstract final class Tokeni {
 
   // Domenii: fill, text pe fill, contur puternic, fundal moale
   static const accent = [
-    Color(0xFFF6CEA0), Color(0xFFB7DAFF), Color(0xFFDDCCFE),
-    Color(0xFF9BE6E1), Color(0xFFB8E4B8), Color(0xFFFEC6C3),
+    Color(0xFFF6CEA0),
+    Color(0xFFB7DAFF),
+    Color(0xFFDDCCFE),
+    Color(0xFF9BE6E1),
+    Color(0xFFB8E4B8),
+    Color(0xFFFEC6C3),
   ];
   static const onAccent = [
-    Color(0xFF452900), Color(0xFF0C3254), Color(0xFF362650),
-    Color(0xFF013936), Color(0xFF133A16), Color(0xFF501E1F),
+    Color(0xFF452900),
+    Color(0xFF0C3254),
+    Color(0xFF362650),
+    Color(0xFF013936),
+    Color(0xFF133A16),
+    Color(0xFF501E1F),
   ];
   static const accentStrong = [
-    Color(0xFF9D6304), Color(0xFF2A75BA), Color(0xFF7E5DB1),
-    Color(0xFF05837E), Color(0xFF38853E), Color(0xFFB14E4E),
+    Color(0xFF9D6304),
+    Color(0xFF2A75BA),
+    Color(0xFF7E5DB1),
+    Color(0xFF05837E),
+    Color(0xFF38853E),
+    Color(0xFFB14E4E),
   ];
   static const accentSoft = [
-    Color(0xFFFCE9D5), Color(0xFFE0EFFE), Color(0xFFF0E9FE),
-    Color(0xFFD4F5F2), Color(0xFFE0F3DF), Color(0xFFFEE7E5),
+    Color(0xFFFCE9D5),
+    Color(0xFFE0EFFE),
+    Color(0xFFF0E9FE),
+    Color(0xFFD4F5F2),
+    Color(0xFFE0F3DF),
+    Color(0xFFFEE7E5),
   ];
 
   // Formă

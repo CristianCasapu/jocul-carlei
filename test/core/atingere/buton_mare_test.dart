@@ -19,47 +19,51 @@ void main() {
   late DateTime acum;
   late int activari;
 
-  Future<void> pompeaza(WidgetTester tester,
-      {ModAtingere mod = ModAtingere.dubla}) async {
+  Future<void> pompeaza(WidgetTester tester, {ModAtingere mod = ModAtingere.dubla}) async {
     motor = MotorFals();
     voce = Voce(motor);
     await tester.runAsync(voce.init);
     audio = AudioFals();
     acum = DateTime(2026, 12, 17, 10);
     activari = 0;
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        voceProvider.overrideWithValue(voce),
-        suneteProvider.overrideWith((ref) async => Sunete(audio, fisiere: const {
-              SetSunete.bule: ['assets/sunete/butoane/bule/bule-1.ogg'],
-            })),
-        ceasProvider.overrideWithValue(() => acum),
-        setariAtingereProvider.overrideWith(
-            () => SetariAtingereNotifier(SetariAtingere(mod: mod))),
-      ],
-      child: MaterialApp(
-        theme: temaJoc(),
-        home: Scaffold(
-          body: Center(
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              ButonMare(
-                id: 'telefon',
-                eticheta: 'Telefonul',
-                icoana: const Icon(Icons.phone),
-                laActivare: () => activari++,
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          voceProvider.overrideWithValue(voce),
+          setSuneteProvider.overrideWithValue(SetSunete.bule),
+          suneteProvider.overrideWith(
+            (ref) async => Sunete(
+              audio,
+              fisiere: const {
+                SetSunete.bule: ['assets/sunete/butoane/bule/bule-1.ogg'],
+              },
+            ),
+          ),
+          ceasProvider.overrideWithValue(() => acum),
+          setariAtingereProvider.overrideWith(() => SetariAtingereNotifier(SetariAtingere(mod: mod))),
+        ],
+        child: MaterialApp(
+          theme: temaJoc(),
+          home: Scaffold(
+            body: Center(
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ButonMare(
+                    id: 'telefon',
+                    eticheta: 'Telefonul',
+                    icoana: const Icon(Icons.phone),
+                    laActivare: () => activari++,
+                  ),
+                  const SizedBox(width: 40),
+                  ButonMare(id: 'album', eticheta: 'Albumul meu', icoana: const Icon(Icons.book), laActivare: () {}),
+                ],
               ),
-              const SizedBox(width: 40),
-              ButonMare(
-                id: 'album',
-                eticheta: 'Albumul meu',
-                icoana: const Icon(Icons.book),
-                laActivare: () {},
-              ),
-            ]),
+            ),
           ),
         ),
       ),
-    ));
+    );
     await tester.pump();
   }
 
@@ -135,7 +139,8 @@ void main() {
     expect(size.width, greaterThanOrEqualTo(128));
     expect(size.height, greaterThanOrEqualTo(128));
     expect(
-        tester.getSemantics(find.byKey(const ValueKey('buton-telefon'))),
-        matchesSemantics(label: 'Telefonul', isButton: true, hasTapAction: true));
+      tester.getSemantics(find.byKey(const ValueKey('buton-telefon'))),
+      matchesSemantics(label: 'Telefonul', isButton: true, hasTapAction: true),
+    );
   });
 }

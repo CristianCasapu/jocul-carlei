@@ -30,54 +30,63 @@ class _DialogPoarta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    return Stack(children: [
-      Positioned(
-        top: Tokeni.edgeSafe + Tokeni.space2,
-        right: Tokeni.edgeSafe + Tokeni.space2,
-        child: SizedBox.square(
-          dimension: Tokeni.targetMin,
-          child: IconButton.filled(
-            tooltip: 'Închide',
-            style: IconButton.styleFrom(
-              backgroundColor: Tokeni.surfaceContainerLowest,
-              foregroundColor: Tokeni.primaryInk,
+    return Stack(
+      children: [
+        Positioned(
+          top: Tokeni.edgeSafe + Tokeni.space2,
+          right: Tokeni.edgeSafe + Tokeni.space2,
+          child: SizedBox.square(
+            dimension: Tokeni.targetMin,
+            child: IconButton.filled(
+              tooltip: 'Închide',
+              style: IconButton.styleFrom(
+                backgroundColor: Tokeni.surfaceContainerLowest,
+                foregroundColor: Tokeni.primaryInk,
+              ),
+              iconSize: Tokeni.iconChild,
+              onPressed: () => Navigator.of(context).pop(false),
+              icon: const Icon(Icons.close_rounded),
             ),
-            iconSize: Tokeni.iconChild,
-            onPressed: () => Navigator.of(context).pop(false),
-            icon: const Icon(Icons.close_rounded),
           ),
         ),
-      ),
-      Center(
-        child: Material(
-          color: Tokeni.surfaceContainerLowest,
-          borderRadius: BorderRadius.circular(Tokeni.radiusXl),
-          child: Padding(
-            padding: const EdgeInsets.all(Tokeni.space6),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Row(mainAxisSize: MainAxisSize.min, children: [
-                const Icon(Icons.lock_outline_rounded, color: Tokeni.onSurfaceVariant),
-                const SizedBox(width: Tokeni.space2),
-                Text('Pentru părinți',
-                    style: t.titleMedium!.copyWith(color: Tokeni.onSurfaceVariant)),
-              ]),
-              const SizedBox(height: Tokeni.space4),
-              Text('${q.a} + ${q.b} = ?', style: t.displaySmall),
-              const SizedBox(height: Tokeni.space5),
-              Row(mainAxisSize: MainAxisSize.min, children: [
-                for (final v in q.variante) ...[
-                  if (v != q.variante.first) const SizedBox(width: Tokeni.space4),
-                  _Varianta(v, () => Navigator.of(context).pop(v == q.corect)),
+        Center(
+          child: Material(
+            color: Tokeni.surfaceContainerLowest,
+            borderRadius: BorderRadius.circular(Tokeni.radiusXl),
+            child: Padding(
+              padding: const EdgeInsets.all(Tokeni.space6),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.lock_outline_rounded, color: Tokeni.onSurfaceVariant),
+                      const SizedBox(width: Tokeni.space2),
+                      Text('Pentru părinți', style: t.titleMedium!.copyWith(color: Tokeni.onSurfaceVariant)),
+                    ],
+                  ),
+                  const SizedBox(height: Tokeni.space4),
+                  Text('${q.a} + ${q.b} = ?', style: t.displaySmall),
+                  const SizedBox(height: Tokeni.space5),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (final v in q.variante) ...[
+                        if (v != q.variante.first) const SizedBox(width: Tokeni.space4),
+                        _Varianta(v, () => Navigator.of(context).pop(v == q.corect)),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: Tokeni.space5),
+                  Text('Roagă un adult să te ajute.', style: t.bodyMedium!.copyWith(color: Tokeni.onSurfaceVariant)),
                 ],
-              ]),
-              const SizedBox(height: Tokeni.space5),
-              Text('Roagă un adult să te ajute.',
-                  style: t.bodyMedium!.copyWith(color: Tokeni.onSurfaceVariant)),
-            ]),
+              ),
+            ),
           ),
         ),
-      ),
-    ]);
+      ],
+    );
   }
 }
 
@@ -88,21 +97,17 @@ class _Varianta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-        color: Tokeni.primary,
-        borderRadius: BorderRadius.circular(Tokeni.radiusL),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(Tokeni.radiusL),
-          onTap: laApasare,
-          child: SizedBox.square(
-            dimension: Tokeni.targetMin,
-            child: Center(
-              child: Text('$valoare',
-                  style: Theme.of(context)
-                      .textTheme
-                      .displaySmall!
-                      .copyWith(color: Tokeni.onPrimary)),
-            ),
-          ),
+    color: Tokeni.primary,
+    borderRadius: BorderRadius.circular(Tokeni.radiusL),
+    child: InkWell(
+      borderRadius: BorderRadius.circular(Tokeni.radiusL),
+      onTap: laApasare,
+      child: SizedBox.square(
+        dimension: Tokeni.targetMin,
+        child: Center(
+          child: Text('$valoare', style: Theme.of(context).textTheme.displaySmall!.copyWith(color: Tokeni.onPrimary)),
         ),
-      );
+      ),
+    ),
+  );
 }

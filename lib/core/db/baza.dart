@@ -17,21 +17,23 @@ class BazaJoc extends _$BazaJoc {
 
   /// Fișierul `jocul_carlei.sqlite` din directorul `databases` al aplicației,
   /// singurul inclus în Auto Backup.
-  factory BazaJoc.deschide() => BazaJoc(driftDatabase(
-        name: 'jocul_carlei',
-        native: const DriftNativeOptions(databaseDirectory: _directorBaze),
-      ));
+  factory BazaJoc.deschide() => BazaJoc(
+    driftDatabase(
+      name: 'jocul_carlei',
+      native: const DriftNativeOptions(databaseDirectory: _directorBaze),
+    ),
+  );
 
   @override
   int get schemaVersion => 1;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (m) => m.createAll(),
-        beforeOpen: (details) async {
-          await customStatement('PRAGMA foreign_keys = ON');
-        },
-      );
+    onCreate: (m) => m.createAll(),
+    beforeOpen: (details) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
 }
 
 Future<Directory> _directorBaze() async {
@@ -51,8 +53,6 @@ int varstaCurenta(Profil profil, DateTime azi) {
   }
 
   final nastere = profil.dataNasterii;
-  final v = nastere != null
-      ? ani(nastere)
-      : profil.varstaDeclarata + ani(profil.declaratLa);
+  final v = nastere != null ? ani(nastere) : profil.varstaDeclarata + ani(profil.declaratLa);
   return v.clamp(3, 7);
 }

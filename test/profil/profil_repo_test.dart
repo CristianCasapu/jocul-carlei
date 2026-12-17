@@ -9,17 +9,17 @@ import 'package:jocul_carlei/profil/liste_nume.dart';
 import 'package:jocul_carlei/profil/profil_repo.dart';
 
 ProfiluriCompanion profil(String nume) => ProfiluriCompanion.insert(
-      nume: nume,
-      gen: 'fata',
-      varstaDeclarata: 4,
-      declaratLa: DateTime(2026, 12, 17),
-      avatar: 'vulpita',
-      culoare: 0,
-      numeEducatoare: 'Doamna Ana',
-      infatisareEducatoare: 'educatoare-1',
-      setSunete: 'blande',
-      ordine: 0,
-    );
+  nume: nume,
+  gen: 'fata',
+  varstaDeclarata: 4,
+  declaratLa: DateTime(2026, 12, 17),
+  avatar: 'vulpita',
+  culoare: 0,
+  numeEducatoare: 'Doamna Ana',
+  infatisareEducatoare: 'educatoare-1',
+  setSunete: 'blande',
+  ordine: 0,
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -50,8 +50,7 @@ void main() {
       for (var i = 0; i < 6; i++) {
         await repo.creeaza(profil('Copil$i'));
       }
-      await expectLater(repo.creeaza(profil('Al7lea')),
-          throwsA(isA<LimitaProfiluri>()));
+      await expectLater(repo.creeaza(profil('Al7lea')), throwsA(isA<LimitaProfiluri>()));
       expect((await repo.toate().first).length, 6);
     });
 

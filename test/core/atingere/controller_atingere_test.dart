@@ -4,8 +4,7 @@ import 'package:jocul_carlei/core/atingere/controller_atingere.dart';
 void main() {
   final t0 = DateTime(2026, 12, 17, 10);
   DateTime t(int ms) => t0.add(Duration(milliseconds: ms));
-  ControllerAtingere dubla() =>
-      ControllerAtingere(mod: ModAtingere.dubla, fereastra: const Duration(seconds: 4));
+  ControllerAtingere dubla() => ControllerAtingere(mod: ModAtingere.dubla, fereastra: const Duration(seconds: 4));
 
   group('mod dubla', () {
     test('primul tap rostește și armează', () {
@@ -46,10 +45,7 @@ void main() {
 
     test('alternarea rapidă A, B, A, B nu activează nimic', () {
       final c = dubla();
-      final r = [
-        for (var i = 0; i < 8; i++)
-          c.apasa(i.isEven ? 'A' : 'B', t(i * 600), vorbesteInca: false),
-      ];
+      final r = [for (var i = 0; i < 8; i++) c.apasa(i.isEven ? 'A' : 'B', t(i * 600), vorbesteInca: false)];
       expect(r.whereType<Activeaza>(), isEmpty);
     });
 
@@ -85,8 +81,7 @@ void main() {
   });
 
   test('mod simplaCuRostire: primul tap activează', () {
-    final c = ControllerAtingere(
-        mod: ModAtingere.simplaCuRostire, fereastra: const Duration(seconds: 3));
+    final c = ControllerAtingere(mod: ModAtingere.simplaCuRostire, fereastra: const Duration(seconds: 3));
     expect(c.apasa('A', t0, vorbesteInca: true), const Activeaza('A'));
   });
 

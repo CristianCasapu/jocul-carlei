@@ -12,14 +12,30 @@ enum Gen {
 
 enum GenGramatical { masculin, feminin, neutru }
 
-String acord(Gen g, {required String m, required String f}) =>
-    g == Gen.fata ? f : m;
+String acord(Gen g, {required String m, required String f}) => g == Gen.fata ? f : m;
 
 const _numere = [
-  'zero', 'un', 'doi', 'trei', 'patru', 'cinci', 'șase', 'șapte', 'opt',
-  'nouă', 'zece', 'unsprezece', 'doisprezece', 'treisprezece',
-  'paisprezece', 'cincisprezece', 'șaisprezece', 'șaptesprezece',
-  'optsprezece', 'nouăsprezece', 'douăzeci',
+  'zero',
+  'un',
+  'doi',
+  'trei',
+  'patru',
+  'cinci',
+  'șase',
+  'șapte',
+  'opt',
+  'nouă',
+  'zece',
+  'unsprezece',
+  'doisprezece',
+  'treisprezece',
+  'paisprezece',
+  'cincisprezece',
+  'șaisprezece',
+  'șaptesprezece',
+  'optsprezece',
+  'nouăsprezece',
+  'douăzeci',
 ];
 
 /// Numeralul cardinal 0–20, acordat cu substantivul care urmează

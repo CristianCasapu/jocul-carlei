@@ -53,23 +53,24 @@ void main() {
       final voce = Voce(motor);
       await tester.runAsync(voce.init);
       bool? rezultat;
-      await tester.pumpWidget(ProviderScope(
-        overrides: [voceProvider.overrideWithValue(voce)],
-        child: MaterialApp(
-          theme: temaJoc(),
-          home: Builder(
-            builder: (context) => Scaffold(
-              body: Center(
-                child: TextButton(
-                  onPressed: () async =>
-                      rezultat = await cerePoarta(context, intrebare: q),
-                  child: const Text('deschide'),
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [voceProvider.overrideWithValue(voce)],
+          child: MaterialApp(
+            theme: temaJoc(),
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: Center(
+                  child: TextButton(
+                    onPressed: () async => rezultat = await cerePoarta(context, intrebare: q),
+                    child: const Text('deschide'),
+                  ),
                 ),
               ),
             ),
           ),
         ),
-      ));
+      );
       await tester.tap(find.text('deschide'));
       await tester.pumpAndSettle();
       return rezultat;
@@ -95,18 +96,20 @@ void main() {
       motor = MotorFals();
       final voce = Voce(motor);
       await tester.runAsync(voce.init);
-      await tester.pumpWidget(ProviderScope(
-        overrides: [voceProvider.overrideWithValue(voce)],
-        child: MaterialApp(
-          theme: temaJoc(),
-          home: Builder(
-            builder: (context) => TextButton(
-              onPressed: () async => r = await cerePoarta(context, intrebare: q),
-              child: const Text('deschide'),
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [voceProvider.overrideWithValue(voce)],
+          child: MaterialApp(
+            theme: temaJoc(),
+            home: Builder(
+              builder: (context) => TextButton(
+                onPressed: () async => r = await cerePoarta(context, intrebare: q),
+                child: const Text('deschide'),
+              ),
             ),
           ),
         ),
-      ));
+      );
       await tester.tap(find.text('deschide'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('43'));

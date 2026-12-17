@@ -4,7 +4,6 @@ import 'package:flutter/services.dart' show appFlavor;
 /// internet) sau `play` (fără internet).
 enum Varianta { github, play }
 
-Varianta variantaDin(String? flavor) =>
-    flavor == 'play' ? Varianta.play : Varianta.github;
+Varianta variantaDin(String? flavor) => flavor == 'play' ? Varianta.play : Varianta.github;
 
 final Varianta varianta = variantaDin(appFlavor);
