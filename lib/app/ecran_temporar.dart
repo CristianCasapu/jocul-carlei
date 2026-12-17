@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/atingere/buton_mare.dart';
 import '../core/sunete/sunete.dart';
 import '../core/sunete/sunete_provider.dart';
 import '../core/voce/voce.dart';
@@ -48,6 +49,18 @@ class _EcranTemporarState extends ConsumerState<EcranTemporar> {
             onPressed: () => voce.spune('Bună, Carla! Eu sunt doamna educatoare Ana.'),
             child: const Text('Ascultă'),
           ),
+          const SizedBox(height: 24),
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            ButonMare(
+                id: 'fise', eticheta: 'Fișele zilei', icoana: const Icon(Icons.description_outlined),
+                culoare: Theme.of(context).colorScheme.primary,
+                culoareText: Theme.of(context).colorScheme.onPrimary,
+                laActivare: () => voce.spune('Am deschis fișele zilei.')),
+            const SizedBox(width: 40),
+            ButonMare(
+                id: 'telefon', eticheta: 'Telefonul', icoana: const Icon(Icons.phone_outlined),
+                laActivare: () => voce.spune('Am deschis telefonul.')),
+          ]),
           const SizedBox(height: 16),
           Wrap(spacing: 12, children: [
             for (final s in SetSunete.values)

@@ -4,21 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jocul_carlei/core/sunete/sunete.dart';
 
-class AudioFals implements AdaptorAudio {
-  final redate = <(String, double)>[];
-  final preincarcate = <String>[];
-  double? muzica;
-  @override
-  Future<void> reda(String asset, double volum) async => redate.add((asset, volum));
-  @override
-  Future<void> preincarca(List<String> assets) async => preincarcate
-    ..clear()
-    ..addAll(assets);
-  @override
-  Future<void> seteazaVolumMuzica(double v) async => muzica = v;
-  @override
-  Future<void> dispose() async {}
-}
+import '../../helpers/falsuri.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
